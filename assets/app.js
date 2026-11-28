@@ -125,9 +125,54 @@
       ["Honda Forza 350", 1000, 5600, 15000],
       ["Honda CB500X", 1400, 5500, 18000, 0, 1],
       ["Honda X-ADV 750", 2500, 15000, 0, 0, 1]
-    ] }
+    ] },
+    // с 29.11.2026. h нет = часы уточняю до брони; bikes пустой = цены по запросу; c = есть ещё категории без цен (2 = машины)
+    N7: { a: 9, facts: ['pt.x.N7'], bikes: [
+      ["Honda Scoopy", 350, 2100, 7500],
+      ["Honda Click 160", 350, 2100, 7500],
+      ["Yamaha Filano", 350, 2100, 7500],
+      ["Honda PCX 150", 500, 3000, 10000],
+      ["Honda PCX 160", 600, 3800, 12000],
+      ["Honda ADV 160", 600, 3800, 12000],
+      ["Honda Forza 300", 700, 4400, 15000],
+      ["Honda Forza 350", 1000, 6600, 22000]
+    ] },
+    N8: { a: 10, facts: ['pt.dep.N8', 'pt.x.N8'], bikes: [
+      ["Honda Click 125", 0, 1900, 3900],
+      ["Honda PCX 160", 0, 2900, 6900],
+      ["Honda ADV 160", 0, 2900, 6900],
+      ["Yamaha XMAX", 0, 3900, 8900]
+    ] },
+    N9: { a: 3, h: '10:00-18:00', facts: ['pt.dep.N9', 'pt.del.N9', 'pt.x.N9'], bikes: [] },
+    N10: { a: 5, facts: ['pt.dep.N10', 'pt.x.N10'], bikes: [
+      ["Honda PCX (2023-24)", 0, 0, 7000],
+      ["Honda PCX (2025-26)", 0, 0, 9000]
+    ] },
+    N11: { a: 5, h: '09:00-19:00', c: [2], facts: ['pt.dep.N11', 'pt.del.N11', 'pt.x.N11'], bikes: [
+      ["Honda Click 160 ABS", 0, 0, 6000]
+    ] },
+    N12: { a: 4, h: '09:00-21:00', facts: ['pt.dep.N12', 'pt.x.N12'], bikes: [
+      ["Honda Click 125", 300, 0, 5500],
+      ["Honda Click 160", 400],
+      ["Honda PCX 160", 450],
+      ["Yamaha NMAX", 450],
+      ["Honda ADV 160", 500, 0, 8000],
+      ["350 cc", 800, 0, 12000, 0, 0, 1]
+    ] },
+    N13: { a: 10, c: [2], facts: ['pt.dep.N13', 'pt.x.N13'], bikes: [
+      ["Honda Click / Yamaha NMAX / Yamaha Aerox", 0, 0, 3000, 0, 0, 1]
+    ] },
+    N14: { a: 7, h: '08:00-17:30', facts: ['pt.dep.N14', 'pt.del.N14'], bikes: [
+      ["Honda Click 160", 350, 0, 5500, 3000],
+      ["Honda PCX 160", 500, 0, 6500, 4000],
+      ["Honda ADV 160", 500, 0, 7500, 3000],
+      ["Honda ADV 350", 800, 0, 15000, 5000],
+      ["Yamaha Filano", 0, 0, 4000]
+    ] },
+    N15: { a: 10, facts: ['pt.x.N15'], bikes: [] },
+    N16: { a: 9, facts: ['pt.dep.N16', 'pt.x.N16'], bikes: [] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5'];
+  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N9', 'N15', 'N16'];
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
@@ -619,26 +664,34 @@
 
   // ---------- partner rentals ----------
   // Ставка за сутки по тарифу проката для срока n: [сумма, тариф: 2 месяц, 1 неделя, 0 сутки]. Без срока берём самый выгодный тариф, как у основного проката
+  // Самый длинный тариф, который подходит под срок; срок короче всех известных тарифов = самый короткий из известных
   function pRate(b, n) {
-    if ((!n || n >= 30) && b[3]) return [Math.round(b[3] / 30), 2];
-    if ((!n || n >= 7) && b[2]) return [Math.round(b[2] / 7), 1];
-    return [b[1], 0];
+    var o = [];
+    if (b[3]) o.push([Math.round(b[3] / 30), 2, 30]);
+    if (b[2]) o.push([Math.round(b[2] / 7), 1, 7]);
+    if (b[1]) o.push([b[1], 0, 1]);
+    for (var i = 0; i < o.length; i++) if (!n || n >= o[i][2]) return [o[i][0], o[i][1]];
+    return o.length ? [o[o.length - 1][0], o[o.length - 1][1]] : [0, 0];
   }
   function pBest(P) {
     var n = term(), best = null;
-    P.bikes.forEach(function (b) { if (b[5] === 2) return; var r = pRate(b, n); if (!best || r[0] < best[0]) best = r; });
+    P.bikes.forEach(function (b) { if (b[5] === 2) return; var r = pRate(b, n); if (r[0] && (!best || r[0] < best[0])) best = r; });
     return best;
   }
   // Нижняя граница: точную сумму на срок прокат подтверждает перед бронью
-  function pFrom(P) { return f('price.from', { p: money(pBest(P)[0]) }); }
+  function pFrom(P) { var b = pBest(P); return b ? f('price.from', { p: money(b[0]) }) : t('pt.onreq'); }
   // Подпись называет тариф, по которому посчитана ставка: суточный, недельный или месячный
-  function pSuf(P) { return t(['suf.0', 'pt.sufW', 'pt.sufM'][pBest(P)[1]]); }
+  function pSuf(P) { var b = pBest(P); return b ? t(['suf.0', 'pt.sufW', 'pt.sufM'][b[1]]) : t('pt.onreqS'); }
   function pCats(P) {
-    var c = [0, 0, 0]; P.bikes.forEach(function (b) { c[b[5] || 0] = 1; });
+    var c = [0, 0, 0]; P.bikes.forEach(function (b) { c[b[5] || 0] = 1; }); (P.c || []).forEach(function (i) { c[i] = 1; });
     return t('pt.cat').filter(function (x, i) { return c[i]; }).join(', ');
   }
-  function pHours(P) { return f('map.hours', { h: P.h }) + (P.ah ? ', ' + t('pt.after') : ''); }
+  function pHours(P) { return P.h ? f('map.hours', { h: P.h }) + (P.ah ? ', ' + t('pt.after') : '') : t('pt.hNA'); }
+  function pMeta(P) { var n = P.bikes.length; return n ? (n > 1 ? f('pt.models', { n: n }) : P.bikes[0][0]) + ' · ' + pCats(P) : t('pt.onreqM'); }
   function pAmt(b, v, lg) { return b[6] ? f('price.from', { p: money(v, lg) }, lg) : money(v, lg); }
+  // Главная цена строки: сутки, если прокат их назвал, иначе неделя, иначе месяц. Остальные тарифы идут мелкой строкой
+  function pMi(b) { return b[1] ? 1 : b[2] ? 2 : 3; }
+  function pMain(b, lg) { var i = pMi(b); return pAmt(b, b[i], lg) + ' ' + t('suf.' + (i - 1), lg); }
   function pBike(ref) { return ref ? PARTNERS[ref.pid].bikes[ref.i] : null; }
   function renderPartners() {
     var box = $('ptsList'); if (!box) return;
@@ -650,7 +703,7 @@
       return '<li><button type="button" class="pt' + (near ? ' is-near' : '') + '" data-pt="' + id + '">' +
         '<span class="pt__area">' + icon('i-pin') + '<span>' + esc(t('areas')[P.a]) + '</span>' + (near ? '<em>' + esc(t('pt.near')) + '</em>' : '') + '</span>' +
         '<b class="pt__price">' + esc(pFrom(P)) + '<small>' + esc(pSuf(P)) + '</small></b>' +
-        '<span class="pt__meta">' + esc(f('pt.models', { n: P.bikes.length }) + ' · ' + pCats(P)) + '</span>' +
+        '<span class="pt__meta">' + esc(pMeta(P)) + '</span>' +
         '<span class="pt__meta">' + esc(pHours(P)) + '</span>' +
         '<span class="pt__go">' + esc(t('pt.more')) + icon('i-arrow') + '</span></button></li>';
     }).join('');
@@ -663,16 +716,16 @@
     return '<p class="mp__kick">' + esc(t('map.pT')) + ' · ' + esc(area) + '</p>' +
       '<h3 class="mp__t">' + esc(pFrom(P)) + '</h3>' +
       '<p class="mp__s">' + esc(pSuf(P)) + '</p>' +
-      '<p class="mp__s">' + esc(f('pt.models', { n: P.bikes.length }) + ' · ' + pCats(P)) + '</p>' +
+      '<p class="mp__s">' + esc(pMeta(P)) + '</p>' +
       '<ul class="mp__facts">' + facts.map(function (x) { return '<li>' + icon(x[0]) + '<span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>' +
-      '<h4 class="mp__h">' + esc(t('map.bikes')) + '</h4>' +
+      (P.bikes.length ? '<h4 class="mp__h">' + esc(t('map.bikes')) + '</h4>' : '') +
       '<ul class="mp__list mp__list--pt">' + P.bikes.map(function (b, i) {
         var sub = [];
-        if (b[2]) sub.push(pAmt(b, b[2]) + ' ' + t('suf.1'));
-        if (b[3]) sub.push(pAmt(b, b[3]) + ' ' + t('suf.2'));
+        if (b[2] && pMi(b) < 2) sub.push(pAmt(b, b[2]) + ' ' + t('suf.1'));
+        if (b[3] && pMi(b) < 3) sub.push(pAmt(b, b[3]) + ' ' + t('suf.2'));
         if (b[4]) sub.push(f('card.dep', { p: money(b[4]) }));
         return '<li><span class="mp__bn"><b>' + esc(b[0]) + '</b>' + (sub.length ? '<small>' + esc(sub.join(' · ')) + '</small>' : '') + '</span>' +
-          '<span class="mp__bp"><b>' + esc(pAmt(b, b[1])) + '</b><small>' + esc(t('suf.0')) + '</small></span>' +
+          '<span class="mp__bp"><b>' + esc(pAmt(b, b[pMi(b)])) + '</b><small>' + esc(t('suf.' + (pMi(b) - 1))) + '</small></span>' +
           '<button type="button" class="btn btn--accent mp__pick" data-ppick="' + i + '">' + esc(t('card.pick')) + '</button></li>';
       }).join('') + '</ul>' +
       '<p class="mp__note">' + esc(t('pt.note')) + '</p>' +
@@ -709,6 +762,7 @@
     PORDER.forEach(function (pid) {
       PARTNERS[pid].bikes.forEach(function (b, i) {
         if (/^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)\b/.test(b[0])) return; // эти модели есть в каталоге основного проката
+        if (/^\d|\//.test(b[0])) return; // «350 cc», «Click / NMAX / Aerox»: модель не названа точно, в каталог моделей не берём
         var k = mKey(b[0]);
         if (!map[k]) { map[k] = { name: k, type: b[5] || 0, offers: [] }; out.push(map[k]); }
         map[k].offers.push({ pid: pid, i: i, b: b });
@@ -748,12 +802,12 @@
         '<ul class="xc__offers">' + offers.map(function (o) {
           var b = o.b, sub = [];
           if (b[0] !== m.name) sub.push(b[0]);
-          if (b[2]) sub.push(pAmt(b, b[2]) + ' ' + t('suf.1'));
-          if (b[3]) sub.push(pAmt(b, b[3]) + ' ' + t('suf.2'));
+          if (b[2] && pMi(b) < 2) sub.push(pAmt(b, b[2]) + ' ' + t('suf.1'));
+          if (b[3] && pMi(b) < 3) sub.push(pAmt(b, b[3]) + ' ' + t('suf.2'));
           if (b[4]) sub.push(f('card.dep', { p: money(b[4]) }));
           return '<li><span class="xc__o"><b>' + esc(t('areas')[PARTNERS[o.pid].a]) + '</b>' + (sub.length ? '<small>' + esc(sub.join(' · ')) + '</small>' : '') +
             '<button type="button" class="link" data-xterms="' + o.pid + '">' + esc(t('pt.more')) + '</button></span>' +
-            '<span class="xc__op"><b>' + esc(pAmt(b, b[1])) + '</b><small>' + esc(t('suf.0')) + '</small></span>' +
+            '<span class="xc__op"><b>' + esc(pAmt(b, b[pMi(b)])) + '</b><small>' + esc(t('suf.' + (pMi(b) - 1))) + '</small></span>' +
             '<button type="button" class="btn btn--accent" data-xpick="' + o.pid + ':' + o.i + '">' + esc(t('card.pick')) + '</button></li>';
         }).join('') + '</ul></div></details></li>';
     }).join('');
@@ -795,7 +849,7 @@
     if (pb) {
       var pph = xPhoto(pb[0]);
       bk.innerHTML = (pph ? '<img src="img/x/s/' + pph + '.webp" width="264" height="198" alt="">' : '<span class="req__ic">' + icon('i-pin') + '</span>') + '<div><b>' + esc(pb[0]) + '</b><span>' +
-        esc(pAmt(pb, pb[1]) + ' ' + t('suf.0') + ' · ' + t('map.pT') + ', ' + t('areas')[PARTNERS[R.pb.pid].a]) + '</span></div>';
+        esc(pMain(pb) + ' · ' + t('map.pT') + ', ' + t('areas')[PARTNERS[R.pb.pid].a]) + '</span></div>';
     }
     if (b) {
       var q = price(b), pm = priceMain(q);
@@ -846,7 +900,7 @@
         ? f('price.from', { p: money(q.perDay, ml) }, ml) + ' ' + t('suf.3', ml)
         : money(q.perDay, ml) + ' ' + t('suf.0', ml) + ', ' + f('calc.total', { p: money(q.total, ml), d: daysText(q.n, ml) }, ml)));
     }
-    if (pb) lines.push(M('msg.price') + ': ' + pAmt(pb, pb[1], ml) + ' ' + t('suf.0', ml));
+    if (pb) lines.push(M('msg.price') + ': ' + pMain(pb, ml));
     var pt = R.pb ? R.pb.pid : S.point;
     if (pt) lines.push(M('msg.point') + ': ' + pt);
     if (R.exp != null) lines.push(M('msg.exp') + ': ' + t('exp', ml)[R.exp]);
