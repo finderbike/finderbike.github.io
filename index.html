@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FinderBike - аренда байков на Пхукете</title>
-<meta name="description" content="Подберу байк на Пхукете у проверенных прокатов: 3 варианта за час, видео байка до брони, цена как в прокате. Для вас бесплатно">
+<meta name="description" content="Подберу байк на Пхукете у проверенных прокатов: 3 варианта за час, цена и залог письменно до брони, цена как в прокате. Для вас бесплатно">
 <meta name="theme-color" content="#0a7c78">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="canonical" href="https://finderbike.ru/">
@@ -31,10 +31,10 @@ var d=document.documentElement;d.className+=' js';d.setAttribute('data-lang',l);
 <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=13">
-<script defer src="assets/i18n.js?v=13"></script>
-<script defer src="assets/price.js?v=13"></script>
-<script defer src="assets/app.js?v=13"></script>
+<link rel="stylesheet" href="assets/style.css?v=14">
+<script defer src="assets/i18n.js?v=14"></script>
+<script defer src="assets/price.js?v=14"></script>
+<script defer src="assets/app.js?v=14"></script>
 </head>
 <body>
 <!--
@@ -98,7 +98,7 @@ FORM: одна страница, 5 языков переключателем с�
     </p>
     <ul class="trust">
       <li><span class="trust__ic"><svg aria-hidden="true"><use href="#i-gift"/></svg></span><div><b data-i18n="trust.1t">Бесплатно для вас</b><p data-i18n="trust.1p">Цена как в самом прокате: прокат платит мне процент со своей цены</p></div></li>
-      <li><span class="trust__ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><b data-i18n="trust.2t">3 варианта за час</b><p data-i18n="trust.2p">С видео конкретного байка. Цена и залог письменно, до брони</p></div></li>
+      <li><span class="trust__ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><b data-i18n="trust.2t">3 варианта за час</b><p data-i18n="trust.2p">Под ваши даты и район. Цена и залог письменно, до брони</p></div></li>
       <li><span class="trust__ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><b data-i18n="trust.3t">Проблему с прокатом решаю я</b><p data-i18n="trust.3p">Сам написал в 30 прокатов и выбрал лучший. Отвечаю с 8:00 до 23:00</p></div></li>
     </ul>
   </div>
@@ -181,8 +181,8 @@ FORM: одна страница, 5 языков переключателем с�
       <h2 class="sec__t" id="howT" data-i18n="how.t">Как это работает</h2>
       <ol class="how__steps">
         <li><span class="how__n">1</span><b data-i18n="how.1t">Вы оставляете заявку</b><p data-i18n="how.1p">Даты, район и байк. Занимает минуту</p></li>
-        <li><span class="how__n">2</span><b data-i18n="how.2t">Я проверяю и подбираю</b><p data-i18n="how.2p">В течение часа подтверждаю наличие, присылаю видео байка, цену и залог письменно</p></li>
-        <li><span class="how__n">3</span><b data-i18n="how.3t">Вы забираете байк</b><p data-i18n="how.3p">Бронирую у проката и присылаю номер брони. Байк забираете сами или его привозят</p></li>
+        <li><span class="how__n">2</span><b data-i18n="how.2t">Я проверяю и подбираю</b><p data-i18n="how.2p">В течение часа подтверждаю наличие и присылаю варианты: цена и залог письменно</p></li>
+        <li><span class="how__n">3</span><b data-i18n="how.3t">Вы забираете байк</b><p data-i18n="how.3p">Выбрали - присылаете фото паспорта, я бронирую у проката и присылаю номер брони. Байк забираете сами или его привозят</p></li>
       </ol>
       <p class="how__note"><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="how.note">Отвечаю с 8:00 до 23:00. Заявку после 20:00 подтверждаю у проката утром</span></p>
     </div>
@@ -205,7 +205,7 @@ FORM: одна страница, 5 языков переключателем с�
       <h2 class="sec__t" data-i18n="faq.t">Частые вопросы</h2>
       <div class="acc">
         <details><summary data-i18n="faq.1q">Почему для меня бесплатно?</summary><p data-i18n="faq.1a">Прокат платит мне комиссию из своей цены. Для вас цена такая же, как если прийти в прокат самому</p></details>
-        <details><summary data-i18n="faq.2q">Зачем мне вы, если можно написать в прокат самому?</summary><p data-i18n="faq.2a">Можно. Я экономлю ваше время: сравниваю цены и условия по всему острову, присылаю видео конкретного байка и фиксирую цену и залог письменно. Цена для вас та же</p></details>
+        <details><summary data-i18n="faq.2q">Зачем мне вы, если можно написать в прокат самому?</summary><p data-i18n="faq.2a">Можно. Я экономлю ваше время: сравниваю цены и условия по всему острову и фиксирую цену и залог письменно. Цена для вас та же</p></details>
         <details><summary data-i18n="faq.3q">Нужны ли права?</summary><p data-i18n="faq.3a">Нужны права с открытой категорией на мотоцикл: международные или тайские. Без них штраф на полицейских проверках, и страховка может не покрыть ДТП</p></details>
         <details><summary data-i18n="faq.4q">Я раньше не ездил, можно взять байк?</summary><p data-i18n="faq.4a">Честно: новичкам без опыта прокаты байк не дают, и правильно делают. На Пхукете левостороннее движение, крутые серпантины между Патонгом, Кароном и Катой, в дождь асфальт скользкий. Лучше начать с нескольких занятий с инструктором</p></details>
         <details><summary data-i18n="faq.5q">Если уеду раньше, вернут деньги?</summary><p data-i18n="faq.5a">У основного проката нет: оплата за весь срок договора, за неиспользованные дни деньги не возвращают. Не уверены в сроке - берите месяц и продлевайте удалённо, ставка при продлении не вырастет</p></details>

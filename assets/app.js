@@ -515,7 +515,6 @@
       if (FREE_AREAS.indexOf(ai) > -1) out.push(d && d >= 5 ? f('ft.delFree', { area: area }) : t('ft.delFree5'));
       else out.push(f('ft.delPaid', { area: area }));
     }
-    if (!short) out.push(t('ft.video'));
     return out;
   }
   function cardHTML(b) {
