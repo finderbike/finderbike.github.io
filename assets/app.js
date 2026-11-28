@@ -513,6 +513,7 @@
   var lastKey = null;
   function renderAll() {
     renderPartners();
+    renderExtra();
     var d = days(), n = term();
     $('barPeriod').hidden = !!d;
     $('barDates').hidden = !d;
@@ -691,6 +692,65 @@
     renderReq();
     showDlg($('req'));
     $('req').querySelector('.req__in').scrollTop = 0;
+  }
+
+  // ---------- models the main partner does not have ----------
+  // Одна карточка на модель, внутри предложения прокатов-партнёров. Фото нет: фото партнёра берём только с его разрешения
+  var X = { cat: 0, all: {}, list: null };
+  function mKey(name) { return name.replace(/ \(\d{4}\)$/, '').replace(/^(Yamaha (?:NMAX|Aerox|Filano|XMAX))(?: \d+)?$/, '$1'); }
+  function xModels() {
+    if (X.list) return X.list;
+    var map = {}, out = [];
+    PORDER.forEach(function (pid) {
+      PARTNERS[pid].bikes.forEach(function (b, i) {
+        if (/^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)\b/.test(b[0])) return; // эти модели есть в каталоге основного проката
+        var k = mKey(b[0]);
+        if (!map[k]) { map[k] = { name: k, type: b[5] || 0, offers: [] }; out.push(map[k]); }
+        map[k].offers.push({ pid: pid, i: i, b: b });
+      });
+    });
+    return (X.list = out);
+  }
+  function xBest(m) {
+    var n = term(), best = null;
+    m.offers.forEach(function (o) { var r = pRate(o.b, n); if (!best || r[0] < best[0]) best = r; });
+    return best;
+  }
+  function renderExtra() {
+    var box = $('xtList'); if (!box) return;
+    var all = xModels(), n = term(), cnt = [0, 0, 0];
+    all.forEach(function (m) { cnt[m.type]++; });
+    $('xtCat').innerHTML = t('xt.cat').map(function (c, i) {
+      return cnt[i] ? '<button type="button" role="radio" data-xcat="' + i + '" aria-checked="' + (i === X.cat) + '">' + esc(c) + ' <span>' + cnt[i] + '</span></button>' : '';
+    }).join('');
+    var open = {};
+    box.querySelectorAll('details[open]').forEach(function (d) { open[d.getAttribute('data-x')] = 1; });
+    var list = all.filter(function (m) { return m.type === X.cat; }).map(function (m) { return { m: m, r: xBest(m) }; })
+      .sort(function (a, b) { return a.r[0] - b.r[0]; });
+    var lim = X.all[X.cat] ? list.length : 8;
+    box.innerHTML = list.slice(0, lim).map(function (x) {
+      var m = x.m, sp = m.name.match(/^(Royal Enfield|Harley-Davidson|\S+)\s+(.*)$/) || ['', '', m.name], areas = [];
+      m.offers.forEach(function (o) { var a = t('areas')[PARTNERS[o.pid].a]; if (areas.indexOf(a) < 0) areas.push(a); });
+      var offers = m.offers.slice().sort(function (a, b) { return pRate(a.b, n)[0] - pRate(b.b, n)[0]; });
+      return '<li><details class="xc" data-x="' + esc(m.name) + '"' + (open[m.name] ? ' open' : '') + '><summary><span class="xc__sum">' +
+        '<span class="xc__tile">' + esc(sp[1]) + '</span>' +
+        '<span class="xc__main"><b class="xc__name">' + esc(m.name) + '</b><span class="xc__where">' + esc(areas.join(', ')) + '</span></span>' +
+        '<span class="xc__price"><b>' + esc(f('price.from', { p: money(x.r[0]) })) + '</b><small>' + esc(t(['suf.0', 'pt.sufW', 'pt.sufM'][x.r[1]])) + '</small></span>' +
+        '<svg class="xc__chev" aria-hidden="true"><use href="#i-chev-r"/></svg></span></summary>' +
+        '<ul class="xc__offers">' + offers.map(function (o) {
+          var b = o.b, sub = [];
+          if (b[0] !== m.name) sub.push(b[0]);
+          if (b[2]) sub.push(pAmt(b, b[2]) + ' ' + t('suf.1'));
+          if (b[3]) sub.push(pAmt(b, b[3]) + ' ' + t('suf.2'));
+          if (b[4]) sub.push(f('card.dep', { p: money(b[4]) }));
+          return '<li><span class="xc__o"><b>' + esc(t('areas')[PARTNERS[o.pid].a]) + '</b>' + (sub.length ? '<small>' + esc(sub.join(' · ')) + '</small>' : '') +
+            '<button type="button" class="link" data-xterms="' + o.pid + '">' + esc(t('pt.more')) + '</button></span>' +
+            '<span class="xc__op"><b>' + esc(pAmt(b, b[1])) + '</b><small>' + esc(t('suf.0')) + '</small></span>' +
+            '<button type="button" class="btn btn--accent" data-xpick="' + o.pid + ':' + o.i + '">' + esc(t('card.pick')) + '</button></li>';
+        }).join('') + '</ul></details></li>';
+    }).join('');
+    $('xtMore').hidden = list.length <= lim;
+    $('xtMore').textContent = f('xt.all', { n: list.length });
   }
 
   // ---------- request ----------
@@ -1084,6 +1144,16 @@
       }
     });
     $('mapd').addEventListener('close', function () { S.point = ''; mapPend = null; });
+    $('xtCat').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-xcat]'); if (!b) return;
+      X.cat = +b.dataset.xcat; renderExtra();
+    });
+    $('xtMore').addEventListener('click', function () { X.all[X.cat] = 1; renderExtra(); });
+    $('xtList').addEventListener('click', function (e) {
+      var el;
+      if ((el = e.target.closest('[data-xpick]'))) { var a = el.dataset.xpick.split(':'); openReqP(a[0], +a[1]); return; }
+      if ((el = e.target.closest('[data-xterms]'))) openPartner(el.dataset.xterms);
+    });
     $('ptsList').addEventListener('click', function (e) {
       var el = e.target.closest('[data-pt]'); if (el) openPartner(el.dataset.pt);
     });
