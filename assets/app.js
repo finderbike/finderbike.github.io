@@ -170,9 +170,23 @@
       ["Yamaha Filano", 0, 0, 4000]
     ] },
     N15: { a: 10, facts: ['pt.x.N15'], bikes: [] },
-    N16: { a: 9, facts: ['pt.dep.N16', 'pt.x.N16'], bikes: [] }
+    N16: { a: 9, facts: ['pt.dep.N16', 'pt.x.N16'], bikes: [] },
+    N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
+      ["Yamaha NMAX", 471, 3102, 8295],
+      ["Yamaha NMAX New", 555, 3655, 9230],
+      ["Honda ADV 160", 587, 3862, 9345],
+      ["Honda Forza 300", 725, 4767, 14128],
+      ["Yamaha XMAX 300", 830, 5458, 16175],
+      ["Yamaha XMAX 300 New", 986, 6488, 19226],
+      ["Honda ADV 350", 1048, 6895, 20434],
+      ["Yamaha XSR155", 558, 3669, 9200, 0, 1],
+      ["Honda CB300R", 841, 5240, 13877, 0, 1],
+      ["Yamaha MT-03", 1030, 6417, 16996, 0, 1],
+      ["Kawasaki Ninja 400", 1120, 6980, 18486, 0, 1],
+      ["Kawasaki Vulcan S", 0, 0, 25484, 0, 1]
+    ] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N9', 'N15', 'N16'];
+  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N9', 'N15', 'N16'];
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
