@@ -698,6 +698,11 @@
   // Одна карточка на модель, внутри предложения прокатов-партнёров. Фото нет: фото партнёра берём только с его разрешения
   var X = { cat: 0, all: {}, list: null };
   function mKey(name) { return name.replace(/ \(\d{4}\)$/, '').replace(/^(Yamaha (?:NMAX|Aerox|Filano|XMAX))(?: \d+)?$/, '$1'); }
+  // фото моделей от прокатов-партнёров (разрешение прокатов получено 28.11): img/x/<ключ>.webp 960x720 и img/x/s/<ключ>.webp 264x198
+  // ключ = mKey() маленькими буквами через дефис; файлы готовит site/tools/make-partner-photos.py, новый ключ дописывать сюда
+  var XPH = {};
+  'bmw-s1000rr ducati-monster-937 ducati-scrambler-800 ford-ranger harley-davidson-breakout-117 harley-davidson-sportster honda-cb300 honda-cb300f honda-cb500x honda-cb650r-e-clutch honda-cbr650r-e-clutch honda-nx500 honda-rebel-500 honda-x-adv-750 kawasaki-ninja-500 kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-zx-6r royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 triumph-speed-400 triumph-street-triple-765rs yamaha-aerox yamaha-filano yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09-sp yamaha-nmax yamaha-r7 yamaha-xmax yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
+  function xPhoto(name) { var s = mKey(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return XPH[s] ? s : ''; }
   function xModels() {
     if (X.list) return X.list;
     var map = {}, out = [];
@@ -732,11 +737,14 @@
       var m = x.m, sp = m.name.match(/^(Royal Enfield|Harley-Davidson|\S+)\s+(.*)$/) || ['', '', m.name], areas = [];
       m.offers.forEach(function (o) { var a = t('areas')[PARTNERS[o.pid].a]; if (areas.indexOf(a) < 0) areas.push(a); });
       var offers = m.offers.slice().sort(function (a, b) { return pRate(a.b, n)[0] - pRate(b.b, n)[0]; });
+      var ph = xPhoto(m.name);
       return '<li><details class="xc" data-x="' + esc(m.name) + '"' + (open[m.name] ? ' open' : '') + '><summary><span class="xc__sum">' +
-        '<span class="xc__tile">' + esc(sp[1]) + '</span>' +
+        (ph ? '<span class="xc__tile xc__tile--ph"><img src="img/x/s/' + ph + '.webp" width="264" height="198" alt="" loading="lazy" decoding="async"></span>' : '<span class="xc__tile">' + esc(sp[1]) + '</span>') +
         '<span class="xc__main"><b class="xc__name">' + esc(m.name) + '</b><span class="xc__where">' + esc(areas.join(', ')) + '</span></span>' +
         '<span class="xc__price"><b>' + esc(f('price.from', { p: money(x.r[0]) })) + '</b><small>' + esc(t(['suf.0', 'pt.sufW', 'pt.sufM'][x.r[1]])) + '</small></span>' +
         '<svg class="xc__chev" aria-hidden="true"><use href="#i-chev-r"/></svg></span></summary>' +
+        '<div class="xc__body' + (ph ? ' xc__body--ph' : '') + '">' +
+        (ph ? '<figure class="xc__fig"><img src="img/x/' + ph + '.webp" width="960" height="720" alt="' + esc(m.name) + '" loading="lazy" decoding="async"><figcaption>' + esc(t('xt.photo')) + '</figcaption></figure>' : '') +
         '<ul class="xc__offers">' + offers.map(function (o) {
           var b = o.b, sub = [];
           if (b[0] !== m.name) sub.push(b[0]);
@@ -747,7 +755,7 @@
             '<button type="button" class="link" data-xterms="' + o.pid + '">' + esc(t('pt.more')) + '</button></span>' +
             '<span class="xc__op"><b>' + esc(pAmt(b, b[1])) + '</b><small>' + esc(t('suf.0')) + '</small></span>' +
             '<button type="button" class="btn btn--accent" data-xpick="' + o.pid + ':' + o.i + '">' + esc(t('card.pick')) + '</button></li>';
-        }).join('') + '</ul></details></li>';
+        }).join('') + '</ul></div></details></li>';
     }).join('');
     $('xtMore').hidden = list.length <= lim;
     $('xtMore').textContent = f('xt.all', { n: list.length });
@@ -785,7 +793,8 @@
       }).join('');
     }
     if (pb) {
-      bk.innerHTML = '<span class="req__ic">' + icon('i-pin') + '</span><div><b>' + esc(pb[0]) + '</b><span>' +
+      var pph = xPhoto(pb[0]);
+      bk.innerHTML = (pph ? '<img src="img/x/s/' + pph + '.webp" width="264" height="198" alt="">' : '<span class="req__ic">' + icon('i-pin') + '</span>') + '<div><b>' + esc(pb[0]) + '</b><span>' +
         esc(pAmt(pb, pb[1]) + ' ' + t('suf.0') + ' · ' + t('map.pT') + ', ' + t('areas')[PARTNERS[R.pb.pid].a]) + '</span></div>';
     }
     if (b) {
