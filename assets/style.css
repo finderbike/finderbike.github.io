@@ -589,3 +589,34 @@ html.has-picks .ft{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .rp__x{display:grid;place-items:center;width:36px;height:36px;flex:none;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--ink-3);cursor:pointer}
 .rp__x svg{width:16px;height:16px}
 .rp__x:hover{color:#e2574c}
+
+/* прокаты-партнёры: карточки под каталогом, строки прайса в панели карты, плашка модели в заявке */
+.pts{margin-top:36px}
+.pts__t{font-size:clamp(22px,4.4vw,28px)}
+.pts__sub{margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--ink-3);max-width:72ch}
+.pts__list{display:flex;gap:10px;margin:16px -16px 0;padding:2px 16px 8px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none}
+.pts__list::-webkit-scrollbar{display:none}
+.pts__list li{flex:none;width:244px;scroll-snap-align:start}
+.pt{display:flex;flex-direction:column;gap:4px;width:100%;height:100%;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.pt:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.pt.is-near{border-color:var(--hot-a)}
+.pt__area{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink)}
+.pt__area svg{width:15px;height:15px;flex:none}
+.pt__area em{margin-left:auto;padding:2px 8px;border-radius:999px;background:var(--hot-soft);color:var(--hot-ink);font-style:normal;font-size:11.5px;letter-spacing:0;text-transform:none;white-space:nowrap}
+.pt__price{margin-top:4px;font:700 22px/1.15 var(--f-head);letter-spacing:-.01em}
+.pt__price small{display:block;margin-top:3px;font:400 13px/1.3 var(--f-body);letter-spacing:0;color:var(--ink-3)}
+.pt__meta{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.pt__go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;font-weight:600;font-size:14px;color:var(--accent-ink)}
+.pt__go svg{width:16px;height:16px}
+@media (min-width:900px){
+  .pts{margin-top:48px}
+  .pts__list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 0;padding:0;overflow:visible}
+  .pts__list li{width:auto}
+}
+.mp__list--pt li{align-items:flex-start}
+.mp__list--pt .mp__bn small{margin-top:2px;line-height:1.35}
+.mp__list--pt .mp__pick{margin-top:2px}
+.mp__note{margin-top:10px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.mapd .mp__note+.btn{margin-top:12px}
+.req__ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink)}
+.req__ic svg{width:22px;height:22px}
