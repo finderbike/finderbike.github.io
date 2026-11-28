@@ -672,3 +672,27 @@ html.has-picks .ft{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .xc__body--ph .xc__offers{padding:0}
   .xc__body--ph .xc__offers li:first-child{border-top:0;padding-top:0}
 }
+
+/* палитра цветов модели: кружок = цвет, в котором модель снята у прокатов-партнёров */
+.clr{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;margin-top:6px;margin-left:-3px}
+.clr>svg{width:17px;height:17px;flex:none;margin:0 3px;color:var(--ink-3)}
+.clr__b{position:relative;width:30px;height:30px;flex:none;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.clr__b::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(12,22,24,.22);transition:transform .15s var(--ease)}
+.clr__b:hover::before{transform:scale(1.12)}
+.clr__b[aria-checked="true"]::after{content:"";position:absolute;inset:1.5px;border-radius:50%;border:2px solid var(--accent)}
+.clr__b:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.clr__b--black{--c:#1c1e20}.clr__b--white{--c:#fbfbf8}.clr__b--grey{--c:#7f868d}.clr__b--dgrey{--c:#3b424b}.clr__b--silver{--c:#c5c9cd}
+.clr__b--red{--c:#c5202f}.clr__b--blue{--c:#2a4ea8}.clr__b--green{--c:#4c6b50}.clr__b--cream{--c:#ebe3cf}.clr__b--teal{--c:#1e4f5c}.clr__b--turquoise{--c:#2fb9c6}
+.clr__note{margin-top:4px;font-size:12.5px;line-height:1.35;color:var(--ink-3)}
+.card .clr{margin-top:5px}
+.gal__col{margin-top:12px}
+.gal__colL{font-size:13.5px;color:var(--ink-3)}
+.gal__colL b{font-weight:600;color:var(--ink)}
+.gal__col .clr{margin-top:2px}
+.xc__dots{display:flex;gap:4px;margin-top:5px}
+.xc__dots i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(12,22,24,.22)}
+.xc__fig .clr{margin-top:6px}
+.xc__fig figcaption span{display:block}
+.xc__fig figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.xc__fig figcaption a:hover{color:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){.clr__b::before{transition:none}}

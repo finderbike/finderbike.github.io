@@ -72,7 +72,7 @@
       ["Yamaha XMAX", 800, 5000],
       ["Honda Forza", 800, 5000],
       ["Honda ADV 350", 800, 5000],
-      ["Toyota Ativ", 1200, 8000, 0, 0, 2]
+      ["Toyota Yaris Ativ", 1200, 8000, 0, 0, 2]
     ] },
     N5: { a: 0, h: '10:00-19:00', ah: 1, facts: ['pt.dep.N5', 'pt.del.N5', 'pt.x.N5'], bikes: [
       ["Yamaha NMAX", 690, 3850, 12000, 6000, 0],
@@ -148,8 +148,30 @@
       ["Honda PCX (2023-24)", 0, 0, 7000],
       ["Honda PCX (2025-26)", 0, 0, 9000]
     ] },
-    N11: { a: 5, h: '09:00-19:00', c: [2], facts: ['pt.dep.N11', 'pt.del.N11', 'pt.x.N11'], bikes: [
-      ["Honda Click 160 ABS", 0, 0, 6000]
+    // N11: цены с сайта самого проката на 29.11.2026: сутки, неделя = ставка «1 week» x 7, месяц. Залог из письменных условий
+    // Click 160: месяц «от», потому что прокат письменно называл 6 000, а на его сайте 7 200
+    N11: { a: 5, h: '09:00-19:00', facts: ['pt.dep.N11', 'pt.del.N11', 'pt.x.N11'], bikes: [
+      ["Honda Scoopy", 400, 2303, 5400, 3000],
+      ["Yamaha Fazzio", 400, 2303, 5400, 3000],
+      ["Yamaha Fino", 400, 2303, 5400, 3000],
+      ["Honda Click 125", 500, 2597, 6200, 3000],
+      ["Honda Lead", 500, 2597, 6200, 3000],
+      ["Yamaha Filano", 500, 2597, 6200, 3000],
+      ["Honda Click 160", 600, 3080, 6000, 3000, 0, 1],
+      ["Honda ADV 160", 700, 3850, 9000, 3000],
+      ["Honda PCX 160", 700, 3850, 9000, 3000],
+      ["Yamaha NMAX", 700, 3850, 9000, 3000],
+      ["Honda ADV 350", 1200, 6650, 15500, 5000],
+      ["Honda Forza 350", 1200, 6650, 15500, 5000],
+      ["Yamaha XMAX", 1200, 6650, 15500, 5000],
+      ["Honda CL300", 1000, 5600, 12600, 0, 1],
+      ["Honda CBR500R", 1500, 7700, 16800, 0, 1],
+      ["Toyota Vios", 1400, 7000, 19800, 10000, 2],
+      ["Mazda 2", 1500, 8400, 21000, 10000, 2],
+      ["Toyota Yaris", 1500, 8400, 21000, 10000, 2],
+      ["Toyota Yaris Ativ", 1600, 9100, 22500, 10000, 2],
+      ["Toyota Veloz", 2000, 11200, 30000, 10000, 2],
+      ["Toyota Yaris Cross", 2000, 11200, 30000, 10000, 2]
     ] },
     N12: { a: 4, h: '09:00-21:00', facts: ['pt.dep.N12', 'pt.x.N12'], bikes: [
       ["Honda Click 125", 300, 0, 5500],
@@ -228,6 +250,73 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function icon(id) { return '<svg aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  // ---------- цвета моделей ----------
+  // Палитра: цвета, в которых модель снята у прокатов-партнёров. Выбор цвета меняет фото и уходит в заявку как пожелание: наличие цвета проверяем до брони
+  // Основной каталог: семейство -> [[цвет, файл]]. Файл = id байка (img/<id>.webp, первый кадр его галереи) или c/<имя> (img/c/<имя>.webp, 800x800)
+  // Файлы c/... и x/...-<цвет> готовит site/tools/make-color-photos.py
+  var CM = {
+    'scoopy-110': [['black', 'scoopy-110cc-standard'], ['cream', 'c/honda-scoopy-cream']],
+    'click-125': [['red', 'click-125cc-standard'], ['white', 'c/honda-click-125-white']],
+    'click-160': [['black', 'click-160cc-standard'], ['grey', 'click-160cc-abs'], ['green', 'click-160cc-abs-new-gen']],
+    'pcx-160': [['white', 'pcx-160cc-standard'], ['red', 'pcx-160cc-abs'], ['dgrey', 'pcx-160cc-roadsync'], ['silver', 'c/honda-pcx-160-silver']],
+    'adv-160': [['green', 'adv-160cc-abs'], ['blue', 'adv-160cc-roadsync'], ['grey', 'c/honda-adv-160-grey']],
+    'forza-350': [['black', 'forza-350cc-abs'], ['white', 'forza-350cc-roadsync'], ['red', 'c/honda-forza-350-red'], ['grey', 'c/honda-forza-350-grey']],
+    'adv-350': [['silver', 'adv-350cc-abs'], ['blue', 'adv-350cc-roadsync'], ['red', 'c/honda-adv-350-red'], ['black', 'c/honda-adv-350-black'], ['white', 'c/honda-adv-350-white']]
+  };
+  // «Другие модели»: ключ фото -> [[цвет, хвост имени файла]]: img/x/<ключ>[-<хвост>].webp
+  var CX = {
+    'yamaha-nmax': [['teal', ''], ['white', 'white'], ['grey', 'grey']],
+    'yamaha-xmax': [['red', ''], ['white', 'white'], ['grey', 'grey']],
+    'yamaha-fazzio': [['turquoise', ''], ['white', 'white']],
+    'honda-lead': [['white', ''], ['black', 'black']],
+    'harley-davidson-sportster': [['green', ''], ['red', 'red']]
+  };
+  // Снимки со свободной лицензией с Wikimedia Commons (у прокатов чистого фото модели нет): файл -> [автор, лицензия, страница снимка]
+  var XCR = {
+    'ducati-streetfighter-v2': ["Mdv042", "CC BY-SA 4.0", "File:2022_Ducati_Streetfighter_V2.jpg"],
+    'honda-cb300r': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Honda_CB300R.png"],
+    'honda-cbr500r': ["Hondianer", "CC BY-SA 4.0", "File:CBR500R_PC70.jpg"],
+    'honda-cl300': ["Chanokchon", "CC BY-SA 4.0", "File:2023_Honda_CL300.jpg"],
+    'honda-lead': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Honda_Lead_125.jpg"],
+    'honda-lead-black': ["Chanokchon", "CC BY-SA 4.0", "File:2026_Honda_Lead_125_ABS.jpg"],
+    'honda-rebel-1100': ["Chanokchon", "CC BY-SA 4.0", "File:2021_Honda_Rebel_1100_MT.jpg"],
+    'kawasaki-ninja-400': ["Mr.choppers", "CC BY-SA 4.0", "File:Kawasaki_Ninja_400_KRT_Edition_(facelift_model)_right_side.jpg"],
+    'kawasaki-zx-4r': ["Oq10pass", "CC0", "File:Kawasaki_Ninja_ZX-4R_SE_%2726_(1).jpg"],
+    'yamaha-fazzio': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Yamaha_Fazzio_Standard.png"],
+    'yamaha-fazzio-white': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Yamaha_Fazzio_Smart_Key.png"],
+    'yamaha-fino': ["Fadlullah Baso", "CC BY-SA 4.0", "File:Fino_Yamaha_125.jpg"],
+    'yamaha-mt-03': ["PekePON", "CC BY-SA 4.0", "File:YAMAHA_MT-03_at_the_Tokyo_Motor_Show_2015.jpg"],
+    'yamaha-mt-09': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Yamaha_MT-09.jpg"],
+    'yamaha-nmax-grey': ["Chanokchon", "CC BY-SA 4.0", "File:2025_Yamaha_NMAX_155_Tech_MAX.jpg"],
+    'yamaha-nmax-white': ["Chanokchon", "CC BY-SA 4.0", "File:2025_Yamaha_NMAX_155_Standard.jpg"],
+    'yamaha-xmax-grey': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Yamaha_XMAX_300_Tech_MAX.jpg"],
+    'yamaha-xsr155': ["Bonel14", "CC BY-SA 4.0", "File:Yamaha_XSR_155.jpg"]
+  };
+  var LIC = { 'CC BY-SA 4.0': 'by-sa/4.0/', 'CC BY 4.0': 'by/4.0/', 'CC0': 'publicdomain/zero/1.0/' };
+  // Выбор посетителя: ключ (id байка или x:<ключ фото>) -> номер цвета. Ключ появляется только после клика по цвету
+  var CSEL = {};
+  function cn(c, lg) { return (t('col.n', lg) || {})[c] || c; }
+  function bCols(b) {
+    var l = CM[b.id.replace(/cc-.*$/, '')]; if (!l) return null;
+    return l.filter(function (e) { return e[1] === b.id; }).concat(l.filter(function (e) { return e[1] !== b.id; }));
+  }
+  function bCol(b) { var l = bCols(b); return l ? l[CSEL[b.id] || 0] : null; }
+  function bImg(b) { var c = bCol(b); return 'img/' + (c ? c[1] : b.id) + '.webp'; }
+  // Цвет названо явно: только тогда он попадает в заявку
+  function bColPicked(b, lg) { return b.id in CSEL ? cn(bCol(b)[0], lg) : ''; }
+  function xFile(ph) { var l = CX[ph], c = l && l[CSEL['x:' + ph] || 0]; return c && c[1] ? ph + '-' + c[1] : ph; }
+  function xColPicked(ph, lg) { return ph && ('x:' + ph) in CSEL ? cn(CX[ph][CSEL['x:' + ph]][0], lg) : ''; }
+  function swHTML(key, list, sel) {
+    return '<div class="clr" role="radiogroup" aria-label="' + esc(t('col.l')) + '">' + icon('i-palette') + list.map(function (c, i) {
+      return '<button type="button" class="clr__b clr__b--' + c[0] + '" role="radio" aria-checked="' + (i === sel) + '" data-col="' + esc(key) + ':' + i + '" title="' + esc(cn(c[0])) + '" aria-label="' + esc(t('col.l') + ': ' + cn(c[0])) + '"></button>';
+    }).join('') + '</div>';
+  }
+  function xCredit(file) {
+    var c = XCR[file]; if (!c) return esc(t('xt.photo'));
+    return esc(t('xt.ex')) + ': <a href="https://commons.wikimedia.org/wiki/' + encodeURI(c[2]) + '" target="_blank" rel="noopener">' + esc(c[0]) + ', Wikimedia Commons</a>, ' +
+      '<a href="https://creativecommons.org/' + (c[1] === 'CC0' ? '' : 'licenses/') + LIC[c[1]] + '" target="_blank" rel="noopener">' + esc(c[1]) + '</a>. ' + esc(t('xt.exN'));
+  }
+
   function isoToday() {
     var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
     return d.toISOString().slice(0, 10);
@@ -433,15 +522,16 @@
     var n = (G[b.id] || []).length;
     var tags = '<span class="tag">' + b.cc + ' cc</span>' + (b.two ? '<span class="tag tag--two">' + esc(t('flt.two')) + '</span>' : '');
     var q = price(b), pm = priceMain(q);
-    var name = 'Honda ' + b.name;
+    var name = 'Honda ' + b.name, cols = bCols(b);
     return '<li class="card" data-id="' + b.id + '">' +
       '<button type="button" class="card__ph" data-gal aria-label="' + esc(t('card.more') + ': ' + name) + '">' +
-        '<img src="img/' + b.id + '.webp" width="800" height="800" loading="lazy" decoding="async" alt="' + esc(f('card.alt', { name: b.name })) + '">' +
+        '<img src="' + bImg(b) + '" width="800" height="800" loading="lazy" decoding="async" alt="' + esc(f('card.alt', { name: b.name })) + '">' +
         (n ? '<span class="card__phn">' + icon('i-cam') + n + '</span>' : '') +
       '</button>' +
       '<div class="card__main"><span class="brand">Honda</span>' +
         '<h3 class="card__name"><button type="button" data-gal>' + esc(b.name) + '</button></h3>' +
         '<div class="tags">' + tags + '</div>' +
+        (cols ? swHTML(b.id, cols, CSEL[b.id] || 0) : '') +
         '<button type="button" class="link card__more" data-gal>' + esc(t('card.more')) + icon('i-arrow') + '</button>' +
       '</div>' +
       '<ul class="checks">' + checksFor(b, true).map(function (c) { return '<li>' + icon('i-check') + '<span>' + esc(c) + '</span></li>'; }).join('') + '</ul>' +
@@ -466,7 +556,7 @@
     bar.hidden = !n;
     document.documentElement.classList.toggle('has-picks', !!n);
     if (n) {
-      $('picksImgs').innerHTML = S.picks.slice(-3).map(function (id) { return '<img src="img/' + id + '.webp" width="800" height="800" alt="">'; }).join('');
+      $('picksImgs').innerHTML = S.picks.slice(-3).map(function (id) { return '<img src="' + bImg(byId(id)) + '" width="800" height="800" alt="">'; }).join('');
       $('picksN').textContent = f('picks.bar', { n: n });
     }
     if ($('swd').open && !$('deckEnd').hidden) renderDeck();
@@ -492,7 +582,7 @@
     if (b.two) meta.push(t('flt.two'));
     if (b.abs) meta.push('ABS');
     return '<article class="dc" data-id="' + b.id + '" data-pos="' + pos + '"' + (pos ? ' aria-hidden="true"' : '') + '>' +
-      '<img src="img/' + b.id + '.webp" width="800" height="800" ' + (pos > 1 ? 'loading="lazy" ' : '') + 'decoding="async" draggable="false" alt="' + esc(f('card.alt', { name: b.name })) + '">' +
+      '<img src="' + bImg(b) + '" width="800" height="800" ' + (pos > 1 ? 'loading="lazy" ' : '') + 'decoding="async" draggable="false" alt="' + esc(f('card.alt', { name: b.name })) + '">' +
       '<span class="dc__stamp dc__stamp--like">' + esc(t('sw.likeStamp')) + '</span>' +
       '<span class="dc__stamp dc__stamp--nope">' + esc(t('sw.nopeStamp')) + '</span>' +
       '<span class="dc__n">' + esc(f('sw.count', { i: i + 1, n: n })) + '</span>' +
@@ -609,17 +699,29 @@
 
   // ---------- gallery ----------
   var galBike = null, galIdx = 0, galRaf = 0;
+  // Кадры галереи: [файл, ширина, высота, миниатюра]. Если выбран не родной цвет байка, его фото идёт первым
+  function galSlides(b) {
+    var out = (G[b.id] || []).map(function (wh, i) { return ['img/g/' + b.id + '/' + (i + 1) + '.webp', wh[0], wh[1], 'img/g/' + b.id + '/' + (i + 1) + 't.webp']; });
+    var c = bCol(b);
+    if (c && c[1] !== b.id) {
+      var g = G[c[1]];
+      out.unshift(g ? ['img/g/' + c[1] + '/1.webp', g[0][0], g[0][1], 'img/g/' + c[1] + '/1t.webp'] : ['img/' + c[1] + '.webp', 800, 800, 'img/' + c[1] + '.webp']);
+    }
+    return out;
+  }
+  function galBuild() {
+    var b = galBike, sl = galSlides(b), name = 'Honda ' + b.name;
+    $('galTrack').innerHTML = sl.map(function (x, i) {
+      return '<div class="gal__slide" role="group" aria-roledescription="slide"><img src="' + x[0] + '" width="' + x[1] + '" height="' + x[2] + '"' +
+        (i < 2 ? '' : ' loading="lazy"') + ' decoding="async" alt="' + esc(name + ', ' + f('d.counter', { i: i + 1, n: sl.length })) + '"></div>';
+    }).join('');
+    $('galThumbs').innerHTML = sl.map(function (x, i) {
+      return '<button type="button" data-i="' + i + '" aria-label="' + esc(f('d.counter', { i: i + 1, n: sl.length })) + '"><img src="' + x[3] + '" width="200" height="200" loading="lazy" alt=""></button>';
+    }).join('');
+  }
   function openGal(b, start) {
     galBike = b; galIdx = start || 0;
-    var sizes = G[b.id] || [];
-    var name = 'Honda ' + b.name;
-    $('galTrack').innerHTML = sizes.map(function (wh, i) {
-      return '<div class="gal__slide" role="group" aria-roledescription="slide"><img src="img/g/' + b.id + '/' + (i + 1) + '.webp" width="' + wh[0] + '" height="' + wh[1] + '"' +
-        (i < 2 ? '' : ' loading="lazy"') + ' decoding="async" alt="' + esc(name + ', ' + f('d.counter', { i: i + 1, n: sizes.length })) + '"></div>';
-    }).join('');
-    $('galThumbs').innerHTML = sizes.map(function (wh, i) {
-      return '<button type="button" data-i="' + i + '" aria-label="' + esc(f('d.counter', { i: i + 1, n: sizes.length })) + '"><img src="img/g/' + b.id + '/' + (i + 1) + 't.webp" width="200" height="200" loading="lazy" alt=""></button>';
-    }).join('');
+    galBuild();
     renderGalPanel();
     showDlg($('gal'));
     $('galTrack').scrollLeft = 0;
@@ -637,6 +739,11 @@
     if (b.studio) notes.push(t('d.studio'));
     $('galNote').hidden = !notes.length;
     $('galNote').textContent = notes.join('. ');
+    var cols = bCols(b), gc = $('galCol');
+    if (gc) {
+      gc.hidden = !cols;
+      if (cols) gc.innerHTML = '<p class="gal__colL">' + esc(t('col.l')) + ': <b>' + esc(cn(bCol(b)[0])) + '</b></p>' + swHTML(b.id, cols, CSEL[b.id] || 0) + '<p class="clr__note">' + esc(t('col.note')) + '</p>';
+    }
     var q = price(b), pm = priceMain(q);
     $('galCalc').innerHTML = n
       ? '<p class="gcalc__l">' + esc(t('d.calc')) + ': ' + esc(daysText(n)) + '</p><p class="gcalc__v"><b>' + esc(money(q.perDay)) + '</b> ' + esc(t('suf.0')) + '</p>' + priceSubs(q).join('')
@@ -762,13 +869,14 @@
   }
 
   // ---------- models the main partner does not have ----------
-  // Одна карточка на модель, внутри предложения прокатов-партнёров. Фото нет: фото партнёра берём только с его разрешения
+  // Одна карточка на модель, внутри предложения прокатов-партнёров. Одна и та же модель у разных прокатов = одни и те же фото и палитра цветов
   var X = { cat: 0, all: {}, list: null };
-  function mKey(name) { return name.replace(/ \(\d{4}\)$/, '').replace(/^(Yamaha (?:NMAX|Aerox|Filano|XMAX))(?: \d+)?$/, '$1'); }
+  function mKey(name) { return name.replace(/ \(\d{4}\)$/, '').replace(/ New$/, '').replace(/^(Yamaha (?:NMAX|Aerox|Filano|XMAX))(?: \d+)?$/, '$1'); }
   // фото моделей от прокатов-партнёров (разрешение прокатов получено 28.11): img/x/<ключ>.webp 960x720 и img/x/s/<ключ>.webp 264x198
-  // ключ = mKey() маленькими буквами через дефис; файлы готовит site/tools/make-partner-photos.py, новый ключ дописывать сюда
+  // ключ = mKey() маленькими буквами через дефис; файлы готовят site/tools/make-partner-photos.py и make-color-photos.py, новый ключ дописывать сюда
+  // с 29.11: машины N11 вырезаны из его баннеров без названия и текста; модели из XCR сняты не прокатом, под фото стоит автор и лицензия
   var XPH = {};
-  'bmw-s1000rr ducati-monster-937 ducati-scrambler-800 ford-ranger harley-davidson-breakout-117 harley-davidson-sportster honda-cb300 honda-cb300f honda-cb500x honda-cb650r-e-clutch honda-cbr650r-e-clutch honda-nx500 honda-rebel-500 honda-x-adv-750 kawasaki-ninja-500 kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-zx-6r royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 triumph-speed-400 triumph-street-triple-765rs yamaha-aerox yamaha-filano yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09-sp yamaha-nmax yamaha-r7 yamaha-xmax yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
+  'bmw-s1000rr ducati-monster-937 ducati-scrambler-800 ducati-streetfighter-v2 ford-ranger harley-davidson-breakout-117 harley-davidson-sportster honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r-e-clutch honda-cbr500r honda-cbr650r-e-clutch honda-cl300 honda-lead honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-zx-4r kawasaki-zx-6r mazda-2 royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-speed-400 triumph-street-triple-765rs yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-nmax yamaha-r7 yamaha-xmax yamaha-xsr155 yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
   function xPhoto(name) { var s = mKey(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return XPH[s] ? s : ''; }
   function xModels() {
     if (X.list) return X.list;
@@ -805,14 +913,16 @@
       var m = x.m, sp = m.name.match(/^(Royal Enfield|Harley-Davidson|\S+)\s+(.*)$/) || ['', '', m.name], areas = [];
       m.offers.forEach(function (o) { var a = t('areas')[PARTNERS[o.pid].a]; if (areas.indexOf(a) < 0) areas.push(a); });
       var offers = m.offers.slice().sort(function (a, b) { return pRate(a.b, n)[0] - pRate(b.b, n)[0]; });
-      var ph = xPhoto(m.name);
+      var ph = xPhoto(m.name), pf = ph && xFile(ph), xc = ph && CX[ph];
       return '<li><details class="xc" data-x="' + esc(m.name) + '"' + (open[m.name] ? ' open' : '') + '><summary><span class="xc__sum">' +
-        (ph ? '<span class="xc__tile xc__tile--ph"><img src="img/x/s/' + ph + '.webp" width="264" height="198" alt="" loading="lazy" decoding="async"></span>' : '<span class="xc__tile">' + esc(sp[1]) + '</span>') +
-        '<span class="xc__main"><b class="xc__name">' + esc(m.name) + '</b><span class="xc__where">' + esc(areas.join(', ')) + '</span></span>' +
+        (ph ? '<span class="xc__tile xc__tile--ph"><img src="img/x/s/' + pf + '.webp" width="264" height="198" alt="" loading="lazy" decoding="async"></span>' : '<span class="xc__tile">' + esc(sp[1]) + '</span>') +
+        '<span class="xc__main"><b class="xc__name">' + esc(m.name) + '</b><span class="xc__where">' + esc(areas.join(', ')) + '</span>' +
+        (xc ? '<span class="xc__dots" aria-hidden="true">' + xc.map(function (c) { return '<i class="clr__b--' + c[0] + '"></i>'; }).join('') + '</span>' : '') + '</span>' +
         '<span class="xc__price"><b>' + esc(f('price.from', { p: money(x.r[0]) })) + '</b><small>' + esc(t(['suf.0', 'pt.sufW', 'pt.sufM'][x.r[1]])) + '</small></span>' +
         '<svg class="xc__chev" aria-hidden="true"><use href="#i-chev-r"/></svg></span></summary>' +
         '<div class="xc__body' + (ph ? ' xc__body--ph' : '') + '">' +
-        (ph ? '<figure class="xc__fig"><img src="img/x/' + ph + '.webp" width="960" height="720" alt="' + esc(m.name) + '" loading="lazy" decoding="async"><figcaption>' + esc(t('xt.photo')) + '</figcaption></figure>' : '') +
+        (ph ? '<figure class="xc__fig"><img src="img/x/' + pf + '.webp" width="960" height="720" alt="' + esc(m.name) + '" loading="lazy" decoding="async">' +
+          (xc ? swHTML('x:' + ph, xc, CSEL['x:' + ph] || 0) : '') + '<figcaption>' + (xc ? '<span>' + esc(t('col.ask')) + '</span>' : '') + '<span>' + xCredit(pf) + '</span></figcaption></figure>' : '') +
         '<ul class="xc__offers">' + offers.map(function (o) {
           var b = o.b, sub = [];
           if (b[0] !== m.name) sub.push(b[0]);
@@ -856,20 +966,23 @@
     if (!b && R.picks) {
       bk.innerHTML = S.picks.map(function (id) {
         var pb = byId(id), q = price(pb), pm = priceMain(q);
-        return '<div class="rp"><img src="img/' + id + '.webp" width="800" height="800" alt=""><div><b>Honda ' + esc(pb.name) + '</b><span>' + esc(pm.b + ' ' + pm.s) + '</span></div>' +
+        var pc = bColPicked(pb);
+        return '<div class="rp"><img src="' + bImg(pb) + '" width="800" height="800" alt=""><div><b>Honda ' + esc(pb.name) + '</b><span>' + esc(pm.b + ' ' + pm.s + (pc ? ' · ' + pc : '')) + '</span></div>' +
           '<button type="button" class="rp__x" data-unpick="' + id + '" aria-label="' + esc(t('picks.remove') + ': Honda ' + pb.name) + '">' + icon('i-x') + '</button></div>';
       }).join('');
     }
     if (pb) {
-      var pph = xPhoto(pb[0]);
-      bk.innerHTML = (pph ? '<img src="img/x/s/' + pph + '.webp" width="264" height="198" alt="">' : '<span class="req__ic">' + icon('i-pin') + '</span>') + '<div><b>' + esc(pb[0]) + '</b><span>' +
-        esc(pMain(pb) + ' · ' + t('map.pT') + ', ' + t('areas')[PARTNERS[R.pb.pid].a]) + '</span></div>';
+      var pph = xPhoto(pb[0]), xpc = xColPicked(pph);
+      bk.innerHTML = (pph ? '<img src="img/x/s/' + xFile(pph) + '.webp" width="264" height="198" alt="">' : '<span class="req__ic">' + icon('i-pin') + '</span>') + '<div><b>' + esc(pb[0]) + '</b><span>' +
+        esc(pMain(pb) + ' · ' + t('map.pT') + ', ' + t('areas')[PARTNERS[R.pb.pid].a] + (xpc ? ' · ' + t('col.l').toLowerCase() + ': ' + xpc : '')) + '</span></div>';
     }
     if (b) {
       var q = price(b), pm = priceMain(q);
-      bk.innerHTML = '<img src="img/' + b.id + '.webp" width="800" height="800" alt="">' +
+      var bc = bColPicked(b);
+      bk.innerHTML = '<img src="' + bImg(b) + '" width="800" height="800" alt="">' +
         '<div><b>Honda ' + esc(b.name) + '</b><span>' + esc(pm.b + ' ' + pm.s) +
-        (q.n > 1 ? ' · ' + esc(f('calc.total', { p: money(q.total), d: daysText(q.n) })) : '') + ' · ' + esc(f('card.dep', { p: money(b.dep) })) + '</span></div>';
+        (q.n > 1 ? ' · ' + esc(f('calc.total', { p: money(q.total), d: daysText(q.n) })) : '') + ' · ' + esc(f('card.dep', { p: money(b.dep) })) +
+        (bc ? ' · ' + esc(t('col.l').toLowerCase() + ': ' + bc) : '') + '</span></div>';
     }
     $('rFrom').value = S.from; $('rTo').value = S.to;
     syncDateMins($('rFrom'), $('rTo'));
@@ -901,8 +1014,8 @@
     if (R.picks && !R.bike) {
       lines.push(M('msg.picks') + ':');
       S.picks.forEach(function (id) {
-        var pb = byId(id), q = price(pb);
-        lines.push('- Honda ' + pb.name + ': ' + (q.from
+        var pb = byId(id), q = price(pb), pc = bColPicked(pb, ml);
+        lines.push('- Honda ' + pb.name + (pc ? ' (' + pc + ')' : '') + ': ' + (q.from
           ? f('price.from', { p: money(q.perDay, ml) }, ml) + ' ' + t('suf.3', ml)
           : money(q.perDay, ml) + ' ' + t('suf.0', ml) + ', ' + f('calc.total', { p: money(q.total, ml), d: daysText(q.n, ml) }, ml)));
       });
@@ -915,6 +1028,9 @@
         : money(q.perDay, ml) + ' ' + t('suf.0', ml) + ', ' + f('calc.total', { p: money(q.total, ml), d: daysText(q.n, ml) }, ml)));
     }
     if (pb) lines.push(M('msg.price') + ': ' + pMain(pb, ml));
+    // цвет попадает в заявку, только если посетитель сам нажал на него в палитре
+    var col = R.bike ? bColPicked(R.bike, ml) : pb ? xColPicked(xPhoto(pb[0]), ml) : '';
+    if (col) lines.push(M('msg.color') + ': ' + col + ', ' + M('msg.colorIf'));
     var pt = R.pb ? R.pb.pid : S.point;
     if (pt) lines.push(M('msg.point') + ': ' + pt);
     if (R.exp != null) lines.push(M('msg.exp') + ': ' + t('exp', ml)[R.exp]);
@@ -1150,6 +1266,25 @@
       else if (e.target.closest('[data-gal]')) openGal(b, 0);
     });
     $('ctaBtn').addEventListener('click', function () { openReq(null); });
+    // выбор цвета: в карточке каталога, в галерее и в блоке «Другие модели»
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-col]'); if (!el) return;
+      var v = el.dataset.col, k = v.lastIndexOf(':'), key = v.slice(0, k), box = el.closest('#gal, #xtList, #cards');
+      CSEL[key] = +v.slice(k + 1);
+      if (key.indexOf('x:') === 0) renderExtra();
+      else {
+        var bk = byId(key), card = $('cards').querySelector('.card[data-id="' + key + '"]');
+        if (card) {
+          card.querySelector('.card__ph img').src = bImg(bk);
+          card.querySelectorAll('[data-col]').forEach(function (x, i) { x.setAttribute('aria-checked', String(i === CSEL[key])); });
+        }
+        if ($('gal').open && galBike === bk) { galBuild(); galIdx = 0; $('galTrack').scrollLeft = 0; renderGalPanel(); }
+        renderPicks();
+      }
+      // блок перерисован: возвращаем фокус на нажатый цвет
+      var again = box && box.querySelector('[data-col="' + v + '"]');
+      if (again && again !== document.activeElement) again.focus({ preventScroll: true });
+    });
 
     // подборка и колода
     document.addEventListener('click', function (e) {
