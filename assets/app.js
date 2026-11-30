@@ -200,6 +200,14 @@
       ["Mazda 2", 1000, 0, 22000, 5000, 2],
       ["Mitsubishi Attrage", 900, 0, 20000, 5000, 2]
     ] },
+    N20: { a: 10, h: '08:00-20:00', facts: ['pt.dep.N20', 'pt.del.N20', 'pt.x.N20'], bikes: [
+      ["Toyota Yaris Ativ", 1490, 8900, 20900, 5000, 2],
+      ["Honda City Turbo", 1590, 9500, 21900, 5000, 2],
+      ["Toyota Yaris Cross", 2190, 13500, 28300, 5000, 2],
+      ["Jaecoo J5 EV", 1790, 10900, 36500, 5000, 2],
+      ["Chery V23 EV", 2090, 13500, 44400, 5000, 2],
+      ["Deepal S05 Max EV", 2490, 15500, 44300, 5000, 2]
+    ] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295],
       ["Yamaha NMAX New", 555, 3655, 9230],
@@ -215,7 +223,7 @@
       ["Kawasaki Vulcan S", 0, 0, 25484, 0, 1]
     ] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N19', 'N9', 'N15', 'N16', 'N18'];
+  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N19', 'N20', 'N9', 'N15', 'N16', 'N18'];
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
