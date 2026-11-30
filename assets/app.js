@@ -208,6 +208,14 @@
       ["Chery V23 EV", 2090, 13500, 44400, 5000, 2],
       ["Deepal S05 Max EV", 2490, 15500, 44300, 5000, 2]
     ] },
+    N21: { a: 9, facts: ['pt.dep.N21', 'pt.del.N21'], bikes: [
+      ["Honda PCX", 400, 2000, 6000, 5000, 0],
+      ["Yamaha NMAX", 400, 2000, 6000, 5000, 0],
+      ["Toyota Vios", 800, 5000, 17000, 5000, 2],
+      ["Toyota Yaris Ativ", 800, 5000, 18000, 5000, 2],
+      ["Toyota Veloz", 1500, 9000, 30000, 5000, 2],
+      ["Isuzu MU-X", 1800, 13000, 40000, 5000, 2]
+    ] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295],
       ["Yamaha NMAX New", 555, 3655, 9230],
@@ -223,7 +231,7 @@
       ["Kawasaki Vulcan S", 0, 0, 25484, 0, 1]
     ] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N19', 'N20', 'N9', 'N15', 'N16', 'N18'];
+  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N19', 'N20', 'N21', 'N9', 'N15', 'N16', 'N18'];
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
@@ -832,7 +840,9 @@
   function pBike(ref) { return ref ? PARTNERS[ref.pid].bikes[ref.i] : null; }
   function renderPartners() {
     var box = $('ptsList'); if (!box) return;
-    $('ptsT').textContent = f('pt.t', { n: PORDER.length });
+    var ptN = PORDER.length, ptK = 'pt.t';
+    try { var ptC = new Intl.PluralRules(LOCALE[lang]).select(ptN); if ((ptC === 'one' || ptC === 'few') && L[lang] && L[lang]['pt.t.' + ptC]) ptK = 'pt.t.' + ptC; } catch (e) {}
+    $('ptsT').textContent = f(ptK, { n: ptN });
     var ids = PORDER.slice();
     if (S.area !== '') ids.sort(function (x, y) { return (PARTNERS[y].a === +S.area) - (PARTNERS[x].a === +S.area); });
     box.innerHTML = ids.map(function (id) {
