@@ -193,6 +193,7 @@
     ] },
     N15: { a: 10, facts: ['pt.x.N15'], bikes: [] },
     N16: { a: 9, facts: ['pt.dep.N16', 'pt.x.N16'], bikes: [] },
+    N18: { a: 2, c: [2], facts: ['pt.del.N18', 'pt.x.N18'], bikes: [] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295],
       ["Yamaha NMAX New", 555, 3655, 9230],
@@ -208,7 +209,7 @@
       ["Kawasaki Vulcan S", 0, 0, 25484, 0, 1]
     ] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N9', 'N15', 'N16'];
+  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N9', 'N15', 'N16', 'N18'];
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
