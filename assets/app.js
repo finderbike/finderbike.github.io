@@ -216,6 +216,15 @@
       ["Toyota Veloz", 1500, 9000, 30000, 5000, 2],
       ["Isuzu MU-X", 1800, 13000, 40000, 5000, 2]
     ] },
+    N22: { a: 5, h: '08:00-00:00', facts: ['pt.x.N22'], bikes: [
+      ["Honda Click 125", 400, 2450, 7500, 3000, 0],
+      ["Honda Giorno 125", 400, 2450, 7500, 3000, 0],
+      ["Honda Click 160", 450, 2800, 9000, 3000, 0],
+      ["Honda PCX 160", 550, 3500, 12000, 5000, 0],
+      ["Honda ADV 160", 650, 4200, 15000, 5000, 0],
+      ["Honda Forza 350", 1200, 7000, 24000, 10000, 0],
+      ["Honda CBR650", 1500, 8400, 27000, 10000, 1]
+    ] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295],
       ["Yamaha NMAX New", 555, 3655, 9230],
@@ -231,7 +240,7 @@
       ["Kawasaki Vulcan S", 0, 0, 25484, 0, 1]
     ] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N19', 'N20', 'N21', 'N9', 'N15', 'N16', 'N18'];
+  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N9', 'N15', 'N16', 'N18'];
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
