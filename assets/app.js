@@ -182,7 +182,9 @@
       ["350 cc", 800, 0, 12000, 0, 0, 1]
     ] },
     N13: { a: 10, c: [2], facts: ['pt.dep.N13', 'pt.x.N13'], bikes: [
-      ["Honda Click / Yamaha NMAX / Yamaha Aerox", 0, 0, 3000, 0, 0, 5000]
+      ["Honda Click 125", 0, 0, 3000, 0, 0],
+      ["Yamaha NMAX", 0, 0, 4000, 0, 0],
+      ["Yamaha Aerox", 0, 0, 4000, 0, 0]
     ] },
     N14: { a: 7, h: '08:00-17:30', facts: ['pt.dep.N14', 'pt.del.N14'], bikes: [
       ["Honda Click 160", 350, 0, 5500, 3000],
