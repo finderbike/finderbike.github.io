@@ -182,7 +182,7 @@
       ["350 cc", 800, 0, 12000, 0, 0, 1]
     ] },
     N13: { a: 10, c: [2], facts: ['pt.dep.N13', 'pt.x.N13'], bikes: [
-      ["Honda Click / Yamaha NMAX / Yamaha Aerox", 0, 0, 3000, 0, 0, 1]
+      ["Honda Click / Yamaha NMAX / Yamaha Aerox", 0, 0, 3000, 0, 0, 5000]
     ] },
     N14: { a: 7, h: '08:00-17:30', facts: ['pt.dep.N14', 'pt.del.N14'], bikes: [
       ["Honda Click 160", 350, 0, 5500, 3000],
@@ -918,7 +918,7 @@
   }
   function pHours(P) { return P.h ? f('map.hours', { h: P.h }) + (P.ah ? ', ' + t('pt.after') : '') : t('pt.hNA'); }
   function pMeta(P) { var n = P.bikes.length; return n ? (n > 1 ? f('pt.models', { n: n }) : P.bikes[0][0]) + ' · ' + pCats(P) : t('pt.onreqM'); }
-  function pAmt(b, v, lg) { return b[6] ? f('price.from', { p: money(v, lg) }, lg) : money(v, lg); }
+  function pAmt(b, v, lg) { return b[6] > 1 && v === b[3] ? f('price.range', { p: money(v, lg), q: money(b[6], lg) }, lg) : b[6] ? f('price.from', { p: money(v, lg) }, lg) : money(v, lg); } // b[6] > 1 = верхняя граница месячной цены (N13: прокат назвал вилку)
   // Главная цена строки: сутки, если прокат их назвал, иначе неделя, иначе месяц. Остальные тарифы идут мелкой строкой
   function pMi(b) { return b[1] ? 1 : b[2] ? 2 : 3; }
   function pMain(b, lg) { var i = pMi(b); return pAmt(b, b[i], lg) + ' ' + t('suf.' + (i - 1), lg); }
