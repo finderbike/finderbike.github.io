@@ -114,14 +114,14 @@
       ["Yamaha Aerox 155", 250, 1450, 4200],
       ["Yamaha Filano 125", 280, 1750, 4500],
       ["Honda Click 160", 350, 2000, 5500],
-      ["Yamaha NMAX 155", 350, 2200, 6000, 0, 0, 1],
-      ["Honda ADV 160", 450, 2800, 7500, 0, 0, 1],
+      ["Yamaha NMAX 155", 350, 2200, 6000, 0, 0, [450, 2800, 7900]],
+      ["Honda ADV 160", 450, 2800, 7500, 0, 0, [600, 3600, 9900]],
       ["Honda PCX 160", 500, 3200, 8400],
       ["Honda CB300F", 650, 3200, 8000, 0, 1],
       ["Honda CB300", 650, 3200, 8000, 0, 1],
       ["Yamaha XMAX 300 (2022)", 750, 4300, 11500],
       ["Yamaha XMAX 300 (2023)", 850, 4900, 13000],
-      ["Honda ADV 350", 950, 5500, 16000, 0, 0, 1],
+      ["Honda ADV 350", 950, 5500, 16000, 0, 0, [1200, 6500, 18000]],
       ["Honda Forza 350", 1000, 5600, 15000],
       ["Honda CB500X", 1400, 5500, 18000, 0, 1],
       ["Honda X-ADV 750", 2500, 15000, 0, 0, 1]
@@ -149,15 +149,15 @@
       ["Honda PCX (2025-26)", 0, 0, 9000]
     ] },
     // N11: цены с сайта самого проката на 29.11.2026: сутки, неделя = ставка «1 week» x 7, месяц. Залог из письменных условий
-    // Click 160: месяц «от», потому что прокат письменно называл 6 000, а на его сайте 7 200
+    // месяц вилкой там, где в переписке прокат называл меньше, чем на своём сайте: Click 160 6 000 (сайт 7 200), Click 125, Lead, Filano 5 400 (сайт 6 200), Scoopy, Fazzio, Fino 4 800 (сайт 5 400)
     N11: { a: 5, h: '09:00-19:00', facts: ['pt.dep.N11', 'pt.del.N11', 'pt.x.N11'], bikes: [
-      ["Honda Scoopy", 400, 2303, 5400, 3000],
-      ["Yamaha Fazzio", 400, 2303, 5400, 3000],
-      ["Yamaha Fino", 400, 2303, 5400, 3000],
-      ["Honda Click 125", 500, 2597, 6200, 3000],
-      ["Honda Lead", 500, 2597, 6200, 3000],
-      ["Yamaha Filano", 500, 2597, 6200, 3000],
-      ["Honda Click 160", 600, 3080, 6000, 3000, 0, 1],
+      ["Honda Scoopy", 400, 2303, 4800, 3000, 0, 5400],
+      ["Yamaha Fazzio", 400, 2303, 4800, 3000, 0, 5400],
+      ["Yamaha Fino", 400, 2303, 4800, 3000, 0, 5400],
+      ["Honda Click 125", 500, 2597, 5400, 3000, 0, 6200],
+      ["Honda Lead", 500, 2597, 5400, 3000, 0, 6200],
+      ["Yamaha Filano", 500, 2597, 5400, 3000, 0, 6200],
+      ["Honda Click 160", 600, 3080, 6000, 3000, 0, 7200],
       ["Honda ADV 160", 700, 3850, 9000, 3000],
       ["Honda PCX 160", 700, 3850, 9000, 3000],
       ["Yamaha NMAX", 700, 3850, 9000, 3000],
@@ -179,12 +179,7 @@
       ["Honda PCX 160", 450],
       ["Yamaha NMAX", 450],
       ["Honda ADV 160", 500, 0, 8000],
-      ["350 cc", 800, 0, 12000, 0, 0, 1]
-    ] },
-    N13: { a: 10, c: [2], facts: ['pt.dep.N13', 'pt.x.N13'], bikes: [
-      ["Honda Click 125", 0, 0, 3000, 0, 0],
-      ["Yamaha NMAX", 0, 0, 4000, 0, 0],
-      ["Yamaha Aerox", 0, 0, 4000, 0, 0]
+      ["350 cc", 800, 0, 12000, 0, 0, 15000]
     ] },
     N14: { a: 7, h: '08:00-17:30', facts: ['pt.dep.N14', 'pt.del.N14'], bikes: [
       ["Honda Click 160", 350, 0, 5500, 3000],
@@ -218,8 +213,9 @@
       ["Toyota Veloz", 1500, 9000, 30000, 5000, 2],
       ["Isuzu MU-X", 1800, 13000, 40000, 5000, 2]
     ] },
+    // N22 Click 125 и N23 Click 160: месяц вилкой, в переписке прокат называл Click 125 5 500 в месяц (13.11) и Click 160 6 400 за 30 дней, по прайсу выходит 7 500 и 9 000
     N22: { a: 5, h: '08:00-00:00', facts: ['pt.del.N22', 'pt.x.N22'], bikes: [
-      ["Honda Click 125", 400, 2450, 7500, 3000, 0],
+      ["Honda Click 125", 400, 2450, 5500, 3000, 0, 7500],
       ["Honda Giorno 125", 400, 2450, 7500, 3000, 0],
       ["Honda Click 160", 450, 2800, 9000, 3000, 0],
       ["Honda PCX 160", 550, 3500, 12000, 5000, 0],
@@ -229,7 +225,7 @@
     ] },
     N23: { a: 5, h: '09:00-19:00', facts: ['pt.dep.N23', 'pt.x.N23'], bikes: [
       ["Yamaha Aerox 155", 870, 3360, 7900, 3000, 0],
-      ["Honda Click 160", 795, 3360, 9000, 3000, 0],
+      ["Honda Click 160", 795, 3360, 6400, 3000, 0, 9000],
       ["Honda Click 125", 630, 2590, 6500, 3000, 0],
       ["Yamaha Grand Filano 125", 720, 2940, 7500, 3000, 0],
       ["Honda Scoopy 110", 630, 2590, 6500, 3000, 0],
@@ -319,7 +315,7 @@
       ["Kawasaki Vulcan S", 0, 0, 25484, 0, 1]
     ] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25'];
+  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25'];
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
@@ -921,7 +917,9 @@
   }
   function pHours(P) { return P.h ? f('map.hours', { h: P.h }) + (P.ah ? ', ' + t('pt.after') : '') : t('pt.hNA'); }
   function pMeta(P) { var n = P.bikes.length; return n ? (n > 1 ? f('pt.models', { n: n }) : P.bikes[0][0]) + ' · ' + pCats(P) : t('pt.onreqM'); }
-  function pAmt(b, v, lg) { return b[6] > 1 && v === b[3] ? f('price.range', { p: money(v, lg), q: money(b[6], lg) }, lg) : b[6] ? f('price.from', { p: money(v, lg) }, lg) : money(v, lg); } // b[6] > 1 = верхняя граница месячной цены (N13: прокат назвал вилку)
+  // b[6]: 1 = «от»; число > 1 = верхняя граница месячной цены; [сутки, неделя, месяц] = верхние границы по срокам (0 = без вилки). Прокат назвал вилку - показываем вилку
+  function pHi(b, v) { var r = b[6]; if (Array.isArray(r)) return v === b[3] ? r[2] : v === b[2] ? r[1] : v === b[1] ? r[0] : 0; return r > 1 && v === b[3] ? r : 0; }
+  function pAmt(b, v, lg) { var hi = pHi(b, v); return hi ? f('price.range', { p: money(v, lg), q: money(hi, lg) }, lg) : b[6] === 1 ? f('price.from', { p: money(v, lg) }, lg) : money(v, lg); }
   // Главная цена строки: сутки, если прокат их назвал, иначе неделя, иначе месяц. Остальные тарифы идут мелкой строкой
   function pMi(b) { return b[1] ? 1 : b[2] ? 2 : 3; }
   function pMain(b, lg) { var i = pMi(b); return pAmt(b, b[i], lg) + ' ' + t('suf.' + (i - 1), lg); }
@@ -943,6 +941,15 @@
         '<span class="pt__go">' + esc(t('pt.more')) + icon('i-arrow') + '</span></button></li>';
     }).join('');
   }
+  // Фото модели в списке проката: Honda из каталога основного проката (та же модель), остальные из блока «Другие модели»
+  function pImg(b) {
+    var m = b[0].match(/^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)\b\D*(\d+)?/);
+    if (m) {
+      var fam = m[1].toLowerCase() + '-', hit = BIKES.filter(function (x) { return x.id.indexOf(fam + (m[2] || '')) === 0; })[0] || BIKES.filter(function (x) { return x.id.indexOf(fam) === 0; })[0];
+      return hit ? 'img/' + hit.id + '.webp' : '';
+    }
+    var ph = xPhoto(b[0]); return ph ? 'img/x/s/' + ph + '.webp' : '';
+  }
   function partnerPanel(pid, area) {
     var P = PARTNERS[pid];
     var facts = [['i-clock', pHours(P)]];
@@ -959,7 +966,8 @@
         if (b[2] && pMi(b) < 2) sub.push(pAmt(b, b[2]) + ' ' + t('suf.1'));
         if (b[3] && pMi(b) < 3) sub.push(pAmt(b, b[3]) + ' ' + t('suf.2'));
         if (b[4]) sub.push(f('card.dep', { p: money(b[4]) }));
-        return '<li><span class="mp__bn"><b>' + esc(b[0]) + '</b>' + (sub.length ? '<small>' + esc(sub.join(' · ')) + '</small>' : '') + '</span>' +
+        var im = pImg(b);
+        return '<li>' + (im ? '<img class="mp__ph" src="' + im + '" width="48" height="48" loading="lazy" decoding="async" alt="">' : '<span class="mp__ph"></span>') + '<span class="mp__bn"><b>' + esc(b[0]) + '</b>' + (sub.length ? '<small>' + esc(sub.join(' · ')) + '</small>' : '') + '</span>' +
           '<span class="mp__bp"><b>' + esc(pAmt(b, b[pMi(b)])) + '</b><small>' + esc(t('suf.' + (pMi(b) - 1))) + '</small></span>' +
           '<button type="button" class="btn btn--accent mp__pick" data-ppick="' + i + '">' + esc(t('card.pick')) + '</button></li>';
       }).join('') + '</ul>' +
@@ -990,7 +998,7 @@
   // ключ = mKey() маленькими буквами через дефис; файлы готовят site/tools/make-partner-photos.py и make-color-photos.py, новый ключ дописывать сюда
   // с 29.11: машины N11 вырезаны из его баннеров без названия и текста; модели из XCR сняты не прокатом, под фото стоит автор и лицензия
   var XPH = {};
-  'bmw-s1000rr ducati-monster-937 ducati-scrambler-800 ducati-streetfighter-v2 ford-ranger harley-davidson-breakout-117 harley-davidson-sportster honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r-e-clutch honda-cbr500r honda-cbr650r-e-clutch honda-cl300 honda-lead honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-zx-4r kawasaki-zx-6r mazda-2 royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-speed-400 triumph-street-triple-765rs yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-nmax yamaha-r7 yamaha-xmax yamaha-xsr155 yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
+  'audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650r-e-clutch honda-cl300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
   function xPhoto(name) { var s = mKey(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return XPH[s] ? s : ''; }
   function xModels() {
     if (X.list) return X.list;

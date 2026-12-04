@@ -614,6 +614,7 @@ html.has-picks .ft{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .pts__list li{width:auto}
 }
 .mp__list--pt li{align-items:flex-start}
+.mp__ph{flex:none;width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--surface)}
 .mp__list--pt .mp__bn small{margin-top:2px;line-height:1.35}
 .mp__list--pt .mp__pick{margin-top:2px}
 .mp__note{margin-top:10px;font-size:13px;line-height:1.45;color:var(--ink-3)}
