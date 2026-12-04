@@ -303,6 +303,7 @@
       ["BMW X6 xDrive40i M Sport", 23100, 113050, 0, 0, 2],
       ["BMW i7 xDrive60", 23100, 113050, 0, 0, 2]
     ] },
+    N25: { a: 10, h: '08:00-22:00', c: [2], facts: ['pt.x.N25'], bikes: [] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295],
       ["Yamaha NMAX New", 555, 3655, 9230],
@@ -318,7 +319,7 @@
       ["Kawasaki Vulcan S", 0, 0, 25484, 0, 1]
     ] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18'];
+  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N13', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25'];
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
