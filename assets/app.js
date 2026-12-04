@@ -44,7 +44,7 @@
       ["Honda ADV 160", 500, 3000, 7500],
       ["Honda Forza 350", 800, 4800, 15000]
     ] },
-    N2: { a: 5, h: '09:00-21:00', facts: ['pt.dep.N2'], bikes: [
+    N2: { a: 5, h: '09:00-21:00', nw: 1, facts: ['pt.dep.N2'], bikes: [
       ["Yamaha GT125", 250],
       ["Yamaha Fazzio", 300],
       ["Yamaha Filano", 300],
@@ -970,7 +970,8 @@
     var P = PARTNERS[pid];
     var facts = [['i-clock', pHours(P)]];
     P.facts.forEach(function (k) { facts.push([k.indexOf('pt.dep') === 0 ? 'i-shield' : k.indexOf('pt.del') === 0 ? 'i-arrow' : 'i-info', t(k)]); });
-    facts.push(['i-check', t('pt.written')], ['i-pin', t('map.approx')]);
+    if (!P.nw) facts.push(['i-check', t('pt.written')]); // nw: письменного согласия на 10% нет ни в переписке, ни в журнале бота
+    facts.push(['i-pin', t('map.approx')]);
     return '<p class="mp__kick">' + esc(t('map.pT')) + ' · ' + esc(area) + '</p>' +
       '<h3 class="mp__t">' + esc(pFrom(P)) + '</h3>' +
       '<p class="mp__s">' + esc(pSuf(P)) + '</p>' +
