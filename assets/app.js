@@ -45,14 +45,14 @@
       ["Honda Forza 350", 800, 4800, 15000]
     ] },
     N2: { a: 5, h: '09:00-21:00', facts: ['pt.dep.N2'], bikes: [
-      ["Yamaha GT125", 250, 1400, 3000],
-      ["Yamaha Fazzio", 300, 0, 4000],
-      ["Yamaha Filano", 300, 0, 4000],
-      ["Honda Click 125", 300, 1750, 4000],
-      ["Honda Click 160", 400, 0, 5500],
-      ["Yamaha Aerox", 400, 0, 6000],
-      ["Yamaha NMAX", 450, 2800, 7000],
-      ["Honda ADV", 450, 2800, 7000]
+      ["Yamaha GT125", 250],
+      ["Yamaha Fazzio", 300],
+      ["Yamaha Filano", 300],
+      ["Honda Click 125", 300],
+      ["Honda Click 160", 400],
+      ["Yamaha Aerox", 400],
+      ["Yamaha NMAX", 450],
+      ["Honda ADV", 450]
     ] },
     N3: { a: 10, h: '09:00-18:00', facts: ['pt.dep.N3', 'pt.del.N3', 'pt.x.N3'], bikes: [
       ["Honda Scoopy 110", 300],
@@ -63,16 +63,16 @@
       ["Honda ADV 350", 850]
     ] },
     N4: { a: 6, h: '08:00-22:00', ah: 1, facts: ['pt.dep.N4', 'pt.del.N4'], bikes: [
-      ["Honda Scoopy", 250, 1500],
-      ["Honda Click 125", 300, 1800],
-      ["Honda Click 160", 400, 2200],
-      ["Yamaha NMAX", 500, 3000],
-      ["Honda PCX", 500, 3000],
-      ["Honda ADV 160", 500, 3000],
-      ["Yamaha XMAX", 800, 5000],
-      ["Honda Forza", 800, 5000],
-      ["Honda ADV 350", 800, 5000],
-      ["Toyota Yaris Ativ", 1200, 8000, 0, 0, 2]
+      ["Honda Scoopy", 250, 1500, 0, 3000],
+      ["Honda Click 125", 300, 1800, 0, 3000],
+      ["Honda Click 160", 400, 2200, 0, 3000],
+      ["Yamaha NMAX 155", 500, 3000, 0, 3000],
+      ["Honda PCX 160", 500, 3000, 0, 3000],
+      ["Honda ADV 160", 500, 3000, 0, 3000],
+      ["Yamaha XMAX 300", 800, 5000, 0, 5000],
+      ["Honda Forza 350", 800, 5000, 0, 5000],
+      ["Honda ADV 350", 800, 5000, 0, 5000],
+      ["Toyota Yaris Ativ", 1200, 8000, 0, 5000, 2]
     ] },
     N5: { a: 0, h: '10:00-19:00', ah: 1, facts: ['pt.dep.N5', 'pt.del.N5', 'pt.x.N5'], bikes: [
       ["Yamaha NMAX", 690, 3850, 12000, 6000, 0],
@@ -149,15 +149,15 @@
       ["Honda PCX (2025-26)", 0, 0, 9000]
     ] },
     // N11: цены с сайта самого проката на 29.11.2026: сутки, неделя = ставка «1 week» x 7, месяц. Залог из письменных условий
-    // месяц вилкой там, где в переписке прокат называл меньше, чем на своём сайте: Click 160 6 000 (сайт 7 200), Click 125, Lead, Filano 5 400 (сайт 6 200), Scoopy, Fazzio, Fino 4 800 (сайт 5 400)
+    // цены N11 с yobike.asia, сверено 04.12.2026: прокат 25.11 «Актуальные цены и модели можно посмотреть на нашем сайте», цены из чата 13.11 (ADV 160 8 400, Click 160 6 000 и др.) старше и не ставятся
     N11: { a: 5, h: '09:00-19:00', facts: ['pt.dep.N11', 'pt.del.N11', 'pt.x.N11'], bikes: [
-      ["Honda Scoopy", 400, 2303, 4800, 3000, 0, 5400],
-      ["Yamaha Fazzio", 400, 2303, 4800, 3000, 0, 5400],
-      ["Yamaha Fino", 400, 2303, 4800, 3000, 0, 5400],
-      ["Honda Click 125", 500, 2597, 5400, 3000, 0, 6200],
-      ["Honda Lead", 500, 2597, 5400, 3000, 0, 6200],
-      ["Yamaha Filano", 500, 2597, 5400, 3000, 0, 6200],
-      ["Honda Click 160", 600, 3080, 6000, 3000, 0, 7200],
+      ["Honda Scoopy", 400, 2303, 5400, 3000],
+      ["Yamaha Fazzio", 400, 2303, 5400, 3000],
+      ["Yamaha Fino", 400, 2303, 5400, 3000],
+      ["Honda Click 125", 500, 2597, 6200, 3000],
+      ["Honda Lead", 500, 2597, 6200, 3000],
+      ["Yamaha Filano", 500, 2597, 6200, 3000],
+      ["Honda Click 160", 600, 3080, 7200, 3000],
       ["Honda ADV 160", 700, 3850, 9000, 3000],
       ["Honda PCX 160", 700, 3850, 9000, 3000],
       ["Yamaha NMAX", 700, 3850, 9000, 3000],
@@ -206,16 +206,18 @@
       ["Deepal S05 Max EV", 2490, 15500, 44300, 5000, 2]
     ] },
     N21: { a: 9, facts: ['pt.dep.N21', 'pt.del.N21'], bikes: [
-      ["Honda PCX", 400, 2000, 6000, 5000, 0],
-      ["Yamaha NMAX", 400, 2000, 6000, 5000, 0],
+      ["Honda PCX 160", 400, 2000, 6000, 3000, 0],
+      ["Yamaha NMAX 155", 400, 2000, 6000, 3000, 0],
+      ["Yamaha Aerox 155", 0, 1500, 4000, 3000, 0],
+      ["Honda Click 125", 250, 1000, 3000, 3000, 0],
       ["Toyota Vios", 800, 5000, 17000, 5000, 2],
       ["Toyota Yaris Ativ", 800, 5000, 18000, 5000, 2],
       ["Toyota Veloz", 1500, 9000, 30000, 5000, 2],
       ["Isuzu MU-X", 1800, 13000, 40000, 5000, 2]
     ] },
-    // N22 Click 125 и N23 Click 160: месяц вилкой, в переписке прокат называл Click 125 5 500 в месяц (13.11) и Click 160 6 400 за 30 дней, по прайсу выходит 7 500 и 9 000
+    // N22 цены по табличке 26.11, N23 по прайсу 02.12: цены 13.11 давались Дмитрию как клиенту и старше, не ставятся
     N22: { a: 5, h: '08:00-00:00', facts: ['pt.del.N22', 'pt.x.N22'], bikes: [
-      ["Honda Click 125", 400, 2450, 5500, 3000, 0, 7500],
+      ["Honda Click 125", 400, 2450, 7500, 3000, 0],
       ["Honda Giorno 125", 400, 2450, 7500, 3000, 0],
       ["Honda Click 160", 450, 2800, 9000, 3000, 0],
       ["Honda PCX 160", 550, 3500, 12000, 5000, 0],
@@ -225,7 +227,7 @@
     ] },
     N23: { a: 5, h: '09:00-19:00', facts: ['pt.dep.N23', 'pt.x.N23'], bikes: [
       ["Yamaha Aerox 155", 870, 3360, 7900, 3000, 0],
-      ["Honda Click 160", 795, 3360, 6400, 3000, 0, 9000],
+      ["Honda Click 160", 795, 3360, 9000, 3000, 0],
       ["Honda Click 125", 630, 2590, 6500, 3000, 0],
       ["Yamaha Grand Filano 125", 720, 2940, 7500, 3000, 0],
       ["Honda Scoopy 110", 630, 2590, 6500, 3000, 0],
@@ -299,7 +301,7 @@
       ["BMW X6 xDrive40i M Sport", 23100, 113050, 0, 0, 2],
       ["BMW i7 xDrive60", 23100, 113050, 0, 0, 2]
     ] },
-    N25: { a: 10, h: '08:00-22:00', c: [2], facts: ['pt.x.N25'], bikes: [] },
+    N25: { a: 10, h: '08:00-22:00', c: [2], facts: ['pt.del.N25', 'pt.x.N25'], bikes: [] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295],
       ["Yamaha NMAX New", 555, 3655, 9230],
@@ -312,7 +314,9 @@
       ["Honda CB300R", 841, 5240, 13877, 0, 1],
       ["Yamaha MT-03", 1030, 6417, 16996, 0, 1],
       ["Kawasaki Ninja 400", 1120, 6980, 18486, 0, 1],
-      ["Kawasaki Vulcan S", 0, 0, 25484, 0, 1]
+      ["Honda CB650R", 1699, 10584, 25484, 20000, 1],
+      ["Honda CBR650R", 1699, 10584, 25484, 20000, 1],
+      ["Kawasaki Vulcan S", 1699, 10584, 25484, 20000, 1]
     ] }
   };
   var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25'];
@@ -384,6 +388,7 @@
     'chery-v23-ev': ["JustAnotherCarDesigner", "CC0", "File:ICar_V23_003.jpg"],
     'deepal-s05-max-ev': ["KitsuneDP", "CC0", "File:Deepal_S05_004.jpg"],
     'honda-cbr650': ["Chanokchon", "CC BY-SA 4.0", "File:2023_Honda_CBR650R_Standard.jpg"],
+    'honda-cbr650r': ["Chanokchon", "CC BY-SA 4.0", "File:2023_Honda_CBR650R_Standard.jpg"],
     'honda-city-turbo': ["Thitichai R", "CC BY-SA 4.0", "File:Honda_City_SV_2020.jpg"],
     'honda-crf-300': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Honda_CRF300L.jpg"],
     'isuzu-mu-x': ["LuvsMG481", "CC BY-SA 4.0", "File:2022_Isuzu_MU-X_LSU_front.jpg"],
@@ -1009,7 +1014,7 @@
   // ключ = mKey() маленькими буквами через дефис; файлы готовят site/tools/make-partner-photos.py и make-color-photos.py, новый ключ дописывать сюда
   // с 29.11: машины N11 вырезаны из его баннеров без названия и текста; модели из XCR сняты не прокатом, под фото стоит автор и лицензия
   var XPH = {};
-  'audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x3-xdrive20d bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i chery-v23-ev deepal-s05-max-ev ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650 honda-cbr650r-e-clutch honda-city-turbo honda-cl300 honda-crf-300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 isuzu-mu-x jaecoo-j5-ev kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-ninja-zx-25r kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible mitsubishi-attrage porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-grand-filano-125 yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
+  'audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x3-xdrive20d bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i chery-v23-ev deepal-s05-max-ev ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650 honda-cbr650r honda-cbr650r-e-clutch honda-city-turbo honda-cl300 honda-crf-300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 isuzu-mu-x jaecoo-j5-ev kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-ninja-zx-25r kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible mitsubishi-attrage porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-grand-filano-125 yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
   function xPhoto(name) { var s = mKey(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return XPH[s] ? s : ''; }
   function xModels() {
     if (X.list) return X.list;
