@@ -358,8 +358,18 @@
     ] },
     // N32 F&H scooter and motorbike rental: «Ok.» 02.12 14:30, 10% переводом 02.12 15:50; прайс 27.11 есть только пересказом в bot-log-25.tsv, дословной выгрузки нет - по запросу; точка Google Карты по скриншоту проката 05.12 12:07, телефон совпадает
     N32: { a: 3, facts: ['pt.x.N32'], bikes: [] },
-    // N33 Phuket Airport Motorbike / World Rent A Car: письменное Agree 02.12 ~11:15; точка от проката 05.12 16:12 = карточка Google World Rent A Car Co., Ltd., телефон совпадает; прайс 04.12 12:58 картинкой в чате ещё не переписан - по запросу; часов, доставки и способа 10% нет
-    N33: { a: 6, facts: ['pt.x.N33'], bikes: [] },
+    // N33 Phuket Airport Motorbike / World Rent A Car: письменное Agree 02.12 ~11:15; точка от проката 05.12 16:12 = карточка Google World Rent A Car Co., Ltd., телефон совпадает; цены по прайсу 04.12 12:58; часов, доставки и способа 10% нет
+    N33: { a: 6, facts: ['pt.x.N33'], bikes: [
+      // прайс 04.12 12:58 картинкой (переписан ботом с экрана 05.12): «DAY … THB», «10 DAY+ CALL THB»; недели и месяца нет
+      ["Honda Wave 110i", 200],
+      ["Honda Click 125", 250],
+      ["Honda PCX 150", 250],
+      ["Honda Click 160", 350],
+      ["Honda ADV 160", 500],
+      ["Yamaha XMAX 300", 850],
+      ["Honda ADV 350", 1000],
+      ["Honda Forza 350", 1000]
+    ] },
     N25: { a: 10, h: '08:00-22:00', c: [2], facts: ['pt.del.N25', 'pt.x.N25'], bikes: [] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295],
@@ -475,6 +485,7 @@
     'yamaha-xmax-grey': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Yamaha_XMAX_300_Tech_MAX.jpg"],
     'yamaha-xsr155': ["Bonel14", "CC BY-SA 4.0", "File:Yamaha_XSR_155.jpg"],
     'yamaha-tmax-560': ["Corvettec6r", "CC BY 4.0", "File:2025_Yamaha_TMAX_560.jpg"],
+    'honda-wave-110i': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Honda_Wave_110i_(Alloy).png"],
   };
   var LIC = { 'CC BY-SA 4.0': 'by-sa/4.0/', 'CC BY-SA 3.0': 'by-sa/3.0/', 'CC BY 4.0': 'by/4.0/', 'CC0': 'publicdomain/zero/1.0/' };
   // Выбор посетителя: ключ (id байка или x:<ключ фото>) -> номер цвета. Ключ появляется только после клика по цвету
@@ -1076,7 +1087,7 @@
   // ключ = mKey() маленькими буквами через дефис; файлы готовят site/tools/make-partner-photos.py и make-color-photos.py, новый ключ дописывать сюда
   // с 29.11: машины N11 вырезаны из его баннеров без названия и текста; модели из XCR сняты не прокатом, под фото стоит автор и лицензия
   var XPH = {};
-  'audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x3-xdrive20d bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i chery-v23-ev deepal-s05-max-ev ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650 honda-cbr650r honda-cbr650r-e-clutch honda-city-turbo honda-cl300 honda-crf-300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 honda-zoomer-x isuzu-mu-x jaecoo-j5-ev kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-ninja-zx-25r kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible mitsubishi-attrage porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-grand-filano-125 yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tmax-560 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
+  'audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x3-xdrive20d bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i chery-v23-ev deepal-s05-max-ev ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650 honda-cbr650r honda-cbr650r-e-clutch honda-city-turbo honda-cl300 honda-crf-300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 honda-zoomer-x honda-wave-110i isuzu-mu-x jaecoo-j5-ev kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-ninja-zx-25r kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible mitsubishi-attrage porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-grand-filano-125 yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tmax-560 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
   function xPhoto(name) { var s = mKey(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return XPH[s] ? s : ''; }
   function xModels() {
     if (X.list) return X.list;
