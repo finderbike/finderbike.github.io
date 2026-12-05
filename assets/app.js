@@ -52,7 +52,10 @@
       ["Honda Click 160", 400],
       ["Yamaha Aerox", 400],
       ["Yamaha NMAX", 450],
-      ["Honda ADV", 450]
+      ["Honda ADV", 450],
+      // 05.12 13:03 владелец FJB: «only the monthly price for new nmax 155cc and New Adv 160cc change to 7500 baht. The older models nmax and Adv are the same price»
+      ["Yamaha NMAX 155 New", 0, 0, 7500],
+      ["Honda ADV 160 New", 0, 0, 7500]
     ] },
     N3: { a: 10, h: '09:00-18:00', facts: ['pt.dep.N3', 'pt.del.N3', 'pt.x.N3'], bikes: [
       ["Honda Scoopy 110", 300],
@@ -127,15 +130,16 @@
       ["Honda X-ADV 750", 2500, 15000, 0, 0, 1]
     ] },
     // с 29.11.2026. h нет = часы уточняю до брони; bikes пустой = цены по запросу; c = есть ещё категории без цен (2 = машины)
+    // N7: прайс-картинка 05.12 13:12 (рабочий номер), цена за 1 / 7 / 14 / 30 дней; на сайте сутки / неделя / месяц, 14 дней в тексте не показываем; прежний прайс 17.11 img/N7-1.png
     N7: { a: 9, facts: ['pt.x.N7'], bikes: [
-      ["Honda Scoopy", 350, 2100, 7500],
-      ["Honda Click 160", 350, 2100, 7500],
-      ["Yamaha Filano", 350, 2100, 7500],
-      ["Honda PCX 150", 500, 3000, 10000],
-      ["Honda PCX 160", 600, 3800, 12000],
-      ["Honda ADV 160", 600, 3800, 12000],
-      ["Honda Forza 300", 700, 4400, 15000],
-      ["Honda Forza 350", 1000, 6600, 22000]
+      ["Honda Scoopy", 400, 2250, 8000],
+      ["Honda Click 160", 400, 2250, 8000],
+      ["Yamaha Filano", 400, 2250, 8000],
+      ["Honda PCX 150", 550, 3050, 10500],
+      ["Honda PCX 160", 650, 3950, 12500],
+      ["Honda ADV 160", 650, 3950, 12500],
+      ["Honda Forza 300", 750, 4450, 15500],
+      ["Honda Forza 350", 1050, 7150, 22500]
     ] },
     N8: { a: 10, facts: ['pt.dep.N8', 'pt.x.N8'], bikes: [
       ["Honda Click 125", 0, 1900, 3900],
