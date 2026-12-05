@@ -358,6 +358,8 @@
     ] },
     // N32 F&H scooter and motorbike rental: «Ok.» 02.12 14:30, 10% переводом 02.12 15:50; прайс 27.11 есть только пересказом в bot-log-25.tsv, дословной выгрузки нет - по запросу; точка Google Карты по скриншоту проката 05.12 12:07, телефон совпадает
     N32: { a: 3, facts: ['pt.x.N32'], bikes: [] },
+    // N33 Phuket Airport Motorbike / World Rent A Car: письменное Agree 02.12 ~11:15; точка от проката 05.12 16:12 = карточка Google World Rent A Car Co., Ltd., телефон совпадает; прайс 04.12 12:58 картинкой в чате ещё не переписан - по запросу; часов, доставки и способа 10% нет
+    N33: { a: 6, facts: ['pt.x.N33'], bikes: [] },
     N25: { a: 10, h: '08:00-22:00', c: [2], facts: ['pt.del.N25', 'pt.x.N25'], bikes: [] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295],
@@ -376,7 +378,7 @@
       ["Kawasaki Vulcan S", 1699, 10584, 25484, 20000, 1]
     ] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N26', 'N27', 'N28', 'N29', 'N30', 'N31', 'N32'];
+  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N26', 'N27', 'N28', 'N29', 'N30', 'N31', 'N32', 'N33'];
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
