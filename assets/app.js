@@ -44,12 +44,11 @@
       ["Honda ADV 160", 500, 3000, 7500],
       ["Honda Forza 350", 800, 4800, 15000]
     ] },
-    N2: { a: 5, h: '09:00-21:00', nw: 1, facts: ['pt.dep.N2'], bikes: [
+    // N2: письменное Agree 05.12 13:27; Honda Click убраны 05.12 по словам владельца 13:34 «I was planning to buy, but I still didn't buy»
+    N2: { a: 5, h: '09:00-21:00', facts: ['pt.dep.N2'], bikes: [
       ["Yamaha GT125", 250],
       ["Yamaha Fazzio", 300],
       ["Yamaha Filano", 300],
-      ["Honda Click 125", 300],
-      ["Honda Click 160", 400],
       ["Yamaha Aerox", 400],
       ["Yamaha NMAX", 450],
       ["Honda ADV", 450],
