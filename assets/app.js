@@ -355,8 +355,18 @@
       ["Honda ADV 160 (2026)", 600, 3150, 9000, 5000, 0, 0, [[1, 600], [3, 550], [7, 450], [12, 400], [18, 350], [30, 300, 9000]]]
     ] },
     // N29 The QG: цены на theqgphuket.com считаются по датам и сезону, дословной цены на срок нет - по запросу
-    // ask: модели без цены (названы на сайте проката) - можно выбрать и отправить заявку, цену пришлю до брони
-    N29: { a: 2, facts: ['pt.x.N29'], bikes: [], ask: ['Honda PCX 160', 'Honda ADV 160', 'Honda ADV 350', 'Honda X-ADV', 'Honda Africa Twin', 'Yamaha NMAX 155', 'Yamaha XMAX 300', 'Yamaha TMAX', 'Yamaha Ténéré 700'] },
+    // N29 The QG: цены с theqgphuket.com/fr/scooters 06.12 (данные страницы «tarifs»: basse 1.05-30.11, decembre 1-20.12, fetes 21-31.12, pleine 1.01-10.02, mi-saison 11.02-8.03, printemps 9.03-30.04), считаются посуточно по сезону дня; на сайте вилка сутки за 1.12-30.04, низкий сезон в тексте pt.x.N29; недели, месяца и залога на их сайте нет
+    N29: { a: 2, facts: ['pt.x.N29'], bikes: [
+      ["Honda PCX 160", 350, 0, 0, 0, 0, [500, 0, 0]],
+      ["Yamaha NMAX 155", 500, 0, 0, 0, 0, [600, 0, 0]],
+      ["Honda ADV 160", 500, 0, 0, 0, 0, [600, 0, 0]],
+      ["Yamaha XMAX 300", 1000, 0, 0, 0, 0, [1400, 0, 0]],
+      ["Honda ADV 350", 1200, 0, 0, 0, 0, [1500, 0, 0]],
+      ["Honda X-ADV 750", 2000, 0, 0, 0, 1, [3000, 0, 0]],
+      ["Yamaha TMAX 560", 2000, 0, 0, 0, 0, [3000, 0, 0]],
+      ["Yamaha Ténéré 700", 2500, 0, 0, 0, 1, [3000, 0, 0]],
+      ["Honda Africa Twin", 3500, 0, 0, 0, 1, [4500, 0, 0]]
+    ] },
     // N30 Gina Scooter Rental: прайс-табличка 27.11 21:45 (переписки/img/n329-1.png), «HIGH SEASON PRICE LIST 1 November to 30 April», сутки по сроку 3-7/8-14/15-21/22-31 дн; сутки и неделя = цена 3-7 (x7), месяц = 30 x цена 22-31; залог 05.12 11:33-11:34; точка Google Карты, телефон совпадает с чатом
     N30: { a: 7, h: '09:00-18:00', facts: ['pt.dep.N30', 'pt.x.N30'], bikes: [
       ["Honda Click 160", 300, 2100, 6000, 3000, 0, 0, [[3, 300], [8, 250], [15, 225], [22, 200]]],
@@ -518,7 +528,7 @@
     'yamaha-xmax-grey': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Yamaha_XMAX_300_Tech_MAX.jpg"],
     'yamaha-xsr155': ["Bonel14", "CC BY-SA 4.0", "File:Yamaha_XSR_155.jpg"],
     'yamaha-tmax-560': ["Corvettec6r", "CC BY 4.0", "File:2025_Yamaha_TMAX_560.jpg"],
-    'honda-wave-110i': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Honda_Wave_110i_(Alloy).png"],
+    'yamaha-tenere-700': ["Happypap55", "CC BY-SA 4.0", "File:Tenere_700.jpg"], 'honda-africa-twin': ["Mr.choppers", "CC BY-SA 4.0", "File:2022_Honda_CRF1100L_Africa_Twin_in_Pearl_Glare_White_Tricolor,_front_right.jpg"], 'honda-wave-110i': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Honda_Wave_110i_(Alloy).png"],
   };
   var LIC = { 'CC BY-SA 4.0': 'by-sa/4.0/', 'CC BY-SA 3.0': 'by-sa/3.0/', 'CC BY 4.0': 'by/4.0/', 'CC0': 'publicdomain/zero/1.0/' };
   // Выбор посетителя: ключ (id байка или x:<ключ фото>) -> номер цвета. Ключ появляется только после клика по цвету
@@ -1158,8 +1168,8 @@
   // ключ = mKey() маленькими буквами через дефис; файлы готовят site/tools/make-partner-photos.py и make-color-photos.py, новый ключ дописывать сюда
   // с 29.11: машины N11 вырезаны из его баннеров без названия и текста; модели из XCR сняты не прокатом, под фото стоит автор и лицензия
   var XPH = {};
-  'audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x3-xdrive20d bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i chery-v23-ev deepal-s05-max-ev ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650 honda-cbr650r honda-cbr650r-e-clutch honda-city-turbo honda-cl300 honda-crf-300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 honda-zoomer-x honda-wave-110i isuzu-mu-x jaecoo-j5-ev kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-ninja-zx-25r kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible mitsubishi-attrage porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-grand-filano-125 yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tmax-560 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
-  function xPhoto(name) { var s = mKey(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return XPH[s] ? s : ''; }
+  'audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x3-xdrive20d bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i chery-v23-ev deepal-s05-max-ev ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650 honda-cbr650r honda-cbr650r-e-clutch honda-city-turbo honda-cl300 honda-crf-300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 honda-zoomer-x honda-wave-110i yamaha-tenere-700 honda-africa-twin isuzu-mu-x jaecoo-j5-ev kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-ninja-zx-25r kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible mitsubishi-attrage porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-grand-filano-125 yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tmax-560 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
+  function xPhoto(name) { var s = mKey(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return XPH[s] ? s : ''; }
   function xModels() {
     if (X.list) return X.list;
     var map = {}, out = [];
