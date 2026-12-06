@@ -56,7 +56,7 @@
       ["Yamaha NMAX 155 New", 0, 0, 7500],
       ["Honda ADV 160 New", 0, 0, 7500]
     ] },
-    N3: { nw: 1, a: 10, h: '09:00-18:00', facts: ['pt.dep.N3', 'pt.del.N3', 'pt.x.N3'], bikes: [
+    N3: { a: 10, h: '09:00-18:00', facts: ['pt.dep.N3', 'pt.del.N3', 'pt.x.N3'], bikes: [
       ["Honda Scoopy 110", 300],
       ["Honda Click 125", 350],
       ["Honda Click 160", 400],
@@ -192,7 +192,7 @@
       ["Honda ADV 350", 800, 0, 15000, 5000],
       ["Yamaha Filano", 0, 0, 5000]
     ] },
-    N15: { nw: 1, a: 10, facts: ['pt.x.N15'], bikes: [] },
+    N15: { a: 10, facts: ['pt.x.N15'], bikes: [] },
     N16: { a: 9, facts: ['pt.dep.N16', 'pt.x.N16'], bikes: [] },
     N18: { a: 2, c: [2], facts: ['pt.del.N18', 'pt.x.N18'], bikes: [] },
     N19: { a: 6, h: '06:00-20:00', facts: ['pt.del.N19', 'pt.x.N19'], bikes: [
