@@ -184,12 +184,13 @@
       ["Honda ADV 160", 500, 0, 8000],
       ["350 cc", 800, 0, 12000, 0, 0, 15000]
     ] },
-    N14: { nw: 1, a: 7, h: '08:00-17:30', facts: ['pt.dep.N14', 'pt.del.N14'], bikes: [
+    // N14: месяц с 06.12 по прайсу 10:57 «ADV160/8000monthy ADV350/15000monthy PCX160/7000monthy Glandfilano/5000monthy», 10:58 «We are agree and confirm»; Click 160 в новом списке не назван - прежняя цена оставлена
+    N14: { a: 7, h: '08:00-17:30', facts: ['pt.dep.N14', 'pt.del.N14'], bikes: [
       ["Honda Click 160", 350, 0, 5500, 3000],
-      ["Honda PCX 160", 500, 0, 6500, 4000],
-      ["Honda ADV 160", 500, 0, 7500, 3000],
+      ["Honda PCX 160", 500, 0, 7000, 4000],
+      ["Honda ADV 160", 500, 0, 8000, 3000],
       ["Honda ADV 350", 800, 0, 15000, 5000],
-      ["Yamaha Filano", 0, 0, 4000]
+      ["Yamaha Filano", 0, 0, 5000]
     ] },
     N15: { nw: 1, a: 10, facts: ['pt.x.N15'], bikes: [] },
     N16: { a: 9, facts: ['pt.dep.N16', 'pt.x.N16'], bikes: [] },
