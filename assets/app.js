@@ -355,7 +355,8 @@
       ["Honda ADV 160 (2026)", 600, 3150, 9000, 5000, 0, 0, [[1, 600], [3, 550], [7, 450], [12, 400], [18, 350], [30, 300, 9000]]]
     ] },
     // N29 The QG: цены на theqgphuket.com считаются по датам и сезону, дословной цены на срок нет - по запросу
-    N29: { a: 2, facts: ['pt.x.N29'], bikes: [] },
+    // ask: модели без цены (названы на сайте проката) - можно выбрать и отправить заявку, цену пришлю до брони
+    N29: { a: 2, facts: ['pt.x.N29'], bikes: [], ask: ['Honda PCX 160', 'Honda ADV 160', 'Honda ADV 350', 'Honda X-ADV', 'Honda Africa Twin', 'Yamaha NMAX 155', 'Yamaha XMAX 300', 'Yamaha TMAX', 'Yamaha Ténéré 700'] },
     // N30 Gina Scooter Rental: прайс-табличка 27.11 21:45 (переписки/img/n329-1.png), «HIGH SEASON PRICE LIST 1 November to 30 April», сутки по сроку 3-7/8-14/15-21/22-31 дн; сутки и неделя = цена 3-7 (x7), месяц = 30 x цена 22-31; залог 05.12 11:33-11:34; точка Google Карты, телефон совпадает с чатом
     N30: { a: 7, h: '09:00-18:00', facts: ['pt.dep.N30', 'pt.x.N30'], bikes: [
       ["Honda Click 160", 300, 2100, 6000, 3000, 0, 0, [[3, 300], [8, 250], [15, 225], [22, 200]]],
@@ -1054,6 +1055,7 @@
   // Главная цена строки: сутки, если прокат их назвал, иначе неделя, иначе месяц. Остальные тарифы идут мелкой строкой
   function pMi(b) { return b[1] ? 1 : b[2] ? 2 : 3; }
   function pMain(b, lg) {
+    if (b.length < 2) return t('pt.onreq', lg); // модель из ask, цены нет
     var n = term(), tr = pTier(b, n);
     if (tr && n > 1) return money(tr[1], lg) + ' ' + t('suf.0', lg) + ' · ' + f('calc.total', { p: money(pTotal(b, n), lg), d: daysText(n, lg) }, lg);
     var i = pMi(b); return pAmt(b, b[i], lg) + ' ' + t('suf.' + (i - 1), lg);
@@ -1063,7 +1065,7 @@
     if (!b[7] || b[7].length < 2) return '';
     return b[7].map(function (x) { return f('pt.tier', { n: x[0] }) + ' ' + money(x[1]); }).join(' · ') + ' ' + t('suf.0');
   }
-  function pBike(ref) { return ref ? PARTNERS[ref.pid].bikes[ref.i] : null; }
+  function pBike(ref) { return ref ? (ref.ask ? [PARTNERS[ref.pid].ask[ref.i]] : PARTNERS[ref.pid].bikes[ref.i]) : null; }
   function renderPartners() {
     var box = $('ptsList'); if (!box) return;
     var ptN = PORDER.length, ptK = 'pt.t';
@@ -1114,8 +1116,15 @@
             : '<span class="mp__bp"><b>' + esc(pAmt(b, b[pMi(b)])) + '</b><small>' + esc(t('suf.' + (pMi(b) - 1))) + '</small></span>') +
           '<button type="button" class="btn btn--accent mp__pick" data-ppick="' + i + '">' + esc(t('card.pick')) + '</button></li>';
       }).join('') + '</ul>' +
-      '<p class="mp__note">' + esc(t('pt.note')) + '</p>' +
-      '<button type="button" class="btn btn--line btn--block" data-mask>' + esc(t('pt.ask')) + '</button>' +
+      // прокат без цен: модели из ask можно выбрать, главная кнопка - заявка в этот прокат
+      (!P.bikes.length && P.ask ? '<h4 class="mp__h">' + esc(t('map.bikesQ')) + '</h4><ul class="mp__list mp__list--pt">' + P.ask.map(function (n, i) {
+        var im = pImg([n]);
+        return '<li>' + (im ? '<img class="mp__ph" src="' + im + '" width="48" height="48" loading="lazy" decoding="async" alt="">' : '<span class="mp__ph"></span>') + '<span class="mp__bn"><b>' + esc(n) + '</b><small>' + esc(t('pt.onreq')) + '</small></span>' +
+          '<button type="button" class="btn btn--accent mp__pick" data-pask="' + i + '">' + esc(t('card.pick')) + '</button></li>';
+      }).join('') + '</ul>' : '') +
+      (P.bikes.length ? '<p class="mp__note">' + esc(t('pt.note')) + '</p>' +
+        '<button type="button" class="btn btn--line btn--block" data-mask>' + esc(t('pt.ask')) + '</button>'
+        : '<button type="button" class="btn btn--accent btn--block" data-mask>' + esc(t('pt.askP')) + '</button>') +
       '<button type="button" class="btn btn--line btn--block mp__all" data-mall>' + esc(t('map.all')) + '</button>';
   }
   // Открыть прокат из блока под каталогом: панель с ценами видна сразу, карта догружается под ней
@@ -1127,6 +1136,14 @@
   function openReqP(pid, i) {
     var P = PARTNERS[pid];
     R.bike = null; R.picks = false; R.pb = { pid: pid, i: i }; R.what = P.bikes[i][5] || 0;
+    reqP(P);
+  }
+  function openReqA(pid, i) {
+    var P = PARTNERS[pid];
+    R.bike = null; R.picks = false; R.pb = { pid: pid, i: i, ask: 1 }; R.what = /Africa Twin|Ténéré|X-ADV/.test(P.ask[i]) ? 1 : 0;
+    reqP(P);
+  }
+  function reqP(P) {
     if (S.area === '') { S.area = String(P.a); $('sArea').value = S.area; renderAll(); }
     renderReq();
     showDlg($('req'));
@@ -1612,6 +1629,7 @@
       var el;
       if (e.target.closest('[data-mclose]')) { closePanel(); return; }
       if ((el = e.target.closest('[data-ppick]'))) { openReqP(mapSel.id, +el.dataset.ppick); return; }
+      if ((el = e.target.closest('[data-pask]'))) { openReqA(mapSel.id, +el.dataset.pask); return; }
       if ((el = e.target.closest('[data-mpick]'))) { useArea(mapSel); renderAll(); openReq(byId(el.dataset.mpick)); return; }
       if ((el = e.target.closest('[data-mgal]'))) { openGal(byId(el.dataset.mgal), 0); return; }
       if (e.target.closest('[data-mask]')) { useArea(mapSel); renderAll(); openReq(null); return; }
