@@ -443,13 +443,13 @@
       ["Honda Forza 350", 1000, 0, 0, 0, 0, 0]
     ] },
     N25: { a: 10, h: '08:00-22:00', c: [2], facts: ['pt.del.N25', 'pt.x.N25'], bikes: [
-      ["Toyota Yaris Ativ (or similar)", 1200, 0, 0, 0, 2, 0],
-      ["Toyota Yaris Hatchback (or similar)", 1200, 0, 0, 0, 2, 0],
-      ["Toyota Yaris Ativ HEV (2026)", 1400, 0, 0, 0, 2, 0],
-      ["Honda WR-V, 5 мест", 1800, 0, 0, 0, 2, 0],
-      ["Mitsubishi Xpander, 7 мест", 2200, 0, 0, 0, 2, 0],
-      ["Mitsubishi Xpander HEV (2025)", 2300, 0, 0, 0, 2, 0],
-      ["Toyota Veloz, 7 мест", 2400, 0, 0, 0, 2, 0]
+      ["Toyota Yaris Ativ (or similar)", 1200, 0, 0, 3000, 2, 0],
+      ["Toyota Yaris Hatchback (or similar)", 1200, 0, 0, 3000, 2, 0],
+      ["Toyota Yaris Ativ HEV (2026)", 1400, 0, 0, 3000, 2, 0],
+      ["Honda WR-V, 5 мест", 1800, 0, 0, 3000, 2, 0],
+      ["Mitsubishi Xpander, 7 мест", 2200, 0, 0, 3000, 2, 0],
+      ["Mitsubishi Xpander HEV (2025)", 2300, 0, 0, 3000, 2, 0],
+      ["Toyota Veloz, 7 мест", 2400, 0, 0, 3000, 2, 0]
     ] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295, 3000, 0, 0, [[5, 471], [7, 443, 3102], [30, 276, 8295]]],
