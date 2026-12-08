@@ -477,7 +477,7 @@
   var PR = window.FB_PRICE;
   var DURS = [3, 7, 14, 30, 60, 90];
   var S = {
-    dur: null, from: '', to: '', area: '', sort: 'asc', point: '',
+    dur: null, from: '', to: '', area: '', sort: 'asc', point: '', q: '',
     cc: {}, two: false, abs: false, rs: false
   };
   var R = { bike: null, picks: false, what: 0, exp: null, pb: null };
@@ -748,9 +748,51 @@
     var n = Object.keys(S.cc).filter(function (k) { return S.cc[k]; }).length;
     return n + (S.two ? 1 : 0) + (S.abs ? 1 : 0) + (S.rs ? 1 : 0);
   }
+  // ---------- поиск по названию модели ----------
+  // Один запрос ищет и в каталоге основного проката, и в «Других моделях». Русское написание марок и моделей приводится к латинице,
+  // слова «скутер», «мотоцикл», «машина» выбирают вид транспорта
+  var QA = {}, QT = {}, QC = { q: null };
+  function qNorm(s) {
+    s = String(s).toLowerCase();
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.replace(/[^a-z0-9\u0430-\u044f\u4e00-\u9fff]+/g, ' ').trim();
+  }
+  ('ауди:audi бмв:bmw чери:chery дукати:ducati форд:ford харлей:harley дэвидсон:davidson хонда:honda исузу:isuzu ктм:ktm кавасаки:kawasaki ' +
+    'мини:mini мазда:mazda мерседес:mercedes митсубиси:mitsubishi мицубиси:mitsubishi порше:porsche ройал:royal роял:royal энфилд:enfield ' +
+    'сузуки:suzuki тойота:toyota триумф:triumph веспа:vespa ямаха:yamaha зонтес:zontes ' +
+    'скупи:scoopy клик:click пцх:pcx адв:adv форза:forza джорно:giorno лид:lead вейв:wave зумер:zoomer нмакс:nmax энмакс:nmax аэрокс:aerox аерокс:aerox ' +
+    'хмакс:xmax иксмакс:xmax тмакс:tmax тимакс:tmax филано:filano фино:fino фаззио:fazzio фацио:fazzio монстр:monster скрамблер:scrambler ' +
+    'стритфайтер:streetfighter диавел:diavel диавель:diavel гипермотард:hypermotard ниндзя:ninja вулкан:vulcan версис:versys ребел:rebel африка:africa ' +
+    'дюк:duke спортстер:sportster бонневиль:bonneville трайдент:trident дайтона:daytona тенере:tenere трейсер:tracer ' +
+    'ярис:yaris виос:vios велоз:veloz эверест:everest рейнджер:ranger раптор:raptor бокстер:boxster купер:cooper').split(' ').forEach(function (p) {
+    var x = p.split(':'); QA[qNorm(x[0])] = x[1];
+  });
+  ('скутер:0 скутеры:0 скутера:0 scooter:0 scooters:0 roller:0 мотоцикл:1 мотоциклы:1 мотоцикла:1 мото:1 motorcycle:1 motorcycles:1 motorbike:1 motorrad:1 moto:1 ' +
+    'машина:2 машины:2 машину:2 авто:2 автомобиль:2 car:2 cars:2 auto:2 voiture:2').split(' ').forEach(function (p) {
+    var x = p.split(':'); QT[qNorm(x[0])] = +x[1];
+  });
+  function qParse() {
+    if (QC.q === S.q) return QC;
+    var tok = [], type = -1;
+    qNorm(S.q).split(' ').forEach(function (w) {
+      if (!w) return;
+      if (QT[w] != null) type = QT[w]; else tok.push(QA[w] || w);
+    });
+    return (QC = { q: S.q, tok: tok, type: type, on: tok.length > 0 || type > -1 });
+  }
+  // type: 0 скутер, 1 мотоцикл, 2 машина. Слово ищется и в названии по словам, и в слитном написании («pcx160», «xmax»)
+  function qHit(name, type) {
+    var q = qParse();
+    if (q.type > -1 && q.type !== type) return false;
+    if (!q.tok.length) return true;
+    var n = qNorm(name), c = n.replace(/ /g, '');
+    return q.tok.every(function (w) { return n.indexOf(w) > -1 || c.indexOf(w) > -1; });
+  }
   function visible() {
     var anyCc = Object.keys(S.cc).some(function (k) { return S.cc[k]; });
+    var qOn = qParse().on;
     var list = BIKES.filter(function (b) {
+      if (qOn && !qHit('Honda ' + b.name, 0)) return false;
       if (anyCc && !S.cc[b.cls]) return false;
       if (S.two && !b.two) return false;
       if (S.abs && !b.abs) return false;
@@ -959,8 +1001,16 @@
     $('cards').innerHTML = list.map(function (b) { return cardHTML(b); }).join('');
     $('swOpen').hidden = !list.length;
     if ($('swd').open) renderDeck();
-    $('empty').hidden = list.length > 0;
-    $('count').textContent = f('res.count', { n: list.length, total: BIKES.length });
+    // запрос по названию: счётчик считает основной каталог вместе с «Другими моделями»
+    var q = qParse(), qTxt = S.q.trim();
+    var qMain = q.on ? BIKES.filter(function (b) { return qHit('Honda ' + b.name, 0); }).length : 0;
+    $('empty').hidden = list.length > 0 || (q.on && !qMain);
+    $('qEmpty').hidden = !(q.on && !qMain && !X.hits);
+    $('qEmptyT').textContent = f('q.none', { q: qTxt });
+    $('resCap').hidden = q.on && !list.length;
+    // совпадения есть только в «Других моделях»: убираем сортировку и фильтры основного каталога, список встаёт сразу под поиском
+    $('results').classList.toggle('is-qx', q.on && !list.length && X.hits > 0);
+    $('count').textContent = q.on ? f('q.found', { q: qTxt, n: list.length + X.hits }) : f('res.count', { n: list.length, total: BIKES.length });
     $('fltShow').textContent = f('flt.show', { n: list.length });
     var key = n + '|' + startIso();
     if (lastKey !== null && lastKey !== key) {
@@ -1199,7 +1249,7 @@
 
   // ---------- models the main partner does not have ----------
   // Одна карточка на модель, внутри предложения прокатов-партнёров. Одна и та же модель у разных прокатов = одни и те же фото и палитра цветов
-  var X = { cat: 0, all: {}, list: null };
+  var X = { cat: 0, all: {}, list: null, hits: 0 };
   function mKey(name) { return name.replace(/ \((?:\d{4}(?:-\d{4})?|old)\)$/, '').replace(/ New$/, '').replace(/^(Yamaha (?:NMAX|Aerox|Filano|XMAX))(?: \d+)?$/, '$1'); }
   // фото моделей от прокатов-партнёров (разрешение прокатов получено 28.11): img/x/<ключ>.webp 960x720 и img/x/s/<ключ>.webp 264x198
   // ключ = mKey() маленькими буквами через дефис; файлы готовят site/tools/make-partner-photos.py и make-color-photos.py, новый ключ дописывать сюда
@@ -1235,9 +1285,17 @@
     }).join('');
     var open = {};
     box.querySelectorAll('details[open]').forEach(function (d) { open[d.getAttribute('data-x')] = 1; });
-    var list = all.filter(function (m) { return m.type === X.cat; }).map(function (m) { return { m: m, r: xBest(m) }; })
+    // при поиске по названию показываем все совпадения сразу из всех трёх видов, без вкладок и без «показать все»
+    var q = qParse();
+    var pool = q.on ? all.filter(function (m) { return qHit(m.name, m.type) || m.offers.some(function (o) { return qHit(o.b[0], m.type); }); })
+      : all.filter(function (m) { return m.type === X.cat; });
+    X.hits = q.on ? pool.length : 0;
+    $('xtCat').hidden = q.on;
+    $('xtra').hidden = q.on && !pool.length;
+    var list = pool.map(function (m) { return { m: m, r: xBest(m) }; })
       .sort(function (a, b) { return a.r[0] - b.r[0]; });
-    var lim = X.all[X.cat] ? list.length : 8;
+    var lim = q.on || X.all[X.cat] ? list.length : 8;
+    if (q.on && list.length === 1) open[list[0].m.name] = 1;
     box.innerHTML = list.slice(0, lim).map(function (x) {
       var m = x.m, sp = m.name.match(/^(Royal Enfield|Harley-Davidson|\S+)\s+(.*)$/) || ['', '', m.name], areas = [];
       m.offers.forEach(function (o) { var a = t('areas')[PARTNERS[o.pid].a]; if (areas.indexOf(a) < 0) areas.push(a); });
@@ -1529,8 +1587,23 @@
 
   // ---------- init ----------
   function init() {
-    var sFrom = $('sFrom'), sTo = $('sTo');
+    var sFrom = $('sFrom'), sTo = $('sTo'), sQ = $('sQ'), qIn = $('q'), qT = 0;
     syncDateMins(sFrom, sTo);
+    // поиск по названию: поле в верхней форме и поле над каталогом показывают один запрос, он же живёт в адресе (?q=ducati)
+    function setQ(v, from) {
+      clearTimeout(qT);
+      S.q = v;
+      if (from !== sQ) sQ.value = v;
+      if (from !== qIn) qIn.value = v;
+      $('qClear').hidden = !v;
+      try { var u = new URL(location.href); if (v.trim()) u.searchParams.set('q', v.trim()); else u.searchParams.delete('q'); history.replaceState(null, '', u); } catch (e) {}
+      renderAll();
+    }
+    function onQ() { var el = this; clearTimeout(qT); qT = setTimeout(function () { setQ(el.value, el); }, 140); }
+    try {
+      var q0 = new URL(location.href).searchParams.get('q');
+      if (q0) { S.q = q0.slice(0, 60); sQ.value = qIn.value = S.q; $('qClear').hidden = false; }
+    } catch (e) {}
 
     // language menu
     $('langBtn').addEventListener('click', function (e) { e.stopPropagation(); toggleLang($('langMenu').hidden); });
@@ -1557,9 +1630,16 @@
     $('search').addEventListener('submit', function (e) {
       e.preventDefault();
       S.area = $('sArea').value; S.from = sFrom.value; S.to = sTo.value;
-      renderAll();
-      $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      setQ(sQ.value, sQ);
+      sQ.blur();
+      (qParse().on ? qIn.parentNode : $('results')).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
+    sQ.addEventListener('input', onQ);
+    qIn.addEventListener('input', onQ);
+    qIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); setQ(qIn.value, qIn); qIn.blur(); } });
+    $('qClear').addEventListener('click', function () { setQ('', null); qIn.focus(); });
+    $('qReset').addEventListener('click', function () { setQ('', null); });
+    $('qAsk').addEventListener('click', function () { $('rComment').value = f('q.want', { q: S.q.trim() }); openReq(null); });
     $('barChange').addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       setTimeout(function () { try { sFrom.focus({ preventScroll: true }); } catch (e) {} }, 400);
@@ -1711,6 +1791,8 @@
 
     applyLang();
     renderPicks();
+    // ссылка с запросом (?q=ducati) открывает сразу выдачу
+    if (S.q) setTimeout(function () { qIn.parentNode.scrollIntoView({ block: 'start' }); }, 60);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

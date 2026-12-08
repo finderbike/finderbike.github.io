@@ -697,3 +697,25 @@ html.has-picks .ft{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .xc__fig figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .xc__fig figcaption a:hover{color:var(--accent-ink)}
 @media (prefers-reduced-motion:reduce){.clr__b::before{transition:none}}
+
+/* поиск по названию модели: поле в верхней форме и поле над каталогом */
+.search__f--q{grid-column:1/-1}
+.search__f input[type=search]::-webkit-search-cancel-button,.qbox__in::-webkit-search-cancel-button,.search__f input[type=search]::-webkit-search-decoration,.qbox__in::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.search__f input::placeholder,.qbox__in::placeholder{color:var(--ink-3);font-weight:500;opacity:1}
+@media (min-width:1100px){
+  .search{grid-template-columns:minmax(0,1.15fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) auto}
+  .search__f--q{grid-column:auto}
+}
+.qbox{position:relative;margin-top:14px;scroll-margin-top:calc(var(--hdr-h) + 12px)}
+.qbox__ic{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--accent);pointer-events:none}
+.qbox__in{width:100%;min-height:50px;padding:0 48px 0 44px;border:1.5px solid var(--line-2);border-radius:12px;background:#fff;font:inherit;font-size:16px;font-weight:600;color:var(--ink);-webkit-appearance:none;appearance:none;outline:none;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.qbox__in:hover{border-color:var(--accent)}
+.qbox__in:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.qbox__x{position:absolute;right:6px;top:50%;width:38px;height:38px;margin-top:-19px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--ink-3);cursor:pointer}
+.qbox__x:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.qbox__x svg{width:18px;height:18px}
+#qEmpty .btn{margin:12px 4px 0}
+.is-qx .tools,.is-qx .xt__t{display:none}
+.is-qx .xt{display:flex;flex-direction:column;margin-top:20px;padding-top:0;border-top:0}
+.is-qx .xt__sub{order:5;margin-top:16px}
+@media (prefers-reduced-motion:reduce){.qbox__in{transition:none}}
