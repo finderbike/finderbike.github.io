@@ -357,24 +357,6 @@
       ["BMW X6 xDrive40i M Sport", 23100, 113050, 0, 0, 2, 0, [[1, 23100], [2, 20800], [4, 18500], [7, 16150], [14, 13850], [21, 11550]]],
       ["BMW i7 xDrive60", 23100, 113050, 0, 0, 2, 0, [[1, 23100], [2, 20800], [4, 18500], [7, 16150], [14, 13850], [21, 11550]]]
     ] },
-    // 05.12.2026: N26 Delivery Motorbike - прайс картинкой 26.11 (переписки/img/31-1.png), месяц «PCX 150cc to 5000», «NMAX 155cc to 7000», «XMAX 300cc to 11000» понят как цена (to = франц. «à»)
-    N26: { a: 2, h: '08:00-20:00', facts: ['pt.dep.N26', 'pt.del.N26', 'pt.x.N26'], bikes: [
-      ["Honda Click 125", 250, 0, 0, 3000, 0, 0],
-      ["Honda Scoopy", 250, 0, 0, 3000, 0, 0],
-      ["Yamaha Fino", 250, 0, 0, 3000, 0, 0],
-      ["Honda Zoomer-X", 250, 0, 0, 3000, 0, 0],
-      ["Honda PCX 150", 300, 0, 5000, 3000, 0, 0, [[1, 300], [30, 167, 5000]]],
-      ["Honda PCX 160", 320, 0, 0, 3000, 0, 0],
-      ["Yamaha NMAX 155", 350, 0, 7000, 3000, 0, 0, [[1, 350], [30, 233, 7000]]],
-      ["Yamaha NMAX 155 New", 400, 0, 0, 3000, 0, 0],
-      ["Honda Click 160 (2026)", 400, 0, 4500, 3000, 0, 0, [[1, 400], [30, 150, 4500]]],
-      ["Honda ADV 160", 580, 0, 0, 5000, 0, 0],
-      ["Honda Forza 300", 650, 0, 10000, 5000, 0, 0, [[1, 650], [30, 333, 10000]]],
-      ["Yamaha XMAX 300", 700, 0, 11000, 5000, 0, 0, [[1, 700], [30, 367, 11000]]],
-      ["Honda ADV 350", 800, 0, 27000, 10000, 0, [1100, 0, 0], [[1, 800], [30, 900, 27000]]],
-      ["Yamaha TMAX 560", 2200, 0, 45000, 0, 0, 0, [[1, 2200], [30, 1500, 45000]]],
-      ["Honda X-ADV 750", 2200, 0, 45000, 0, 1, 0, [[1, 2200], [30, 1500, 45000]]]
-    ] },
     // N27 Me khwamsook: цены из deals.tsv («PCX150 400/2500, 10 дн 3400, 15 дн 4500, месяц 7500; залог 5000»), в выгрузке переписки их нет
     N27: { a: 9, facts: ['pt.dep.N27', 'pt.x.N27'], bikes: [
       ["Honda PCX 150", 400, 2500, 7500, 5000, 0, 0, [[1, 400], [7, 357, 2500], [10, 340, 3400], [15, 300, 4500], [30, 250, 7500]]]
@@ -468,7 +450,7 @@
       ["Kawasaki Vulcan S", 1699, 10584, 25484, 20000, 1, 0, [[5, 1699], [7, 1512, 10584], [30, 849, 25484]]]
     ] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N26', 'N27', 'N28', 'N29', 'N30', 'N31', 'N32', 'N33'];
+  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N27', 'N28', 'N29', 'N30', 'N31', 'N32', 'N33'];
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
@@ -1469,7 +1451,7 @@
       loadScript('assets/map/maplibre-gl.js'),
       loadScript('assets/map/pmtiles.js'),
       fetch('assets/map/style.json').then(function (r) { return r.json(); }),
-      fetch('assets/map/points.json').then(function (r) { return r.json(); })
+      fetch('assets/map/points.json?v=32').then(function (r) { return r.json(); })
     ]).then(function (res) {
       var style = res[2]; mapPts = res[3];
       var proto = new pmtiles.Protocol();
