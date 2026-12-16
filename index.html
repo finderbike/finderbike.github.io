@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FinderBike - аренда байков на Пхукете</title>
-<meta name="description" content="Подберу байк на Пхукете у проверенных прокатов: 3 варианта за час, цена и залог письменно до брони, цена как в прокате. Для вас бесплатно">
+<title>FinderBike - аренда байков в Таиланде: Пхукет и Паттайя</title>
+<meta name="description" content="Подберу байк на Пхукете и в Паттайе у проверенных прокатов: 3 варианта за час, цена и залог письменно до брони, цена как в прокате. Для вас бесплатно">
 <meta name="theme-color" content="#0a7c78">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="canonical" href="https://finderbike.ru/">
@@ -16,8 +16,8 @@
 <link rel="alternate" hreflang="x-default" href="https://finderbike.ru/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FinderBike">
-<meta property="og:title" content="FinderBike - аренда байков на Пхукете">
-<meta property="og:description" content="Подберу байк у проверенных прокатов за час. Цена как в самом прокате, для вас бесплатно">
+<meta property="og:title" content="FinderBike - аренда байков в Таиланде: Пхукет и Паттайя">
+<meta property="og:description" content="Подберу байк на Пхукете и в Паттайе у проверенных прокатов за час. Цена как в самом прокате, для вас бесплатно">
 <meta property="og:image" content="https://finderbike.ru/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,10 +31,10 @@ var d=document.documentElement;d.className+=' js';d.setAttribute('data-lang',l);
 <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=16">
-<script defer src="assets/i18n.js?v=28"></script>
-<script defer src="assets/price.js?v=15"></script>
-<script defer src="assets/app.js?v=32"></script>
+<link rel="stylesheet" href="assets/style.css?v=17">
+<script defer src="assets/i18n.js?v=29"></script>
+<script defer src="assets/price.js?v=16"></script>
+<script defer src="assets/app.js?v=33"></script>
 </head>
 <body>
 <!--
@@ -68,6 +68,11 @@ FORM: одна страница, 5 языков переключателем с�
 <main>
   <section class="hero">
     <div class="wrap">
+      <!-- Город: состояние S.city в app.js и ?city=pattaya в адресе -->
+      <div class="city" role="radiogroup" data-i18n-attr="aria-label:city.l" aria-label="Город">
+        <button type="button" role="radio" aria-checked="true" data-city-set="phuket"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="city.phuket">Пхукет</span></button>
+        <button type="button" role="radio" aria-checked="false" data-city-set="pattaya"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="city.pattaya">Паттайя</span></button>
+      </div>
       <h1 class="hero__h1" data-i18n="hero.h1">Аренда байков на Пхукете</h1>
       <p class="hero__sub" data-i18n="hero.sub">Подберу байк у проверенных прокатов за час. Цена как в самом прокате, для вас бесплатно</p>
       <form class="search" id="search" novalidate>
@@ -209,11 +214,11 @@ FORM: одна страница, 5 языков переключателем с�
       <p class="info__sub" data-i18n="terms.sub">Так у основного проката-партнёра. Если подберу байк у другого проката, его условия пришлю письменно до брони</p>
       <div class="acc">
         <details><summary data-i18n="terms.1t">Паспорт и залог</summary><p data-i18n="terms.1p">Паспорт остаётся у вас, прокат делает копию. Залог только деньгами: 3 000 ฿ за байк до 160 cc, 7 000 ฿ за 350 cc. Можно долларами, евро, USDT или рублями наличными</p></details>
-        <details><summary data-i18n="terms.2t">Что входит в цену</summary><p data-i18n="terms.2p">Два шлема и медицинская страховка до 50 000 ฿ при ДТП. Сам байк не застрахован: повреждения и угон оплачивает арендатор</p></details>
+        <details data-city="phuket"><summary data-i18n="terms.2t">Что входит в цену</summary><p data-i18n="terms.2p">Два шлема и медицинская страховка до 50 000 ฿ при ДТП. Сам байк не застрахован: повреждения и угон оплачивает арендатор</p></details>
         <details><summary data-i18n="terms.3t">Доставка</summary><p data-i18n="terms.3p">При аренде от 5 дней бесплатно в одну сторону в Карон, Кату, Бангтао и Сурин. В другие районы платно, цена зависит от расстояния</p></details>
         <details><summary data-i18n="terms.4t">Оплата и продление</summary><p data-i18n="terms.4p">Оплата сразу за весь срок, при досрочном возврате деньги не возвращают. Продлить можно удалённо, ставка при этом не растёт</p></details>
-        <details><summary data-i18n="terms.5t">Способы оплаты</summary><p data-i18n="terms.5p">Наличные баты, перевод на счёт проката, рубли по СБП, USDT. Картой можно, но с наценкой 7%</p></details>
-        <details><summary data-i18n="terms.6t">Опыт и права</summary><p data-i18n="terms.6p">Нужен опыт вождения: новичкам без опыта байк не дают. За езду без прав категории A полиция штрафует на 1 000 ฿</p></details>
+        <details data-city="phuket"><summary data-i18n="terms.5t">Способы оплаты</summary><p data-i18n="terms.5p">Наличные баты, перевод на счёт проката, рубли по СБП, USDT. Картой можно, но с наценкой 7%</p></details>
+        <details data-city="phuket"><summary data-i18n="terms.6t">Опыт и права</summary><p data-i18n="terms.6p">Нужен опыт вождения: новичкам без опыта байк не дают. За езду без прав категории A полиция штрафует на 1 000 ฿</p></details>
       </div>
     </div>
     <div class="info__col" id="faq">
@@ -222,9 +227,9 @@ FORM: одна страница, 5 языков переключателем с�
         <details><summary data-i18n="faq.1q">Почему для меня бесплатно?</summary><p data-i18n="faq.1a">Прокат платит мне комиссию из своей цены. Для вас цена такая же, как если прийти в прокат самому</p></details>
         <details><summary data-i18n="faq.2q">Зачем мне вы, если можно написать в прокат самому?</summary><p data-i18n="faq.2a">Можно. Я экономлю ваше время: сравниваю цены и условия по всему острову и фиксирую цену и залог письменно. Цена для вас та же</p></details>
         <details><summary data-i18n="faq.3q">Нужны ли права?</summary><p data-i18n="faq.3a">Нужны права с открытой категорией на мотоцикл: международные или тайские. Без них штраф на полицейских проверках, и страховка может не покрыть ДТП</p></details>
-        <details><summary data-i18n="faq.4q">Я раньше не ездил, можно взять байк?</summary><p data-i18n="faq.4a">Честно: новичкам без опыта прокаты байк не дают, и правильно делают. На Пхукете левостороннее движение, крутые серпантины между Патонгом, Кароном и Катой, в дождь асфальт скользкий. Лучше начать с нескольких занятий с инструктором</p></details>
-        <details><summary data-i18n="faq.5q">Если уеду раньше, вернут деньги?</summary><p data-i18n="faq.5a">У основного проката нет: оплата за весь срок договора, за неиспользованные дни деньги не возвращают. Не уверены в сроке - берите месяц и продлевайте удалённо, ставка при продлении не вырастет</p></details>
-        <details><summary data-i18n="faq.6q">Можно заплатить рублями?</summary><p data-i18n="faq.6a">Да, у части прокатов можно перевести рубли по СБП, не нужно искать обменник. Подберу такие варианты</p></details>
+        <details data-city="phuket"><summary data-i18n="faq.4q">Я раньше не ездил, можно взять байк?</summary><p data-i18n="faq.4a">Честно: новичкам без опыта прокаты байк не дают, и правильно делают. На Пхукете левостороннее движение, крутые серпантины между Патонгом, Кароном и Катой, в дождь асфальт скользкий. Лучше начать с нескольких занятий с инструктором</p></details>
+        <details data-city="phuket"><summary data-i18n="faq.5q">Если уеду раньше, вернут деньги?</summary><p data-i18n="faq.5a">У основного проката нет: оплата за весь срок договора, за неиспользованные дни деньги не возвращают. Не уверены в сроке - берите месяц и продлевайте удалённо, ставка при продлении не вырастет</p></details>
+        <details data-city="phuket"><summary data-i18n="faq.6q">Можно заплатить рублями?</summary><p data-i18n="faq.6a">Да, у части прокатов можно перевести рубли по СБП, не нужно искать обменник. Подберу такие варианты</p></details>
         <details><summary data-i18n="faq.7q">Что если с байком или прокатом проблема?</summary><p data-i18n="faq.7a">Пишите мне, решу с прокатом. Совет: при получении снимите байк на видео со всех сторон. Если при возврате прокат увидит царапину, у вас будет доказательство, что она была раньше</p></details>
       </div>
     </div>
@@ -282,7 +287,7 @@ FORM: одна страница, 5 языков переключателем с�
     </div>
     <div class="gal__panel">
       <div class="gal__body">
-        <span class="brand">Honda</span>
+        <span class="brand" id="galBrand">Honda</span>
         <h2 class="gal__name" id="galName"></h2>
         <div class="tags" id="galTags"></div>
         <div class="gal__col" id="galCol" hidden></div>

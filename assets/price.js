@@ -22,7 +22,8 @@
     var ti = tierOf(n), nh = highDays(startMs, n), nl = n - nh, r = 0;
     if (ti <= 2) return nh * b.h[ti] + nl * b.l[ti];
     if (nh) r += nh * b.h[ti] / 30;
-    if (nl) r += nl * Math.ceil(b.l[ti] / 30);
+    // flat (каталог Паттайи, с 16.12.2026): у проката нет сезонов и округления суточной ставки вверх, месяц = итог / 30 x дни
+    if (nl) r += nl * (b.flat ? b.l[ti] / 30 : Math.ceil(b.l[ti] / 30));
     return r;
   }
   function round(n, v) {

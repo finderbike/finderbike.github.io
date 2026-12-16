@@ -9,7 +9,7 @@
   // Прайс основного проката-партнёра, бриф: specs/2026-11-14-brif-sajt-vitrina.md
   // h = высокий сезон (15.10-31.03), l = низкий (с 01.04): [1+ день, 3+ дня, 7+ дней, 1+ мес, 2+ мес, 3+ мес] (дни: за день, месяцы: за месяц)
   // dep = залог, cc = объём. Сумма на срок считается в assets/price.js так же, как калькулятор на сайте проката
-  var BIKES = [
+  var BIKES_PK = [
     { id: 'scoopy-110cc-standard', name: 'Scoopy 110', cls: '125', cc: 110, h: [400, 270, 230, 4000, 3800, 3500], l: [350, 230, 200, 3500, 3200, 3000], dep: 3000 },
     { id: 'click-125cc-standard', name: 'Click 125', cls: '125', cc: 125, h: [450, 300, 260, 4500, 4300, 4000], l: [400, 270, 230, 4000, 3700, 3500], dep: 3000 },
     { id: 'click-160cc-standard', name: 'Click 160 Standard', cls: '160', cc: 160, h: [500, 340, 290, 5000, 4800, 4500], l: [400, 270, 230, 4000, 3700, 3500], dep: 3000, two: 1 },
@@ -26,9 +26,12 @@
     { id: 'adv-350cc-roadsync', name: 'ADV 350 RoadSync', cls: '350', cc: 350, h: [1800, 1200, 1000, 18000, 16500, 15000], l: [1500, 1000, 860, 15000, 13500, 12000], dep: 7000, two: 1, rs: 1 },
     { id: 'forza-350cc-roadsync', name: 'Forza 350 RoadSync', cls: '350', cc: 350, h: [1800, 1200, 1000, 18000, 16500, 15000], l: [1500, 1000, 860, 15000, 13500, 12000], dep: 7000, two: 1, rs: 1 }
   ];
+  var BIKES = BIKES_PK; // каталог выбранного города: Пхукет - основной прокат, Паттайя - BIKES_PT из PARTNERS.T1 (собирается ниже)
   // Размеры фото галерей img/g/<id>/<n>.webp (ширина, высота)
   var G = {"scoopy-110cc-standard":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"click-125cc-standard":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"click-160cc-standard":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"click-160cc-abs":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"click-160cc-abs-new-gen":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"giorno-125cc-abs":[[1100,825],[1100,825],[1100,825],[1100,825],[1100,825],[1100,825]],"pcx-160cc-standard":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"pcx-160cc-abs":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"adv-160cc-abs":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"pcx-160cc-roadsync":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"adv-160cc-roadsync":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"forza-350cc-abs":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"adv-350cc-abs":[[640,480],[640,480],[1100,778],[1100,778],[800,600]],"adv-350cc-roadsync":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]],"forza-350cc-roadsync":[[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100],[825,1100]]};
-  var CLS = [['125', '110-125 cc'], ['160', '160 cc'], ['350', '350 cc']];
+  var CLS_PK = [['125', '110-125 cc'], ['160', '160 cc'], ['350', '350 cc']];
+  var CLS_PT = [['125', '110-125 cc'], ['160', '150-160 cc'], ['350', '250-350 cc'], ['650', '500-1100 cc']];
+  var CLS = CLS_PK;
   var FREE_AREAS = [0, 1, 4, 5]; // Карон, Ката, Сурин, Бангтао
 
   // Прокаты-партнёры с письменными условиями на 28.11.2026: цены, залог, часы и доставка от самих прокатов
@@ -433,6 +436,86 @@
       ["Mitsubishi Xpander HEV (2025)", 2300, 0, 0, 3000, 2, 0],
       ["Toyota Veloz, 7 мест", 2400, 0, 0, 3000, 2, 0]
     ] },
+    // Паттайя (с 16.12.2026). Коды сайта T1/T2: P1 и P2 на сайте заняты двумя точками основного партнёра на Пхукете
+    // T1 = partners/prices/P2.json: главный партнёр Паттайи, Пратамнак; название фирмы на сайте не показываем. Цены из терминала партнёра 16.12,
+    // ступени 1/3/7/30/60/90 дней, итог за 7-89 дней не больше итога следующей ступени (cap: считаем как assets/price.js). Его скутеры и мотоциклы = каталог Паттайи
+    T1: { a: 0, city: 'pattaya', h: '09:00-21:00', cap: 1, facts: ['pt.dep.T1', 'pt.del.T1', 'pt.x.T1'], bikes: [
+      ["Honda ADV 160cc Keyless", 700, 2800, 7000, 2000, 0, 0, [[1, 700, 700], [3, 470, 1410], [7, 400, 2800], [30, 233, 7000], [60, 227, 13600], [90, 217, 19500]]],
+      ["Honda ADV 160cc RoadSync", 750, 3010, 7500, 2000, 0, 0, [[1, 750, 750], [3, 500, 1500], [7, 430, 3010], [30, 250, 7500], [60, 243, 14600], [90, 230, 20700]]],
+      ["BYD Atto3", 0, 10500, 30000, 10000, 2, 0, [[3, 2100, 6300], [7, 1500, 10500], [30, 1000, 30000], [60, 900, 54000], [90, 850, 76500]]],
+      ["Honda CB650R", 3000, 12040, 30000, 15000, 1, 0, [[1, 3000, 3000], [3, 2000, 6000], [7, 1720, 12040], [30, 1000, 30000], [60, 920, 55200], [90, 880, 79200]]],
+      ["Honda CBR 250cc", 750, 3010, 7500, 2000, 1, 0, [[1, 750, 750], [3, 500, 1500], [7, 430, 3010], [30, 250, 7500], [60, 233, 14000], [90, 210, 18900]]],
+      ["Honda CBR 300R", 900, 3640, 9000, 5000, 1, 0, [[1, 900, 900], [3, 600, 1800], [7, 520, 3640], [30, 300, 9000], [60, 283, 17000], [90, 263, 23700]]],
+      ["Honda CBR650R", 3000, 12040, 30000, 15000, 1, 0, [[1, 3000, 3000], [3, 2000, 6000], [7, 1720, 12040], [30, 1000, 30000], [60, 920, 55200], [90, 880, 79200]]],
+      ["Honda Click 125cc Keyless", 400, 1610, 4000, 2000, 0, 0, [[1, 400, 400], [3, 270, 810], [7, 230, 1610], [30, 133, 4000], [60, 127, 7600], [90, 113, 10200]]],
+      ["Honda Click 125cc LED", 350, 1400, 3500, 2000, 0, 0, [[1, 350, 350], [3, 240, 720], [7, 200, 1400], [30, 117, 3500], [60, 110, 6600], [90, 97, 8700]]],
+      ["Honda Click 160cc Keyless", 450, 1820, 4500, 2000, 0, 0, [[1, 450, 450], [3, 300, 900], [7, 260, 1820], [30, 150, 4500], [60, 143, 8600], [90, 133, 12000]]],
+      ["Yamaha Filano 125 2016", 320, 1330, 3200, 2000, 0, 0, [[1, 320, 320], [3, 220, 660], [7, 190, 1330], [30, 107, 3200], [60, 93, 5600], [90, 87, 7800]]],
+      ["Honda Forza 300cc", 700, 2800, 7000, 2000, 0, 0, [[1, 700, 700], [3, 470, 1410], [7, 400, 2800], [30, 233, 7000], [60, 217, 13000], [90, 193, 17400]]],
+      ["Honda Forza 300cc Keyless", 1300, 5250, 13000, 5000, 0, 0, [[1, 1300, 1300], [3, 870, 2610], [7, 750, 5250], [30, 433, 13000], [60, 403, 24200], [90, 353, 31800]]],
+      ["Honda Forza 350cc Keyless", 1400, 5600, 14000, 5000, 0, 0, [[1, 1400, 1400], [3, 940, 2820], [7, 800, 5600], [30, 467, 14000], [60, 437, 26200], [90, 390, 35100]]],
+      ["Honda Forza 350cc New", 1600, 6440, 16000, 5000, 0, 0, [[1, 1600, 1600], [3, 1070, 3210], [7, 920, 6440], [30, 533, 16000], [60, 490, 29400], [90, 427, 38400]]],
+      ["Honda Giorno 125cc Keyless", 500, 2030, 5000, 2000, 0, 0, [[1, 500, 500], [3, 340, 1020], [7, 290, 2030], [30, 167, 5000], [60, 160, 9600], [90, 147, 13200]]],
+      ["Honda NT 1100cc", 3500, 14000, 35000, 25000, 1, 0, [[1, 3500, 3500], [3, 2340, 7020], [7, 2000, 14000], [30, 1167, 35000], [60, 1090, 65400], [90, 1050, 94500]]],
+      ["Honda PCX 150cc", 450, 1820, 4500, 2000, 0, 0, [[1, 450, 450], [3, 300, 900], [7, 260, 1820], [30, 150, 4500], [60, 140, 8400], [90, 130, 11700]]],
+      ["Honda PCX 150cc Keyless", 600, 2450, 6000, 2000, 0, 0, [[1, 600, 600], [3, 400, 1200], [7, 350, 2450], [30, 200, 6000], [60, 193, 11600], [90, 180, 16200]]],
+      ["Honda PCX 150cc LED", 500, 2030, 5000, 2000, 0, 0, [[1, 500, 500], [3, 340, 1020], [7, 290, 2030], [30, 167, 5000], [60, 160, 9600], [90, 147, 13200]]],
+      ["Honda PCX 160cc Keyless", 650, 2660, 6500, 2000, 0, 0, [[1, 650, 650], [3, 440, 1320], [7, 380, 2660], [30, 217, 6500], [60, 210, 12600], [90, 197, 17700]]],
+      ["Honda Rebel 300 New", 1500, 6020, 15000, 5000, 1, 0, [[1, 1500, 1500], [3, 1000, 3000], [7, 860, 6020], [30, 500, 15000], [60, 467, 28000], [90, 417, 37500]]],
+      ["Honda Rebel 500cc", 2300, 9240, 23000, 15000, 1, 0, [[1, 2300, 2300], [3, 1540, 4620], [7, 1320, 9240], [30, 767, 23000], [60, 680, 40800], [90, 640, 57600]]],
+      ["Honda Scoopy 110cc Keyless", 450, 1820, 4500, 2000, 0, 0, [[1, 450, 450], [3, 300, 900], [7, 260, 1820], [30, 150, 4500], [60, 140, 8400], [90, 130, 11700]]],
+      ["Trinx (bicycle)", 200, 840, 2000, 1000, 0, 0, [[1, 200, 200], [3, 150, 450], [7, 120, 840], [30, 67, 2000], [60, 60, 3600], [90, 50, 4500]]],
+      ["Toyota Yaris 1.2 CVT 2018", 0, 5600, 16000, 5000, 2, 0, [[3, 1120, 3360], [7, 800, 5600], [30, 533, 16000], [60, 480, 28800], [90, 453, 40800]]],
+      ["Honda ZoomerX 110cc", 300, 1260, 3000, 2000, 0, 0, [[1, 300, 300], [3, 200, 600], [7, 180, 1260], [30, 100, 3000], [60, 93, 5600], [90, 83, 7500]]]
+    ] },
+    // T2 = partners/prices/P1.json: MDP, Джомтьен (5 Thanon Chaiyaphruek, плюс-код VVHR+J86); цены с их сайта 16.12 только за 1 день, 3 дня, неделю, месяц (машины ещё 2 недели)
+    // залог в строке только где класс однозначен (до 160cc 3 000, 300-350cc 5 000), у мотоциклов и машин вилка - в pt.dep.T2
+    T2: { a: 1, city: 'pattaya', facts: ['pt.dep.T2', 'pt.del.T2', 'pt.x.T2'], bikes: [
+      ["Honda ADV 160", 400, 2450, 5500, 3000, 0, 0, [[1, 400, 400], [3, 350, 1050], [7, 350, 2450], [30, 183, 5500]]],
+      ["Honda scoopy trailer", 1000, 3500, 8500, 0, 0, 0, [[1, 1000, 1000], [3, 700, 2100], [7, 500, 3500], [30, 283, 8500]]],
+      ["Honda Forza 350", 800, 4000, 11000, 5000, 0, 0, [[1, 800, 800], [3, 700, 2100], [7, 571, 4000], [30, 367, 11000]]],
+      ["Honda Forza 350 NEW (TFT display)", 900, 4500, 12000, 5000, 0, 0, [[1, 900, 900], [3, 800, 2400], [7, 643, 4500], [30, 400, 12000]]],
+      ["Honda Click 125", 250, 1500, 3000, 3000, 0, 0, [[1, 250, 250], [3, 250, 750], [7, 214, 1500], [30, 100, 3000]]],
+      ["Honda Click 150", 250, 1500, 3500, 3000, 0, 0, [[1, 250, 250], [3, 250, 750], [7, 214, 1500], [30, 117, 3500]]],
+      ["Honda Click 160", 300, 1750, 4000, 3000, 0, 0, [[1, 300, 300], [3, 300, 900], [7, 250, 1750], [30, 133, 4000]]],
+      ["Honda PCX", 400, 2450, 5500, 3000, 0, 0, [[1, 400, 400], [3, 350, 1050], [7, 350, 2450], [30, 183, 5500]]],
+      ["Honda PCX new 2026", 400, 2450, 6000, 3000, 0, 0, [[1, 400, 400], [3, 350, 1050], [7, 350, 2450], [30, 200, 6000]]],
+      ["Honda Scoopy Club 12", 250, 1400, 3000, 3000, 0, 0, [[1, 250, 250], [3, 200, 600], [7, 200, 1400], [30, 100, 3000]]],
+      ["Yamaha Aerox", 350, 1750, 4000, 3000, 0, 0, [[1, 350, 350], [3, 300, 900], [7, 250, 1750], [30, 133, 4000]]],
+      ["Yamaha GT125", 250, 1500, 3000, 3000, 0, 0, [[1, 250, 250], [3, 250, 750], [7, 214, 1500], [30, 100, 3000]]],
+      ["Yamaha Fazzio trailer", 1000, 3500, 8500, 0, 0, 0, [[1, 1000, 1000], [3, 700, 2100], [7, 500, 3500], [30, 283, 8500]]],
+      ["Yamaha Fazzio", 250, 1500, 3500, 3000, 0, 0, [[1, 250, 250], [3, 250, 750], [7, 214, 1500], [30, 117, 3500]]],
+      ["Yamaha Filano Hybrid", 250, 1500, 3500, 3000, 0, 0, [[1, 250, 250], [3, 250, 750], [7, 214, 1500], [30, 117, 3500]]],
+      ["Yamaha Fino", 200, 1400, 2500, 3000, 0, 0, [[1, 200, 200], [3, 200, 600], [7, 200, 1400], [30, 83, 2500]]],
+      ["Yamaha XMax NEW 2024", 700, 3850, 11000, 5000, 0, 0, [[1, 700, 700], [3, 600, 1800], [7, 550, 3850], [30, 367, 11000]]],
+      ["Yamaha XMax NEW 2026", 800, 4000, 12000, 5000, 0, 0, [[1, 800, 800], [3, 700, 2100], [7, 571, 4000], [30, 400, 12000]]],
+      ["Yamaha NMax", 350, 2100, 4500, 3000, 0, 0, [[1, 350, 350], [3, 350, 1050], [7, 300, 2100], [30, 150, 4500]]],
+      ["Yamaha NMax NEW 2026", 350, 2100, 6000, 3000, 0, 0, [[1, 350, 350], [3, 350, 1050], [7, 300, 2100], [30, 200, 6000]]],
+      ["Honda ADV 350", 900, 4200, 11000, 5000, 0, 0, [[1, 900, 900], [3, 800, 2400], [7, 600, 4200], [30, 367, 11000]]],
+      ["Yamaha Nmax 3 wheel", 1000, 3500, 12000, 0, 0, 0, [[1, 1000, 1000], [3, 700, 2100], [7, 500, 3500], [30, 400, 12000]]],
+      ["Yamaha mt09", 2500, 8500, 25000, 0, 1, 0, [[1, 2500, 2500], [3, 1500, 4500], [7, 1214, 8500], [30, 833, 25000]]],
+      ["Yamaha MT07", 1500, 6000, 16000, 0, 1, 0, [[1, 1500, 1500], [3, 1167, 3500], [7, 857, 6000], [30, 533, 16000]]],
+      ["Yamaha XSR 700", 1500, 6000, 16000, 0, 1, 0, [[1, 1500, 1500], [3, 1167, 3500], [7, 857, 6000], [30, 533, 16000]]],
+      ["Honda CB650r 2020", 1500, 6000, 16000, 0, 1, 0, [[1, 1500, 1500], [3, 1167, 3500], [7, 857, 6000], [30, 533, 16000]]],
+      ["Honda CB500X", 1000, 4000, 10000, 0, 1, 0, [[1, 1000, 1000], [3, 900, 2700], [7, 571, 4000], [30, 333, 10000]]],
+      ["Royal Enfield Hunter", 700, 3500, 7000, 0, 1, 0, [[1, 700, 700], [3, 600, 1800], [7, 500, 3500], [30, 233, 7000]]],
+      ["Honda CBR500R 2023", 1000, 4000, 10000, 0, 1, 0, [[1, 1000, 1000], [3, 900, 2700], [7, 571, 4000], [30, 333, 10000]]],
+      ["Honda CBR500R 2019", 1000, 4000, 8000, 0, 1, 0, [[1, 1000, 1000], [3, 900, 2700], [7, 571, 4000], [30, 267, 8000]]],
+      ["Honda CB650r E-clutch 2025", 2000, 6000, 22000, 0, 1, 0, [[1, 2000, 2000], [3, 1500, 4500], [7, 857, 6000], [30, 733, 22000]]],
+      ["Nissan Kicks hybrid", 1800, 8600, 25000, 0, 2, 0, [[1, 1800, 1800], [3, 1400, 4200], [7, 1229, 8600], [14, 1143, 16000], [30, 833, 25000]]],
+      ["MG Cyberster", 10000, 0, 100000, 0, 2, 0, [[1, 10000, 10000], [3, 8333, 25000], [14, 4286, 60000], [30, 3333, 100000]]],
+      ["MG HS Phev", 2500, 11000, 30000, 0, 2, 0, [[1, 2500, 2500], [3, 2000, 6000], [7, 1571, 11000], [14, 1429, 20000], [30, 1000, 30000]]],
+      ["Ford Ranger Wildtrack", 3000, 12900, 40000, 0, 2, 0, [[1, 3000, 3000], [3, 2000, 6000], [7, 1843, 12900], [14, 1643, 23000], [30, 1333, 40000]]],
+      ["MG5", 1500, 7700, 24000, 0, 2, 0, [[1, 1500, 1500], [3, 1333, 4000], [7, 1100, 7700], [14, 1000, 14000], [30, 800, 24000]]],
+      ["MG Extender", 1500, 7700, 25000, 0, 2, 0, [[1, 1500, 1500], [3, 1333, 4000], [7, 1100, 7700], [14, 1000, 14000], [30, 833, 25000]]],
+      ["BYD Dolphin", 1500, 7700, 25000, 0, 2, 0, [[1, 1500, 1500], [3, 1333, 4000], [7, 1100, 7700], [14, 1000, 14000], [30, 833, 25000]]],
+      ["Toyota Vios", 1250, 4900, 16000, 0, 2, 0, [[1, 1250, 1250], [3, 1200, 3600], [7, 700, 4900], [14, 571, 8000], [30, 533, 16000]]],
+      ["MG ZS", 1500, 8400, 27000, 0, 2, 0, [[1, 1500, 1500], [3, 1333, 4000], [7, 1200, 8400], [14, 1071, 15000], [30, 900, 27000]]],
+      ["MG3", 1250, 4900, 16000, 0, 2, 0, [[1, 1250, 1250], [3, 1200, 3600], [7, 700, 4900], [14, 571, 8000], [30, 533, 16000]]],
+      ["Toyota Veloz", 2000, 10500, 30000, 0, 2, 0, [[1, 2000, 2000], [3, 1667, 5000], [7, 1500, 10500], [14, 1250, 17500], [30, 1000, 30000]]],
+      ["MG HS", 2000, 10500, 28000, 0, 2, 0, [[1, 2000, 2000], [3, 1833, 5500], [7, 1500, 10500], [14, 1321, 18500], [30, 933, 28000]]],
+      ["Toyota Yaris ATIV", 1500, 7000, 25000, 0, 2, 0, [[1, 1500, 1500], [3, 1333, 4000], [7, 1000, 7000], [14, 857, 12000], [30, 833, 25000]]]
+    ] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295, 3000, 0, 0, [[5, 471], [7, 443, 3102], [30, 276, 8295]]],
       ["Yamaha NMAX New", 555, 3655, 9230, 3000, 0, 0, [[5, 555], [7, 522, 3655], [30, 308, 9230]]],
@@ -450,7 +533,9 @@
       ["Kawasaki Vulcan S", 1699, 10584, 25484, 20000, 1, 0, [[5, 1699], [7, 1512, 10584], [30, 849, 25484]]]
     ] }
   };
-  var PORDER = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N27', 'N28', 'N29', 'N30', 'N31', 'N32', 'N33'];
+  var PORDER_PK = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N27', 'N28', 'N29', 'N30', 'N31', 'N32', 'N33'];
+  var PORDER_PT = ['T1', 'T2'];
+  var PORDER = PORDER_PK;
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
   var lang = document.documentElement.getAttribute('data-lang');
@@ -458,23 +543,32 @@
 
   var PR = window.FB_PRICE;
   var DURS = [3, 7, 14, 30, 60, 90];
+  // Город: Пхукет по умолчанию, Паттайя по ссылке ?city=pattaya или переключателю над поиском
+  var CITIES = ['phuket', 'pattaya'];
   var S = {
+    city: 'phuket',
     dur: null, from: '', to: '', area: '', sort: 'asc', point: '', q: '',
     cc: {}, two: false, abs: false, rs: false
   };
   var R = { bike: null, picks: false, what: 0, exp: null, pb: null };
   // Подборка из карточек (лайки) живёт только в браузере посетителя
   S.picks = [];
-  try {
-    var sp = JSON.parse(localStorage.getItem('fb-picks') || '[]');
-    if (Array.isArray(sp)) S.picks = sp.filter(function (id) { return BIKES.some(function (b) { return b.id === id; }); });
-  } catch (e) {}
+  function picksKey() { return S.city === 'pattaya' ? 'fb-picks-pattaya' : 'fb-picks'; }
+  function loadPicks() {
+    S.picks = [];
+    try {
+      var sp = JSON.parse(localStorage.getItem(picksKey()) || '[]');
+      if (Array.isArray(sp)) S.picks = sp.filter(function (id) { return BIKES.some(function (b) { return b.id === id; }); });
+    } catch (e) {}
+  }
   var D = { i: 0, key: '' };
 
   function $(id) { return document.getElementById(id); }
   function byId(id) { return BIKES.filter(function (b) { return b.id === id; })[0]; }
   function t(k, lg) {
     lg = lg || lang;
+    // строка города: в Паттайе сначала ищем ключ «<ключ>~pt», нет его - обычный ключ
+    if (S.city === 'pattaya' && k.indexOf('~') < 0) { var vc = t(k + '~pt', lg); if (vc !== '') return vc; }
     var v = L[lg] && L[lg][k];
     if (v == null || v === '') v = (L.en[k] != null && lg !== 'ru') ? L.en[k] : L.ru[k];
     return v == null ? '' : v;
@@ -558,7 +652,15 @@
     return l.filter(function (e) { return e[1] === b.id; }).concat(l.filter(function (e) { return e[1] !== b.id; }));
   }
   function bCol(b) { var l = bCols(b); return l ? l[CSEL[b.id] || 0] : null; }
-  function bImg(b) { var c = bCol(b); return 'img/' + (c ? c[1] : b.id) + '.webp'; }
+  function bImg(b) { if (b.pid) return b.img || ''; var c = bCol(b); return 'img/' + (c ? c[1] : b.id) + '.webp'; }
+  // Полное имя модели: у каталога Пхукета марка всегда Honda, у каталога Паттайи своя
+  function full(b) { return (b.brand || 'Honda') + ' ' + b.name; }
+  // Фото карточки или плашка «фото пока нет» (у модели Паттайи нет фото той же модели)
+  function phHTML(b, cls) {
+    var im = bImg(b);
+    return im ? '<img src="' + im + '" width="800" height="800" ' + (cls || '') + 'decoding="async" alt="' + esc(f('card.alt', { name: b.name, brand: b.brand || 'Honda' })) + '">'
+      : '<span class="noph"><b>' + esc(b.brand || 'Honda') + '</b><span>' + esc(b.name) + '</span><small>' + esc(t('ph.none')) + '</small></span>';
+  }
   // Цвет названо явно: только тогда он попадает в заявку
   function bColPicked(b, lg) { return b.id in CSEL ? cn(bCol(b)[0], lg) : ''; }
   function xFile(ph) { var l = CX[ph], c = l && l[CSEL['x:' + ph] || 0]; return c && c[1] ? ph + '-' + c[1] : ph; }
@@ -594,7 +696,7 @@
     var n = term();
     if (!n) {
       // Ставка 3+ месяцев за сутки: в высокий сезон m/30, в низкий прокат округляет вверх
-      var m = b[season()][5], sd = season() === 'h' ? Math.round(m / 30) : Math.ceil(m / 30);
+      var m = b[season()][5], sd = season() === 'h' || b.flat ? Math.round(m / 30) : Math.ceil(m / 30);
       return { from: true, total: m, perDay: sd, n: 0 };
     }
     var q = PR.quote(b, n, startIso()); q.n = n; return q;
@@ -774,7 +876,7 @@
     var anyCc = Object.keys(S.cc).some(function (k) { return S.cc[k]; });
     var qOn = qParse().on;
     var list = BIKES.filter(function (b) {
-      if (qOn && !qHit('Honda ' + b.name, 0)) return false;
+      if (qOn && !qHit(full(b), b.type || 0)) return false;
       if (anyCc && !S.cc[b.cls]) return false;
       if (S.two && !b.two) return false;
       if (S.abs && !b.abs) return false;
@@ -796,16 +898,17 @@
         '<span class="ck__box">' + icon('i-check') + '</span><span class="ck__l">' + esc(label) + '</span><span class="ck__n">' + n + '</span></label>' +
         (hint ? '<span class="ck__hint">' + esc(hint) + '</span>' : '');
     };
+    // особенность без единой модели в каталоге города не показываем (в Паттайе ABS и «для двоих» прокат не указал)
+    var opt = function (attr, label, hint) { var n = cnt(function (b) { return b[attr]; }); return n ? ck(attr, '', label, n, S[attr], hint) : ''; };
+    var oh = opt('two', t('flt.two')) + opt('abs', t('flt.abs')) + opt('rs', t('flt.rs'), t('d.rs'));
     var h = '<div class="flt__g"><h3 class="flt__t">' + esc(t('flt.cc')) + '</h3>' +
       CLS.map(function (c) { return ck('cc', c[0], c[1], cnt(function (b) { return b.cls === c[0]; }), !!S.cc[c[0]]); }).join('') + '</div>' +
-      '<div class="flt__g"><h3 class="flt__t">' + esc(t('flt.opt')) + '</h3>' +
-      ck('two', '', t('flt.two'), cnt(function (b) { return b.two; }), S.two) +
-      ck('abs', '', t('flt.abs'), cnt(function (b) { return b.abs; }), S.abs) +
-      ck('rs', '', t('flt.rs'), cnt(function (b) { return b.rs; }), S.rs, t('d.rs')) + '</div>';
+      (oh ? '<div class="flt__g"><h3 class="flt__t">' + esc(t('flt.opt')) + '</h3>' + oh + '</div>' : '');
     if (activeFilters()) h += '<button type="button" class="link flt__reset" data-reset>' + esc(t('flt.reset')) + '</button>';
     box.innerHTML = h;
   }
   function checksFor(b, short) {
+    if (S.city === 'pattaya') return [t('ft.ptHours'), t('ft.ptDel')]; // условия главного партнёра Паттайи: офис и доставка, остальное пришлю до брони
     var out = [t('ft.helmets'), t('ft.passport')];
     var d = days();
     if (S.area === '' || +S.area === t('areas').length - 1) out.push(t('ft.delFree5'));
@@ -818,15 +921,15 @@
   }
   function cardHTML(b) {
     var n = (G[b.id] || []).length;
-    var tags = '<span class="tag">' + b.cc + ' cc</span>' + (b.two ? '<span class="tag tag--two">' + esc(t('flt.two')) + '</span>' : '');
+    var tags = '<span class="tag">' + b.cc + ' cc</span>' + (b.two ? '<span class="tag tag--two">' + esc(t('flt.two')) + '</span>' : '') + (b.pid && b.rs ? '<span class="tag">RoadSync</span>' : '');
     var q = price(b), pm = priceMain(q);
-    var name = 'Honda ' + b.name, cols = bCols(b);
+    var name = full(b), cols = bCols(b);
     return '<li class="card" data-id="' + b.id + '">' +
       '<button type="button" class="card__ph" data-gal aria-label="' + esc(t('card.more') + ': ' + name) + '">' +
-        '<img src="' + bImg(b) + '" width="800" height="800" loading="lazy" decoding="async" alt="' + esc(f('card.alt', { name: b.name })) + '">' +
+        phHTML(b, 'loading="lazy" ') +
         (n ? '<span class="card__phn">' + icon('i-cam') + n + '</span>' : '') +
       '</button>' +
-      '<div class="card__main"><span class="brand">Honda</span>' +
+      '<div class="card__main"><span class="brand">' + esc(b.brand || 'Honda') + '</span>' +
         '<h3 class="card__name"><button type="button" data-gal>' + esc(b.name) + '</button></h3>' +
         '<div class="tags">' + tags + '</div>' +
         (cols ? swHTML(b.id, cols, CSEL[b.id] || 0) : '') +
@@ -842,7 +945,7 @@
   }
   // ---------- подборка ----------
   function picked(id) { return S.picks.indexOf(id) > -1; }
-  function savePicks() { try { localStorage.setItem('fb-picks', JSON.stringify(S.picks)); } catch (e) {} }
+  function savePicks() { try { localStorage.setItem(picksKey(), JSON.stringify(S.picks)); } catch (e) {} }
   function setPick(id, on) {
     var i = S.picks.indexOf(id);
     if (on && i < 0) S.picks.push(id);
@@ -854,7 +957,7 @@
     bar.hidden = !n;
     document.documentElement.classList.toggle('has-picks', !!n);
     if (n) {
-      $('picksImgs').innerHTML = S.picks.slice(-3).map(function (id) { return '<img src="' + bImg(byId(id)) + '" width="800" height="800" alt="">'; }).join('');
+      $('picksImgs').innerHTML = S.picks.slice(-3).map(function (id) { var im = bImg(byId(id)); return im ? '<img src="' + im + '" width="800" height="800" alt="">' : '<span class="noph noph--s"></span>'; }).join('');
       $('picksN').textContent = f('picks.bar', { n: n });
     }
     if ($('swd').open && !$('deckEnd').hidden) renderDeck();
@@ -880,12 +983,12 @@
     if (b.two) meta.push(t('flt.two'));
     if (b.abs) meta.push('ABS');
     return '<article class="dc" data-id="' + b.id + '" data-pos="' + pos + '"' + (pos ? ' aria-hidden="true"' : '') + '>' +
-      '<img src="' + bImg(b) + '" width="800" height="800" ' + (pos > 1 ? 'loading="lazy" ' : '') + 'decoding="async" draggable="false" alt="' + esc(f('card.alt', { name: b.name })) + '">' +
+      (bImg(b) ? '<img src="' + bImg(b) + '" width="800" height="800" ' + (pos > 1 ? 'loading="lazy" ' : '') + 'decoding="async" draggable="false" alt="' + esc(f('card.alt', { name: b.name, brand: b.brand || 'Honda' })) + '">' : phHTML(b)) +
       '<span class="dc__stamp dc__stamp--like">' + esc(t('sw.likeStamp')) + '</span>' +
       '<span class="dc__stamp dc__stamp--nope">' + esc(t('sw.nopeStamp')) + '</span>' +
       '<span class="dc__n">' + esc(f('sw.count', { i: i + 1, n: n })) + '</span>' +
       (picked(b.id) ? '<span class="dc__in">' + icon('i-heart') + esc(t('picks.in')) + '</span>' : '') +
-      '<div class="dc__body"><span class="dc__brand">Honda</span><h3 class="dc__name">' + esc(b.name) + '</h3>' +
+      '<div class="dc__body"><span class="dc__brand">' + esc(b.brand || 'Honda') + '</span><h3 class="dc__name">' + esc(b.name) + '</h3>' +
         '<p class="dc__meta">' + esc(meta.join(' · ')) + '</p>' +
         '<p class="dc__price"><b>' + esc(pm.b) + '</b> <span>' + esc(pm.s) + '</span></p>' +
         (q.n > 1 ? '<p class="dc__sub">' + esc(f('calc.total', { p: money(q.total), d: daysText(q.n) })) + '</p>' : '') +
@@ -969,7 +1072,7 @@
       $('barDatesTxt').textContent = f('res.dates', { from: fmtShort(S.from), to: fmtShort(S.to), days: daysText(d) });
       $('barTier').textContent = t('res.tier');
       var q0 = PR.quote(BIKES[0], d, S.from);
-      $('barLow').hidden = !(q0.high > 0 && q0.low > 0);
+      $('barLow').hidden = S.city === 'pattaya' || !(q0.high > 0 && q0.low > 0); // у прайса Паттайи нет деления на сезоны
     }
     $('period').innerHTML = DURS.map(function (x) {
       return '<button type="button" role="radio" data-dur="' + x + '" aria-checked="' + (x === S.dur) + '">' + esc(durLabel(x)) + '</button>';
@@ -985,7 +1088,7 @@
     if ($('swd').open) renderDeck();
     // запрос по названию: счётчик считает основной каталог вместе с «Другими моделями»
     var q = qParse(), qTxt = S.q.trim();
-    var qMain = q.on ? BIKES.filter(function (b) { return qHit('Honda ' + b.name, 0); }).length : 0;
+    var qMain = q.on ? BIKES.filter(function (b) { return qHit(full(b), b.type || 0); }).length : 0;
     $('empty').hidden = list.length > 0 || (q.on && !qMain);
     $('qEmpty').hidden = !(q.on && !qMain && !X.hits);
     $('qEmptyT').textContent = f('q.none', { q: qTxt });
@@ -1007,6 +1110,7 @@
   var galBike = null, galIdx = 0, galRaf = 0;
   // Кадры галереи: [файл, ширина, высота, миниатюра]. Если выбран не родной цвет байка, его фото идёт первым
   function galSlides(b) {
+    if (b.pid) return b.img ? [[b.img, b.iw, b.ih, b.img]] : []; // модель Паттайи: одно фото той же модели или плашка
     var out = (G[b.id] || []).map(function (wh, i) { return ['img/g/' + b.id + '/' + (i + 1) + '.webp', wh[0], wh[1], 'img/g/' + b.id + '/' + (i + 1) + 't.webp']; });
     var c = bCol(b);
     if (c && c[1] !== b.id) {
@@ -1016,7 +1120,8 @@
     return out;
   }
   function galBuild() {
-    var b = galBike, sl = galSlides(b), name = 'Honda ' + b.name;
+    var b = galBike, sl = galSlides(b), name = full(b);
+    if (!sl.length) { $('galTrack').innerHTML = '<div class="gal__slide">' + phHTML(b) + '</div>'; $('galThumbs').innerHTML = ''; return; }
     $('galTrack').innerHTML = sl.map(function (x, i) {
       return '<div class="gal__slide" role="group" aria-roledescription="slide"><img src="' + x[0] + '" width="' + x[1] + '" height="' + x[2] + '"' +
         (i < 2 ? '' : ' loading="lazy"') + ' decoding="async" alt="' + esc(name + ', ' + f('d.counter', { i: i + 1, n: sl.length })) + '"></div>';
@@ -1038,13 +1143,17 @@
   function renderGalPanel() {
     var b = galBike, n = term(), sea = season();
     $('galName').textContent = b.name;
+    $('galBrand').textContent = b.brand || 'Honda';
     $('galTags').innerHTML = '<span class="tag">' + b.cc + ' cc</span>' + (b.two ? '<span class="tag tag--two">' + esc(t('flt.two')) + '</span>' : '') +
       (b.abs ? '<span class="tag">ABS</span>' : '') + (b.rs ? '<span class="tag">RoadSync</span>' : '');
     var notes = [];
     if (b.rs) notes.push(t('d.rs'));
     if (b.studio) notes.push(t('d.studio'));
+    // фото со свободной лицензией (Wikimedia Commons): автор и лицензия под фото, как в «Других моделях»
+    var xf = b.pid && b.img && b.img.indexOf('img/x/') === 0 ? b.img.slice(6, -5) : '';
+    if (xf) notes.push('');
     $('galNote').hidden = !notes.length;
-    $('galNote').textContent = notes.join('. ');
+    $('galNote').innerHTML = esc(notes.filter(Boolean).join('. ')) + (xf ? (notes.length > 1 ? '. ' : '') + xCredit(xf) : '');
     var cols = bCols(b), gc = $('galCol');
     if (gc) {
       gc.hidden = !cols;
@@ -1057,7 +1166,7 @@
     var cur = n ? PR.tierOf(n) : 5, g = b[sea];
     $('galPrices').innerHTML = [0, 1, 2, 3, 4, 5].map(function (i) {
       var c = i === cur ? ' class="is-cur"' : '';
-      return '<dt' + c + '>' + esc(t('g.' + i)) + '</dt><dd' + c + '>' + esc(f('g.day', { p: money(i < 3 ? g[i] : sea === 'h' ? Math.round(g[i] / 30) : Math.ceil(g[i] / 30)) })) + '</dd>';
+      return '<dt' + c + '>' + esc(t('g.' + i)) + '</dt><dd' + c + '>' + esc(f('g.day', { p: money(i < 3 ? g[i] : sea === 'h' || b.flat ? Math.round(g[i] / 30) : Math.ceil(g[i] / 30)) })) + '</dd>';
     }).join('');
     $('galDep').innerHTML = '<b>' + esc(t('d.dep')) + ':</b> ' + money(b.dep);
     $('galChecks').innerHTML = checksFor(b, false).map(function (c) { return '<li>' + icon('i-check') + '<span>' + esc(c) + '</span></li>'; }).join('');
@@ -1100,7 +1209,13 @@
     for (var i = 0; i < t.length; i++) if (t[i][0] <= n) r = t[i];
     return r;
   }
-  function pTotal(b, n) { var r = pTier(b, n); return r ? (r[2] && r[0] === n ? r[2] : r[1] * n) : 0; }
+  function pTotal(b, n) {
+    var r = pTier(b, n);
+    if (r && b.pr) return PR.total(b.pr, n, startIso()); // T1: как калькулятор проката, с потолком по следующей ступени
+    return r ? (r[2] && r[0] === n ? r[2] : r[1] * n) : 0;
+  }
+  // Цена за сутки на срок: по ступени; у T1 при потолке = итог / дни
+  function pDay(b, n) { var r = pTier(b, n); return r ? (b.pr ? Math.round(pTotal(b, n) / n) : r[1]) : 0; }
   function pRate(b, n) {
     var tr = pTier(b, n);
     if (tr) return [tr[1], 0];
@@ -1115,7 +1230,7 @@
     var n = term(), best = null;
     // Машины в «от …» не берём, пока у проката есть байки; у проката только с машинами считаем по машинам
     var cars = P.bikes.every(function (b) { return b[5] === 2; });
-    P.bikes.forEach(function (b) { if (b[5] === 2 && !cars) return; var r = pRate(b, n); if (r[0] && (!best || r[0] < best[0])) best = r; });
+    P.bikes.forEach(function (b) { if ((b[5] === 2 && !cars) || /bicycle/i.test(b[0])) return; var r = pRate(b, n); if (r[0] && (!best || r[0] < best[0])) best = r; });
     return best;
   }
   // Нижняя граница: точную сумму на срок прокат подтверждает перед бронью
@@ -1136,7 +1251,7 @@
   function pMain(b, lg) {
     if (b.length < 2) return t('pt.onreq', lg); // модель из ask, цены нет
     var n = term(), tr = pTier(b, n);
-    if (tr && n > 1) return money(tr[1], lg) + ' ' + t('suf.0', lg) + ' · ' + f('calc.total', { p: money(pTotal(b, n), lg), d: daysText(n, lg) }, lg);
+    if (tr && n > 1) return money(pDay(b, n), lg) + ' ' + t('suf.0', lg) + ' · ' + f('calc.total', { p: money(pTotal(b, n), lg), d: daysText(n, lg) }, lg);
     var i = pMi(b); return pAmt(b, b[i], lg) + ' ' + t('suf.' + (i - 1), lg);
   }
   // Строка ступеней для карточки проката: «3+ дн. 4 400 · 7+ дн. 3 900 …» (цена за сутки)
@@ -1148,7 +1263,7 @@
   function renderPartners() {
     var box = $('ptsList'); if (!box) return;
     var ptN = PORDER.length, ptK = 'pt.t';
-    try { var ptC = new Intl.PluralRules(LOCALE[lang]).select(ptN); if ((ptC === 'one' || ptC === 'few') && L[lang] && L[lang]['pt.t.' + ptC]) ptK = 'pt.t.' + ptC; } catch (e) {}
+    if (S.city !== 'pattaya') try { var ptC = new Intl.PluralRules(LOCALE[lang]).select(ptN); if ((ptC === 'one' || ptC === 'few') && L[lang] && L[lang]['pt.t.' + ptC]) ptK = 'pt.t.' + ptC; } catch (e) {}
     $('ptsT').textContent = f(ptK, { n: ptN });
     var ids = PORDER.slice();
     if (S.area !== '') ids.sort(function (x, y) { return (PARTNERS[y].a === +S.area) - (PARTNERS[x].a === +S.area); });
@@ -1166,7 +1281,7 @@
   function pImg(b) {
     var m = b[0].match(/^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)\b\D*(\d+)?/);
     if (m) {
-      var fam = m[1].toLowerCase() + '-', hit = BIKES.filter(function (x) { return x.id.indexOf(fam + (m[2] || '')) === 0; })[0] || BIKES.filter(function (x) { return x.id.indexOf(fam) === 0; })[0];
+      var fam = m[1].toLowerCase() + '-', hit = BIKES_PK.filter(function (x) { return x.id.indexOf(fam + (m[2] || '')) === 0; })[0] || BIKES_PK.filter(function (x) { return x.id.indexOf(fam) === 0; })[0];
       return hit ? 'img/' + hit.id + '.webp' : '';
     }
     var ph = xPhoto(b[0]); return ph ? 'img/x/s/' + ph + '.webp' : '';
@@ -1191,7 +1306,7 @@
         if (b[4]) sub.push(f('card.dep', { p: money(b[4]) }));
         var im = pImg(b);
         return '<li>' + (im ? '<img class="mp__ph" src="' + im + '" width="48" height="48" loading="lazy" decoding="async" alt="">' : '<span class="mp__ph"></span>') + '<span class="mp__bn"><b>' + esc(b[0]) + '</b>' + (sub.length ? '<small>' + esc(sub.join(' · ')) + '</small>' : '') + '</span>' +
-          (pTier(b, term()) ? '<span class="mp__bp"><b>' + esc(money(pTier(b, term())[1])) + '</b><small>' + esc(t('suf.0')) + '</small></span>'
+          (pTier(b, term()) ? '<span class="mp__bp"><b>' + esc(money(pDay(b, term()))) + '</b><small>' + esc(t('suf.0')) + '</small></span>'
             : '<span class="mp__bp"><b>' + esc(pAmt(b, b[pMi(b)])) + '</b><small>' + esc(t('suf.' + (pMi(b) - 1))) + '</small></span>') +
           '<button type="button" class="btn btn--accent mp__pick" data-ppick="' + i + '">' + esc(t('card.pick')) + '</button></li>';
       }).join('') + '</ul>' +
@@ -1245,6 +1360,7 @@
     PORDER.forEach(function (pid) {
       PARTNERS[pid].bikes.forEach(function (b, i) {
         if (/^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)\b/.test(b[0])) return; // эти модели есть в каталоге основного проката
+        if (b.inCat || /bicycle/i.test(b[0])) return; // Паттайя: модель уже в каталоге T1; велосипед не байк
         if (/^\d|\//.test(b[0])) return; // «350 cc», «Click / NMAX / Aerox»: модель не названа точно, в каталог моделей не берём
         var k = mKey(b[0]);
         if (!map[k]) { map[k] = { name: k, type: b[5] || 0, offers: [] }; out.push(map[k]); }
@@ -1308,6 +1424,63 @@
     $('xtMore').textContent = f('xt.all', { n: list.length });
   }
 
+  // ---------- каталог Паттайи (T1) ----------
+  // Скутеры и мотоциклы главного партнёра Паттайи в формате каталога: h = l = [1+ день, 3+ дня, 7+ дней за сутки; 1, 2, 3 месяца за месяц] из ступеней b[7]
+  // Фото только той же модели: Honda из каталога Пхукета, остальные из «Других моделей»; нет такой модели - плашка «фото пока нет»
+  var BIKES_PT = [];
+  var PT_PH = [
+    [/^Honda ADV 160.*RoadSync/, 'img/adv-160cc-roadsync.webp'], [/^Honda ADV 160/, 'img/adv-160cc-abs.webp'],
+    [/^Honda Click 125/, 'img/click-125cc-standard.webp'], [/^Honda Click 160/, 'img/click-160cc-standard.webp'],
+    [/^Honda Forza 350/, 'img/forza-350cc-abs.webp'], [/^Honda Giorno 125/, 'img/giorno-125cc-abs.webp'],
+    [/^Honda PCX 160/, 'img/pcx-160cc-standard.webp'], [/^Honda Scoopy 110/, 'img/scoopy-110cc-standard.webp'],
+    [/^Honda CB650R$/, 'img/x/honda-cb650r.webp'], [/^Honda CBR650R$/, 'img/x/honda-cbr650r.webp'],
+    [/^Honda Rebel 500/, 'img/x/honda-rebel-500.webp'], [/^Yamaha Filano 125/, 'img/x/yamaha-filano.webp'],
+    [/^Honda ZoomerX/, 'img/x/honda-zoomer-x.webp']
+  ];
+  function buildPT() {
+    var P = PARTNERS.T1; BIKES_PT = [];
+    P.bikes.forEach(function (b, i) {
+      var tr = {}; (b[7] || []).forEach(function (r) { tr[r[0]] = r; });
+      var tot = function (d) { return tr[d] ? (tr[d][2] || tr[d][1] * d) : 0; };
+      var h = [tr[1] ? tr[1][1] : 0, tr[3] ? tr[3][1] : 0, tr[7] ? tr[7][1] : 0, tot(30), tot(60) / 2, tot(90) / 3];
+      if (P.cap && h[1] && h[2] && h[3]) b.pr = { h: h, l: h, flat: 1 };
+      if (b[5] === 2 || /bicycle/i.test(b[0]) || h.some(function (x) { return !x; })) return; // машины и велосипед - только в карточке проката
+      var m = b[0].match(/^(\S+)\s+(.*)$/), cc = +((b[0].match(/(\d{3,4})/) || [0, 0])[1]);
+      var ph = PT_PH.filter(function (x) { return x[0].test(b[0]); })[0], img = ph ? ph[1] : '';
+      b.inCat = 1;
+      BIKES_PT.push({
+        id: 't1-' + b[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), pid: 'T1', pi: i,
+        brand: m[1], name: m[2], type: b[5] || 0, cc: cc, cls: cc <= 125 ? '125' : cc <= 160 ? '160' : cc <= 350 ? '350' : '650',
+        h: h, l: h, flat: 1, dep: b[4], rs: /RoadSync/.test(b[0]) ? 1 : 0,
+        img: img, iw: img.indexOf('img/x/') === 0 ? 960 : 800, ih: img.indexOf('img/x/') === 0 ? 720 : 800
+      });
+    });
+  }
+
+  // ---------- город ----------
+  function applyCity() {
+    var pt = S.city === 'pattaya';
+    BIKES = pt ? BIKES_PT : BIKES_PK;
+    CLS = pt ? CLS_PT : CLS_PK;
+    PORDER = pt ? PORDER_PT : PORDER_PK;
+    X.list = null; X.cat = 0; X.all = {};
+    document.documentElement.setAttribute('data-city', S.city);
+    document.querySelectorAll('[data-city]').forEach(function (el) { if (el !== document.documentElement) el.hidden = el.getAttribute('data-city') !== S.city; });
+    document.querySelectorAll('[data-city-set]').forEach(function (el) { el.setAttribute('aria-checked', String(el.getAttribute('data-city-set') === S.city)); });
+    loadPicks();
+  }
+  function setCity(c) {
+    if (CITIES.indexOf(c) < 0 || c === S.city) return;
+    S.city = c;
+    // район, точка и фильтры у городов разные: сбрасываем
+    S.area = ''; S.point = ''; S.cc = {}; S.two = S.abs = S.rs = false;
+    try { var u = new URL(location.href); if (c === 'phuket') u.searchParams.delete('city'); else u.searchParams.set('city', c); history.replaceState(null, '', u); } catch (e) {}
+    applyCity();
+    mapReset();
+    applyLang();
+    renderPicks();
+  }
+
   // ---------- request ----------
   function openReq(b) {
     R.pb = null;
@@ -1328,7 +1501,7 @@
   function renderReq() {
     var b = R.bike, pb = pBike(R.pb);
     if (R.picks && !S.picks.length) R.picks = false;
-    $('reqT').textContent = b ? f('r.tBike', { name: b.name }) : pb ? f('r.tModel', { name: pb[0] }) : R.picks ? f('r.tPicks', { n: S.picks.length }) : t('r.tAny');
+    $('reqT').textContent = b ? f('r.tBike', { name: b.name, brand: b.brand || 'Honda' }) : pb ? f('r.tModel', { name: pb[0] }) : R.picks ? f('r.tPicks', { n: S.picks.length }) : t('r.tAny');
     var bk = $('reqBike');
     bk.hidden = !b && !R.picks && !pb;
     bk.classList.toggle('req__bike--list', R.picks && !b);
@@ -1336,8 +1509,8 @@
       bk.innerHTML = S.picks.map(function (id) {
         var pb = byId(id), q = price(pb), pm = priceMain(q);
         var pc = bColPicked(pb);
-        return '<div class="rp"><img src="' + bImg(pb) + '" width="800" height="800" alt=""><div><b>Honda ' + esc(pb.name) + '</b><span>' + esc(pm.b + ' ' + pm.s + (pc ? ' · ' + pc : '')) + '</span></div>' +
-          '<button type="button" class="rp__x" data-unpick="' + id + '" aria-label="' + esc(t('picks.remove') + ': Honda ' + pb.name) + '">' + icon('i-x') + '</button></div>';
+        return '<div class="rp">' + (bImg(pb) ? '<img src="' + bImg(pb) + '" width="800" height="800" alt="">' : '<span class="noph noph--s"></span>') + '<div><b>' + esc(full(pb)) + '</b><span>' + esc(pm.b + ' ' + pm.s + (pc ? ' · ' + pc : '')) + '</span></div>' +
+          '<button type="button" class="rp__x" data-unpick="' + id + '" aria-label="' + esc(t('picks.remove') + ': ' + full(pb)) + '">' + icon('i-x') + '</button></div>';
       }).join('');
     }
     if (pb) {
@@ -1348,8 +1521,8 @@
     if (b) {
       var q = price(b), pm = priceMain(q);
       var bc = bColPicked(b);
-      bk.innerHTML = '<img src="' + bImg(b) + '" width="800" height="800" alt="">' +
-        '<div><b>Honda ' + esc(b.name) + '</b><span>' + esc(pm.b + ' ' + pm.s) +
+      bk.innerHTML = (bImg(b) ? '<img src="' + bImg(b) + '" width="800" height="800" alt="">' : '<span class="noph noph--s"></span>') +
+        '<div><b>' + esc(full(b)) + '</b><span>' + esc(pm.b + ' ' + pm.s) +
         (q.n > 1 ? ' · ' + esc(f('calc.total', { p: money(q.total), d: daysText(q.n) })) : '') + ' · ' + esc(f('card.dep', { p: money(b.dep) })) +
         (bc ? ' · ' + esc(t('col.l').toLowerCase() + ': ' + bc) : '') + '</span></div>';
     }
@@ -1368,7 +1541,7 @@
   function buildMessage() {
     var ml = lang === 'ru' ? 'ru' : 'en';
     var M = function (k) { return t(k, ml); };
-    var lines = [M('msg.hello')];
+    var lines = [M('msg.hello'), M('msg.city') + ': ' + t('city.' + S.city, ml)];
     var d = days();
     var dates = S.from || S.to ? fmtMsgDate(S.from, ml) + ' - ' + fmtMsgDate(S.to, ml) + (d ? ' (' + daysText(d, ml) + ')' : '') : M('msg.noDates');
     lines.push(M('msg.dates') + ': ' + dates);
@@ -1384,12 +1557,12 @@
       lines.push(M('msg.picks') + ':');
       S.picks.forEach(function (id) {
         var pb = byId(id), q = price(pb), pc = bColPicked(pb, ml);
-        lines.push('- Honda ' + pb.name + (pc ? ' (' + pc + ')' : '') + ': ' + (q.from
+        lines.push('- ' + full(pb) + (pc ? ' (' + pc + ')' : '') + ': ' + (q.from
           ? f('price.from', { p: money(q.perDay, ml) }, ml) + ' ' + t('suf.3', ml)
           : money(q.perDay, ml) + ' ' + t('suf.0', ml) + ', ' + f('calc.total', { p: money(q.total, ml), d: daysText(q.n, ml) }, ml)));
       });
     } else if (pb) lines.push(M('msg.model') + ': ' + pb[0]);
-    else if (what === 0) lines.push(M('msg.model') + ': ' + (R.bike ? 'Honda ' + R.bike.name : M('msg.any')));
+    else if (what === 0) lines.push(M('msg.model') + ': ' + (R.bike ? full(R.bike) : M('msg.any')));
     if (R.bike) {
       var q = price(R.bike);
       lines.push(M('msg.price') + ': ' + (q.from
@@ -1401,6 +1574,7 @@
     var col = R.bike ? bColPicked(R.bike, ml) : pb ? xColPicked(xPhoto(pb[0]), ml) : '';
     if (col) lines.push(M('msg.color') + ': ' + col + ', ' + M('msg.colorIf'));
     var pt = R.pb ? R.pb.pid : S.point;
+    if (!pt && S.city === 'pattaya' && (R.bike || R.picks)) pt = 'T1'; // каталог Паттайи = прайс главного партнёра T1
     if (pt) lines.push(M('msg.point') + ': ' + pt);
     if (R.exp != null) lines.push(M('msg.exp') + ': ' + t('exp', ml)[R.exp]);
     var budget = $('rBudget').value.trim();
@@ -1418,7 +1592,22 @@
   // ---------- map ----------
   // Метки: P = прокат-партнёр (цены на сайте), S = прокаты из OpenStreetMap на проверке. Место сдвинуто, названий и контактов нет
   var HOURS = { P1: '08:00-20:00', P2: '08:00-18:00' };
-  var map = null, mapReady = false, mapLoading = false, mapPts = [], mapMarkers = [], mapSel = null, mapPend = null;
+  // Тайлы, границы и центр по городу. pattaya.pmtiles вырезан 16.12.2026 из сборки Protomaps 20261215 (та же схема basemap 4.15.2, z8-15): site/tools/extract-pattaya-tiles.py
+  var MAPC = {
+    phuket: { pm: 'phuket.pmtiles', center: [98.33, 7.9], zoom: 10.4, minZoom: 9, bounds: [[97.9, 7.45], [98.8, 8.45]] },
+    pattaya: { pm: 'pattaya.pmtiles', center: [100.885, 12.925], zoom: 12, minZoom: 11, bounds: [[100.80, 12.82], [100.98, 13.02]] }
+  };
+  var map = null, mapReady = false, mapLoading = false, mapAll = [], mapPts = [], mapMarkers = [], mapSel = null, mapPend = null, mapLib = null;
+  // Метки города: у меток Паттайи в points.json поле c = "pattaya", без поля - Пхукет
+  function cityPts() { return mapAll.filter(function (p) { return (p.c || 'phuket') === S.city; }); }
+  // Смена города: карту пересоздаём при следующем открытии с тайлами и метками нового города
+  function mapReset() {
+    mapSel = null; mapPend = null;
+    if ($('mapPanel')) { $('mapPanel').hidden = true; $('mapHint').hidden = false; }
+    if (map) { mapMarkers.forEach(function (m) { m.remove(); }); mapMarkers = []; map.remove(); map = null; }
+    mapReady = false; mapLoading = false;
+    mapPts = cityPts();
+  }
   function loadScript(src) {
     return new Promise(function (ok, fail) {
       var el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = fail; document.head.appendChild(el);
@@ -1446,21 +1635,31 @@
     if (mapLoading) return;
     mapLoading = true;
     $('mapState').hidden = false; $('mapState').textContent = t('map.load');
-    loadCss('assets/map/maplibre-gl.css');
-    Promise.all([
-      loadScript('assets/map/maplibre-gl.js'),
-      loadScript('assets/map/pmtiles.js'),
-      fetch('assets/map/style.json').then(function (r) { return r.json(); }),
-      fetch('assets/map/points.json?v=32').then(function (r) { return r.json(); })
-    ]).then(function (res) {
-      var style = res[2]; mapPts = res[3];
-      var proto = new pmtiles.Protocol();
-      maplibregl.addProtocol('pmtiles', proto.tile);
+    // библиотеки, стиль и метки грузим один раз, карту создаём под текущий город
+    if (!mapLib) {
+      loadCss('assets/map/maplibre-gl.css');
+      mapLib = Promise.all([
+        loadScript('assets/map/maplibre-gl.js'),
+        loadScript('assets/map/pmtiles.js'),
+        fetch('assets/map/style.json').then(function (r) { return r.json(); }),
+        fetch('assets/map/points.json?v=33').then(function (r) { return r.json(); })
+      ]).then(function (res) {
+        maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
+        mapAll = res[3];
+        return res[2];
+      });
+      mapLib.catch(function () { mapLib = null; });
+    }
+    var city = S.city;
+    mapLib.then(function (style0) {
+      if (city !== S.city || map) return;
+      var style = JSON.parse(JSON.stringify(style0)), C = MAPC[S.city];
+      mapPts = cityPts();
       style.glyphs = abs('assets/map/fonts/') + '{fontstack}/{range}.pbf';
-      style.sources.pm.url = 'pmtiles://' + abs('assets/map/phuket.pmtiles');
+      style.sources.pm.url = 'pmtiles://' + abs('assets/map/' + C.pm);
       map = new maplibregl.Map({
-        container: 'mapBox', style: style, center: [98.33, 7.9], zoom: 10.4, minZoom: 9, maxZoom: 17,
-        maxBounds: [[97.9, 7.45], [98.8, 8.45]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false
+        container: 'mapBox', style: style, center: C.center, zoom: C.zoom, minZoom: C.minZoom, maxZoom: 17,
+        maxBounds: C.bounds, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false
       });
       map.touchZoomRotate.disableRotation();
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
@@ -1469,7 +1668,8 @@
         applyMapLang(); renderMarkers();
         var b = new maplibregl.LngLatBounds();
         mapPts.forEach(function (p) { b.extend([p.lng, p.lat]); });
-        map.fitBounds(b, { padding: { top: 40, bottom: 40, left: 40, right: 40 }, duration: 0 });
+        // в Паттайе две метки рядом: не приближаем сильнее 13
+        if (mapPts.length) map.fitBounds(b, { padding: { top: 40, bottom: 40, left: 40, right: 40 }, duration: 0, maxZoom: S.city === 'pattaya' ? 13 : 16 });
         if (mapPend) {
           var pp = mapPts.filter(function (x) { return x.id === mapPend; })[0]; mapPend = null;
           if (pp) selectPoint(pp);
@@ -1526,7 +1726,7 @@
           '<li>' + icon('i-pin') + '<span>' + esc(t('map.approx')) + '</span></li>' +
         '</ul>' +
         '<div class="mp__strip">' + list.slice(0, 8).map(function (b) {
-          return '<button type="button" data-mgal="' + b.id + '"><img src="img/' + b.id + '.webp" width="800" height="800" loading="lazy" alt="' + esc('Honda ' + b.name) + '"></button>';
+          return '<button type="button" data-mgal="' + b.id + '"><img src="img/' + b.id + '.webp" width="800" height="800" loading="lazy" alt="' + esc(full(b)) + '"></button>';
         }).join('') + '</div>' +
         '<h4 class="mp__h">' + esc(t('map.bikes')) + '</h4>' +
         '<ul class="mp__list">' + list.map(function (b) {
@@ -1586,6 +1786,13 @@
       var q0 = new URL(location.href).searchParams.get('q');
       if (q0) { S.q = q0.slice(0, 60); sQ.value = qIn.value = S.q; $('qClear').hidden = false; }
     } catch (e) {}
+    // город из ссылки: ?city=pattaya (такую ссылку можно слать клиенту), без параметра - Пхукет
+    buildPT();
+    try { var c0 = (new URL(location.href).searchParams.get('city') || '').toLowerCase(); if (CITIES.indexOf(c0) > -1) S.city = c0; } catch (e) {}
+    applyCity();
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-city-set]'); if (el) setCity(el.getAttribute('data-city-set'));
+    });
 
     // language menu
     $('langBtn').addEventListener('click', function (e) { e.stopPropagation(); toggleLang($('langMenu').hidden); });
