@@ -5,6 +5,8 @@
   var CODES = LANGS.map(function (x) { return x.code; });
   var TG_USER = 'finderbike';
   var WA_PHONE = '79936256756';
+  // Счётчик посещений GoatCounter: код сайта из адреса <код>.goatcounter.com. Пусто = счётчик выключен и ничего никуда не отправляет
+  var STAT = '';
 
   // Прайс основного проката-партнёра, бриф: specs/2026-11-14-brif-sajt-vitrina.md
   // h = высокий сезон (15.10-31.03), l = низкий (с 01.04): [1+ день, 3+ дня, 7+ дней, 1+ мес, 2+ мес, 3+ мес] (дни: за день, месяцы: за месяц)
@@ -1489,6 +1491,7 @@
   function reqP(P) {
     if (S.area === '') { S.area = String(P.a); $('sArea').value = S.area; renderAll(); }
     renderReq();
+    statReq('forma', 'Открыли заявку');
     showDlg($('req'));
     $('req').querySelector('.req__in').scrollTop = 0;
   }
@@ -1645,18 +1648,62 @@
     S.area = ''; S.point = ''; S.cc = {}; S.two = S.abs = S.rs = false;
     try { var u = new URL(location.href); if (c === 'phuket') u.searchParams.delete('city'); else u.searchParams.set('city', c); history.replaceState(null, '', u); } catch (e) {}
     applyCity();
+    statView();
     mapReset();
     applyLang();
     renderPicks();
   }
 
+  // ---------- счётчик посещений ----------
+  // Без cookie и личных данных: уходят город, шаг (зашёл, открыл заявку, нажал «Отправить»), категория, сайт-источник и ширина экрана.
+  // Даты, комментарий и текст поиска не отправляются. Свои заходы не считать: один раз открыть finderbike.ru/?stat=off (вернуть: ?stat=on)
+  var STAT_OFF = false;
+  try {
+    var so = location.search.match(/[?&]stat=(on|off)\b/);
+    if (so) { if (so[1] === 'off') localStorage.setItem('fb-nostat', '1'); else localStorage.removeItem('fb-nostat'); }
+    STAT_OFF = localStorage.getItem('fb-nostat') === '1';
+  } catch (e) {}
+  function stat(path, title, ev) {
+    if (!STAT || STAT_OFF || location.hostname !== 'finderbike.ru' || navigator.webdriver || /Headless/.test(navigator.userAgent)) return;
+    var q = ['p=' + encodeURIComponent(path), 't=' + encodeURIComponent(title), 's=' + screen.width, 'rnd=' + Math.random().toString(36).slice(2, 7)];
+    if (ev) q.push('e=true');
+    else {
+      var r = document.referrer.split('?')[0]; if (r && r.indexOf('//' + location.host) < 0) q.push('r=' + encodeURIComponent(r));
+      var tag = (location.search.match(/[?&](utm_\w+|campaign|ref)=[^&#]*/g) || []).map(function (x) { return x.slice(1); }).join('&');
+      if (tag) q.push('q=' + encodeURIComponent('?' + tag));
+    }
+    var u = 'https://' + STAT + '.goatcounter.com/count?' + q.join('&');
+    if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u;
+  }
+  function statCity() { return S.city === 'pattaya' ? 'Паттайя' : 'Пхукет'; }
+  function statView() { stat('/' + S.city, 'Зашли на сайт: ' + statCity()); }
+  function statReq(step, title, to) {
+    var car = reqCat().car;
+    stat(step + '/' + S.city + '/' + (car ? 'car' : 'bike') + (to ? '/' + to : ''), title + ': ' + statCity() + ', ' + (car ? 'машина' : 'байк') + (to ? ', ' + to : ''), true);
+  }
+
   // ---------- request ----------
+  // Категория заявки: car = машина, иначе байк; n = вид из списка what, -1 = в подборке разные виды или велосипед
+  function reqCat() {
+    var pb = pBike(R.pb), n = R.what;
+    if (R.bike) n = R.bike.type || 0;
+    else if (R.picks && S.picks.length) n = S.picks.map(function (id) { return byId(id).type || 0; }).reduce(function (a, x) { return a === x ? a : -1; });
+    else if (pb && /bicycle/i.test(pb[0])) n = -1;
+    return { car: n === 2, n: n };
+  }
+  // Общая заявка без модели: вид берём из выбранного на карте проката (если у него один вид) или из слова в поиске («машина»)
+  function guessWhat() {
+    var P = PARTNERS[S.point], ty = P ? P.bikes.map(function (b) { return b[5] || 0; }) : [], q = qParse();
+    if (ty.length && ty.every(function (x) { return x === ty[0]; })) R.what = ty[0];
+    else if (q.type > -1) R.what = q.type;
+  }
   function openReq(b) {
     R.pb = null;
     R.bike = b || null;
     R.picks = !b && S.picks.length > 0;
-    if (b) R.what = 0;
+    if (b) R.what = 0; else guessWhat();
     renderReq();
+    statReq('forma', 'Открыли заявку');
     if ($('gal').open) closeDlg($('gal'));
     if ($('swd').open) closeDlg($('swd'));
     showDlg($('req'));
@@ -1710,7 +1757,9 @@
   function buildMessage() {
     var ml = lang === 'ru' ? 'ru' : 'en';
     var M = function (k) { return t(k, ml); };
-    var lines = [M('msg.hello'), M('msg.city') + ': ' + t('city.' + S.city, ml)];
+    var ct = reqCat();
+    var lines = [M('msg.hello'), M('msg.city') + ': ' + t('city.' + S.city, ml),
+      M('msg.cat') + ': ' + t('cat', ml)[ct.car ? 1 : 0] + (ct.n === 0 || ct.n === 1 ? ', ' + t('what', ml)[ct.n].toLowerCase() : '')];
     var d = days();
     var dates = S.from || S.to ? fmtMsgDate(S.from, ml) + ' - ' + fmtMsgDate(S.to, ml) + (d ? ' (' + daysText(d, ml) + ')' : '') : M('msg.noDates');
     lines.push(M('msg.dates') + ': ' + dates);
@@ -1721,7 +1770,6 @@
     }
     var pb = pBike(R.pb);
     var what = R.bike || R.picks ? 0 : R.what;
-    lines.push(M('msg.what') + ': ' + t('what', ml)[what]);
     if (R.picks && !R.bike) {
       lines.push(M('msg.picks') + ':');
       S.picks.forEach(function (id) {
@@ -1959,6 +2007,7 @@
     buildPT();
     try { var c0 = (new URL(location.href).searchParams.get('city') || '').toLowerCase(); if (CITIES.indexOf(c0) > -1) S.city = c0; } catch (e) {}
     applyCity();
+    statView();
     document.addEventListener('click', function (e) {
       var el = e.target.closest('[data-city-set]'); if (el) setCity(el.getAttribute('data-city-set'));
     });
@@ -2106,7 +2155,17 @@
       var again = $('req').querySelector('.pick [data-k="' + k + '"][data-i="' + i + '"]');
       if (again) again.focus();
     });
-    ['sendTg', 'sendWa'].forEach(function (id) { $(id).addEventListener('click', updateLinks); });
+    [['sendTg', 'Telegram'], ['sendWa', 'WhatsApp']].forEach(function (x) {
+      $(x[0]).addEventListener('click', function () { updateLinks(); statReq('zayavka', 'Нажали отправить заявку', x[1]); });
+    });
+    // прямые ссылки на Telegram и WhatsApp в шапке и внизу страницы
+    document.querySelectorAll('a[href^="https://t.me/"], a[href^="https://wa.me/"]').forEach(function (a) {
+      if (a.id === 'sendTg' || a.id === 'sendWa') return;
+      a.addEventListener('click', function () {
+        var to = a.href.indexOf('wa.me') > 0 ? 'WhatsApp' : 'Telegram';
+        stat('kontakt/' + S.city + '/' + to, 'Открыли чат без заявки: ' + statCity() + ', ' + to, true);
+      });
+    });
 
     // map
     document.querySelectorAll('[data-map]').forEach(function (b) { b.addEventListener('click', openMap); });
