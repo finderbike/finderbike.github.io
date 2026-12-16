@@ -692,8 +692,78 @@
     'yamaha-xsr155': ["Bonel14", "CC BY-SA 4.0", "File:Yamaha_XSR_155.jpg"],
     'yamaha-tmax-560': ["Corvettec6r", "CC BY 4.0", "File:2025_Yamaha_TMAX_560.jpg"],
     'yamaha-tenere-700': ["Happypap55", "CC BY-SA 4.0", "File:Tenere_700.jpg"], 'honda-africa-twin': ["Mr.choppers", "CC BY-SA 4.0", "File:2022_Honda_CRF1100L_Africa_Twin_in_Pearl_Glare_White_Tricolor,_front_right.jpg"], 'honda-wave-110i': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Honda_Wave_110i_(Alloy).png"],
+    // 16.12.2026: файлы готовит site/tools/make-photos-16-12.py
+    'byd-dolphin': ["Chanokchon", "CC BY-SA 4.0", "File:2023_BYD_Dolphin_Extended_Range.jpg"],
+    'byd-sealion-7': ["Chanokchon", "CC BY-SA 4.0", "File:2024_BYD_Sealion_7_Performance_AWD.jpg"],
+    'ducati-diavel': ["Alexandre Prévot", "CC BY-SA 2.0", "File:Ducati_Diavel_black.jpg"],
+    'ducati-monster-821': ["Cjp24", "CC BY-SA 4.0", "File:Ducati_Monster_821_(1).jpg"],
+    'ford-everest-black': ["Poramin", "CC BY-SA 4.0", "File:Ford_Everest_Titanium_29082022.jpg"],
+    'ford-everest-white': ["Captainmorlypogi1959", "CC BY-SA 4.0", "File:Ford_Everest_4x4_Titanium_2023.jpg"],
+    'ford-ranger-wildtrak': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Ford_Ranger_Wildtrak_Double-Cab_3.0L_V6_Turbo_4WD.jpg"],
+    'ford-raptor-v6': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Ford_Ranger_Raptor_Double-Cab_3.0L_V6_Twin-Turbo_EcoBoost_4x4.jpg"],
+    'honda-cb150r': ["Chanokchon", "CC BY-SA 4.0", "File:2023_Honda_CB150R_ABS.jpg"],
+    'honda-cb650r-red': ["Chanokchon", "CC BY-SA 4.0", "File:2021_Honda_CB650R.png"],
+    'honda-cbr150r': ["Wilzz99", "CC BY-SA 4.0", "File:Honda_CBR150R_-_August_2_2016.jpg"],
+    'honda-cbr250r': ["Douglas Paul Perkins", "CC BY 3.0", "File:Honda_CBR250R_2011_right.jpg"],
+    'honda-cbr500r-2019': ["Lorenz.gw", "CC BY-SA 4.0", "File:2019_Honda_CBR_500_R.jpg"],
+    'honda-cbr500r-2023': ["Chanokchon", "CC BY-SA 4.0", "File:2021_Honda_CBR500R.jpg"],
+    'honda-city': ["Aero777", "CC BY-SA 2.5 my", "File:2014_Honda_City_1.5L_E_in_Cyberjaya,_Malaysia_(01).jpg"],
+    'honda-city-rs': ["Chanokchon", "CC BY-SA 4.0", "File:2023_Honda_City_RS.jpg"],
+    'honda-civic': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Honda_Civic_e-HEV_EL+.jpg"],
+    'honda-civic-rs': ["Bindydad123", "CC BY-SA 4.0", "File:2020_Honda_Civic_1.5_TC_01.jpg"],
+    'honda-forza-300': ["Greg Goebel from Loveland CO, USA", "CC BY-SA 2.0", "File:Yvfza_1b_(27472660174).jpg"],
+    'honda-forza-300-keyless': ["Corvettec6r", "CC BY 4.0", "File:Honda_Forza_300_ABS.jpg"],
+    'honda-hr-v': ["Chanokchon", "CC BY-SA 4.0", "File:2021_Honda_HR-V_e-HEV_EL.jpg"],
+    'honda-uc3': ["Chanokchon", "CC BY-SA 4.0", "File:2026_Honda_UC3.jpg"],
+    'honda-wr-v': ["Chanokchon", "CC BY-SA 4.0", "File:2023_Honda_WR-V_RS.jpg"],
+    'hyundai-h1': ["Chanokchon", "CC BY-SA 4.0", "File:2021_Hyundai_H-1_Elite_NS.jpg"],
+    'hyundai-staria': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Hyundai_Staria_Premium.jpg"],
+    'kawasaki-z400': ["HeavY913", "CC BY-SA 4.0", "File:Z400_2020.jpg"],
+    'ktm-duke-200': ["Subjekt666", "CC BY-SA 4.0", "File:2020_Duke_200.jpg"],
+    'ktm-duke-390': ["Chakkapong Charnfun", "CC BY-SA 4.0", "File:KTM_All_New_Duke_390_2018_Rama_5_(cropped).jpg"],
+    'lexus-is-250-c': ["IFCAR", "Public domain", "File:2010_Lexus_IS250C_1_--_06-24-2010.jpg"],
+    'mazda-cx-3': ["Chanokchon", "CC BY-SA 4.0", "File:2020_Mazda_CX-3_2.0_Proactive.jpg"],
+    'mercedes-e300e': ["Chanokchon", "CC BY-SA 4.0", "File:2021_Mercedes-Benz_E-Class_E300e_AMG_Dynamic.jpg"],
+    'mg-cyberster': ["User3204", "CC BY-SA 4.0", "File:2023_MG_Cyberster.jpg"],
+    'mg-ep': ["Chanokchon", "CC BY-SA 4.0", "File:2020_MG_EP.jpg"],
+    'mg-extender': ["Chanokchon", "CC BY-SA 4.0", "File:2019_MG_Extender_DC_2.0X_Grand_4WD.jpg"],
+    'mg-hs': ["Chanokchon", "CC BY-SA 4.0", "File:2022_MG_HS_X.jpg"],
+    'mg-hs-phev': ["Chanokchon", "CC BY-SA 4.0", "File:2022_MG_HS_PHEV_X.jpg"],
+    'mg-zs': ["Chanokchon", "CC BY-SA 4.0", "File:2020_MG_ZS_1.5X+.jpg"],
+    'mg-zs-ev': ["Chanokchon", "CC BY-SA 4.0", "File:2022_MG_ZS_EV_X.jpg"],
+    'mg3': ["Vogue2Voke", "CC BY-SA 4.0", "File:2021_MG3.jpg"],
+    'mg5': ["Chanokchon", "CC BY-SA 4.0", "File:2021_MG_5_1.5X.jpg"],
+    'mitsubishi-xpander': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Mitsubishi_Xpander_GT.jpg"],
+    'mitsubishi-xpander-hev': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Mitsubishi_Xpander_HEV.jpg"],
+    'nissan-almera': ["Chanokchon", "CC BY-SA 4.0", "File:2023_Nissan_Almera_1.0L_Turbo_VL_Ultimate_Package.jpg"],
+    'nissan-kicks': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Nissan_Kicks_e-Power_AUTECH.jpg"],
+    'nissan-march': ["Ilya Pl", "CC BY-SA 3.0", "File:Nissan_March_in_Ubon_Thailand.jpg"],
+    'nissan-serena': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Nissan_Serena_S-Hybrid_Highway_STAR.jpg"],
+    'ora-good-cat': ["Chanokchon", "CC BY-SA 4.0", "File:2021_ORA_Good_Cat_400km_Pro.jpg"],
+    'tesla-model-y': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Tesla_Model_Y_Performance.jpg"],
+    'toyota-c-hr': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Toyota_C-HR_HEV_GR_Sport.jpg"],
+    'toyota-camry': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Toyota_Camry_HEV_Premium_Luxury.jpg"],
+    'toyota-corolla-altis': ["Alex Neman", "CC BY-SA 4.0", "File:2018_Toyota_Corolla_Altis_(E170)_1.8_V_(front),_East_Surabaya.jpg"],
+    'toyota-corolla-altis-gr': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Toyota_Corolla_Altis_Hybrid_GR_Sport.jpg"],
+    'toyota-corolla-cross-gr': ["Chanokchon", "CC BY-SA 4.0", "File:2021_Toyota_Corolla_Cross_Hybrid_GR_Sport.jpg"],
+    'toyota-fortuner': ["Chanokchon", "CC BY-SA 4.0", "File:2020_Toyota_Fortuner_2.4V.jpg"],
+    'toyota-fortuner-gr': ["Chanokchon", "CC BY-SA 4.0", "File:2021_Toyota_Fortuner_GR_Sport_2.8_4WD.jpg"],
+    'toyota-hiace': ["Thitichai R", "CC BY-SA 4.0", "File:2020_HiAce_Commuter_(Thai-Spec)_2.8_6AT.jpg"],
+    'toyota-majesty': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Toyota_Majesty_Grande.jpg"],
+    'toyota-sienta': ["LuvsMG481", "CC BY-SA 4.0", "File:2016_Toyota_Sienta_V_front.jpg"],
+    'toyota-vellfire': ["Chanokchon", "CC BY-SA 4.0", "File:2023_Toyota_Vellfire_2.5_HEV.jpg"],
+    'toyota-yaris-2018': ["M.rJirapat", "CC BY-SA 4.0", "File:2017_Toyota_Yaris_(XP150)_1.2_E_Hatchbacks_Front.jpg"],
+    'toyota-yaris-ativ-hev': ["Chanokchon", "CC BY-SA 4.0", "File:2025_Toyota_Yaris_ATIV_HEV_Premium_(1).jpg"],
+    'triumph-scrambler-400-xc': ["802xr", "CC BY 4.0", "File:Triumph_Scrambler_400_XC_2027.jpg"],
+    'vespa-lx-150': ["Khaosaming", "CC BY-SA 3.0", "File:Piaggio_Vespa_LX150_3V_2013_Front_4.JPG"],
+    'yamaha-mt-15': ["Chanokchon", "CC BY-SA 4.0", "File:2018_Yamaha_MT-15.jpg"],
+    'yamaha-tracer-9-gt': ["Kuro202", "CC BY-SA 4.0", "File:2022_Yamaha_Tracer9_GT.jpg"],
+    'yamaha-xmax-2026': ["Chanokchon", "CC BY-SA 4.0", "File:2026_Yamaha_XMAX_300_Tech_MAX.jpg"],
+    'yamaha-xsr700': ["Bonnerider", "CC BY-SA 4.0", "File:XSR700.jpg"],
+    'yamaha-xsr900': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Yamaha_XSR900.png"],
+    'zontes-368g': ["Chanokchon", "CC BY-SA 4.0", "File:2024_Zontes_368G.jpg"]
   };
-  var LIC = { 'CC BY-SA 4.0': 'by-sa/4.0/', 'CC BY-SA 3.0': 'by-sa/3.0/', 'CC BY 4.0': 'by/4.0/', 'CC0': 'publicdomain/zero/1.0/' };
+  var LIC = { 'CC BY-SA 4.0': 'by-sa/4.0/', 'CC BY-SA 3.0': 'by-sa/3.0/', 'CC BY 4.0': 'by/4.0/', 'CC BY 3.0': 'by/3.0/', 'CC BY-SA 2.0': 'by-sa/2.0/', 'CC BY-SA 2.5 my': 'by-sa/2.5/my/', 'CC0': 'publicdomain/zero/1.0/', 'Public domain': 'publicdomain/mark/1.0/' };
   // Выбор посетителя: ключ (id байка или x:<ключ фото>) -> номер цвета. Ключ появляется только после клика по цвету
   var CSEL = {};
   function cn(c, lg) { return (t('col.n', lg) || {})[c] || c; }
@@ -720,10 +790,13 @@
       return '<button type="button" class="clr__b clr__b--' + c[0] + '" role="radio" aria-checked="' + (i === sel) + '" data-col="' + esc(key) + ':' + i + '" title="' + esc(cn(c[0])) + '" aria-label="' + esc(t('col.l') + ': ' + cn(c[0])) + '"></button>';
     }).join('') + '</div>';
   }
+  function xAuthor(c) {
+    return '<a href="https://commons.wikimedia.org/wiki/' + encodeURI(c[2]) + '" target="_blank" rel="noopener">' + esc(c[0]) + ', Wikimedia Commons</a>, ' +
+      '<a href="https://creativecommons.org/' + (LIC[c[1]].indexOf('publicdomain') === 0 ? '' : 'licenses/') + LIC[c[1]] + '" target="_blank" rel="noopener">' + esc(c[1]) + '</a>';
+  }
   function xCredit(file) {
     var c = XCR[file]; if (!c) return esc(t('xt.photo'));
-    return esc(t('xt.ex')) + ': <a href="https://commons.wikimedia.org/wiki/' + encodeURI(c[2]) + '" target="_blank" rel="noopener">' + esc(c[0]) + ', Wikimedia Commons</a>, ' +
-      '<a href="https://creativecommons.org/' + (c[1] === 'CC0' ? '' : 'licenses/') + LIC[c[1]] + '" target="_blank" rel="noopener">' + esc(c[1]) + '</a>. ' + esc(t('xt.exN'));
+    return esc(t('xt.ex')) + ': ' + xAuthor(c) + '. ' + esc(t('xt.exN'));
   }
 
   function isoToday() {
@@ -1319,7 +1392,7 @@
     if (S.area !== '') ids.sort(function (x, y) { return (PARTNERS[y].a === +S.area) - (PARTNERS[x].a === +S.area); });
     box.innerHTML = ids.map(function (id) {
       var P = PARTNERS[id], near = S.area !== '' && P.a === +S.area;
-      return '<li><button type="button" class="pt' + (near ? ' is-near' : '') + '" data-pt="' + id + '">' +
+      return '<li><button type="button" class="pt' + (near ? ' is-near' : '') + '" data-pt="' + id + '">' + pStrip(P) +
         '<span class="pt__area">' + icon('i-pin') + '<span>' + esc(t('areas')[P.a]) + '</span>' + (near ? '<em>' + esc(t('pt.near')) + '</em>' : '') + '</span>' +
         '<b class="pt__price">' + esc(pFrom(P)) + '<small>' + esc(pSuf(P)) + '</small></b>' +
         '<span class="pt__meta">' + esc(pMeta(P)) + '</span>' +
@@ -1329,12 +1402,38 @@
   }
   // Фото модели в списке проката: Honda из каталога основного проката (та же модель), остальные из блока «Другие модели»
   function pImg(b) {
-    var m = b[0].match(/^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)\b\D*(\d+)?/);
+    var al = XAL[xSlug(b[0])]; if (al) return 'img/x/s/' + al + '.webp'; // PCX 150, Forza 300, X-ADV 750: не те же модели, что в каталоге
+    var m = b[0].match(/^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)(?![a-z])\D*(\d+)?/);
     if (m) {
       var fam = m[1].toLowerCase() + '-', hit = BIKES_PK.filter(function (x) { return x.id.indexOf(fam + (m[2] || '')) === 0; })[0] || BIKES_PK.filter(function (x) { return x.id.indexOf(fam) === 0; })[0];
       return hit ? 'img/' + hit.id + '.webp' : '';
     }
     var ph = xPhoto(b[0]); return ph ? 'img/x/s/' + ph + '.webp' : '';
+  }
+  function pPhHTML(im) {
+    return im ? '<img class="mp__ph" src="' + im + '" width="48" height="48" loading="lazy" decoding="async" alt="">' : '<span class="mp__ph mp__ph--no">' + icon('i-cam') + '</span>';
+  }
+  function pModels(P) { return P.bikes.length ? P.bikes : (P.ask || []).map(function (n) { return [n]; }); }
+  // Три разных фото на карточку проката: первая, средняя и последняя модель его списка
+  function pStrip(P) {
+    var l = []; pModels(P).forEach(function (b) { var im = pImg(b); if (im && l.indexOf(im) < 0) l.push(im); });
+    if (l.length > 3) l = [l[0], l[l.length >> 1], l[l.length - 1]];
+    // моделей меньше трёх: добираем другими цветами той же модели (палитра каталога)
+    l.slice().forEach(function (im) {
+      var m = im.match(/^img\/([^\/]+?)cc-[^\/]*\.webp$/);
+      ((m && CM[m[1]]) || []).forEach(function (c) { var u = 'img/' + c[1] + '.webp'; if (l.length < 3 && l.indexOf(u) < 0) l.push(u); });
+    });
+    return '<span class="pt__ph' + (l.length < 3 ? ' pt__ph--few' : '') + '">' + (l.map(function (im) { return '<img src="' + im + '" width="264" height="198" alt="" loading="lazy" decoding="async">'; }).join('') ||
+      '<svg aria-hidden="true"><use href="#i-logo-ink"/></svg>') + '</span>';
+  }
+  // Авторы и лицензии фото из Wikimedia Commons, которые стоят в списке моделей проката
+  function pCredits(P) {
+    var seen = {}, l = [];
+    pModels(P).forEach(function (b) {
+      var m = pImg(b).match(/^img\/x\/s\/(.+)\.webp$/), c = m && XCR[m[1]];
+      if (c && !seen[m[1]]) { seen[m[1]] = 1; l.push('<li>' + esc(b[0]) + ': ' + xAuthor(c) + '</li>'); }
+    });
+    return l.length ? '<details class="mp__cr"><summary>' + esc(t('ph.cr')) + '</summary><p>' + esc(t('xt.exN')) + '</p><ul>' + l.join('') + '</ul></details>' : '';
   }
   function partnerPanel(pid, area) {
     var P = PARTNERS[pid];
@@ -1355,7 +1454,7 @@
         var tl = pTiersLine(b); if (tl) sub.push(tl);
         if (b[4]) sub.push(f('card.dep', { p: money(b[4]) }));
         var im = pImg(b);
-        return '<li>' + (im ? '<img class="mp__ph" src="' + im + '" width="48" height="48" loading="lazy" decoding="async" alt="">' : '<span class="mp__ph"></span>') + '<span class="mp__bn"><b>' + esc(b[0]) + '</b>' + (sub.length ? '<small>' + esc(sub.join(' · ')) + '</small>' : '') + '</span>' +
+        return '<li>' + pPhHTML(im) + '<span class="mp__bn"><b>' + esc(b[0]) + '</b>' + (sub.length ? '<small>' + esc(sub.join(' · ')) + '</small>' : '') + '</span>' +
           (pTier(b, term()) ? '<span class="mp__bp"><b>' + esc(money(pDay(b, term()))) + '</b><small>' + esc(t('suf.0')) + '</small></span>'
             : '<span class="mp__bp"><b>' + esc(pAmt(b, b[pMi(b)])) + '</b><small>' + esc(t('suf.' + (pMi(b) - 1))) + '</small></span>') +
           '<button type="button" class="btn btn--accent mp__pick" data-ppick="' + i + '">' + esc(t('card.pick')) + '</button></li>';
@@ -1363,13 +1462,13 @@
       // прокат без цен: модели из ask можно выбрать, главная кнопка - заявка в этот прокат
       (!P.bikes.length && P.ask ? '<h4 class="mp__h">' + esc(t('map.bikesQ')) + '</h4><ul class="mp__list mp__list--pt">' + P.ask.map(function (n, i) {
         var im = pImg([n]);
-        return '<li>' + (im ? '<img class="mp__ph" src="' + im + '" width="48" height="48" loading="lazy" decoding="async" alt="">' : '<span class="mp__ph"></span>') + '<span class="mp__bn"><b>' + esc(n) + '</b><small>' + esc(t('pt.onreq')) + '</small></span>' +
+        return '<li>' + pPhHTML(im) + '<span class="mp__bn"><b>' + esc(n) + '</b><small>' + esc(t('pt.onreq')) + '</small></span>' +
           '<button type="button" class="btn btn--accent mp__pick" data-pask="' + i + '">' + esc(t('card.pick')) + '</button></li>';
       }).join('') + '</ul>' : '') +
       (P.bikes.length ? '<p class="mp__note">' + esc(t('pt.note')) + '</p>' +
         '<button type="button" class="btn btn--line btn--block" data-mask>' + esc(t('pt.ask')) + '</button>'
         : '<button type="button" class="btn btn--accent btn--block" data-mask>' + esc(t('pt.askP')) + '</button>') +
-      '<button type="button" class="btn btn--line btn--block mp__all" data-mall>' + esc(t('map.all')) + '</button>';
+      '<button type="button" class="btn btn--line btn--block mp__all" data-mall>' + esc(t('map.all')) + '</button>' + pCredits(P);
   }
   // Открыть прокат из блока под каталогом: панель с ценами видна сразу, карта догружается под ней
   function openPartner(pid) {
@@ -1399,17 +1498,40 @@
   var X = { cat: 0, all: {}, list: null, hits: 0 };
   function mKey(name) { return name.replace(/ \((?:\d{4}(?:-\d{4})?|old)\)$/, '').replace(/ New$/, '').replace(/^(Yamaha (?:NMAX|Aerox|Filano|XMAX))(?: \d+)?$/, '$1'); }
   // фото моделей от прокатов-партнёров (разрешение прокатов получено 28.11): img/x/<ключ>.webp 960x720 и img/x/s/<ключ>.webp 264x198
-  // ключ = mKey() маленькими буквами через дефис; файлы готовят site/tools/make-partner-photos.py и make-color-photos.py, новый ключ дописывать сюда
+  // ключ = mKey() маленькими буквами через дефис; файлы готовят site/tools/make-partner-photos.py, make-color-photos.py и make-photos-16-12.py, новый ключ дописывать сюда
   // с 29.11: машины N11 вырезаны из его баннеров без названия и текста; модели из XCR сняты не прокатом, под фото стоит автор и лицензия
   var XPH = {};
-  'audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x3-xdrive20d bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i chery-v23-ev deepal-s05-max-ev ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650 honda-cbr650r honda-cbr650r-e-clutch honda-city-turbo honda-cl300 honda-crf-300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 honda-zoomer-x honda-wave-110i yamaha-tenere-700 honda-africa-twin isuzu-mu-x jaecoo-j5-ev kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-ninja-zx-25r kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible mitsubishi-attrage porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-grand-filano-125 yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tmax-560 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited'.split(' ').forEach(function (s) { XPH[s] = 1; });
-  function xPhoto(name) { var s = mKey(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return XPH[s] ? s : ''; }
+  'audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x3-xdrive20d bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i chery-v23-ev deepal-s05-max-ev ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650 honda-cbr650r honda-cbr650r-e-clutch honda-city-turbo honda-cl300 honda-crf-300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 honda-zoomer-x honda-wave-110i yamaha-tenere-700 honda-africa-twin isuzu-mu-x jaecoo-j5-ev kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-ninja-zx-25r kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible mitsubishi-attrage porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-grand-filano-125 yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tmax-560 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited byd-atto-3 byd-dolphin byd-sealion-7 ducati-diavel ducati-monster-821 ford-everest-black ford-everest-white ford-ranger-wildtrak ford-raptor-v6 honda-adv-350 honda-cb150r honda-cb650r-red honda-cbr150r honda-cbr250r honda-cbr300r honda-cbr500r-2019 honda-cbr500r-2023 honda-city honda-city-rs honda-civic honda-civic-rs honda-forza-300 honda-forza-300-keyless honda-hr-v honda-nt1100 honda-pcx-150 honda-pcx-150-keyless honda-pcx-150-led honda-rebel-300 honda-scoopy honda-uc3 honda-wr-v hyundai-h1 hyundai-staria kawasaki-z400 ktm-duke-200 ktm-duke-390 lexus-is-250-c mazda-cx-3 mercedes-e300e mg-cyberster mg-ep mg-extender mg-hs mg-hs-phev mg-zs mg-zs-ev mg3 mg5 mitsubishi-xpander mitsubishi-xpander-hev nissan-almera nissan-kicks nissan-march nissan-serena ora-good-cat tesla-model-y toyota-c-hr toyota-camry toyota-corolla-altis toyota-corolla-altis-gr toyota-corolla-cross-gr toyota-fortuner toyota-fortuner-gr toyota-hiace toyota-majesty toyota-sienta toyota-vellfire toyota-yaris-2018 toyota-yaris-ativ-hev trinx-mtb triumph-scrambler-400-xc vespa-lx-150 yamaha-filano-2016 yamaha-gt125 yamaha-mt-15 yamaha-tracer-9-gt yamaha-xmax-2026 yamaha-xsr700 yamaha-xsr900 zontes-368g'.split(' ').forEach(function (s) { XPH[s] = 1; });
+  // Другое написание той же модели у проката -> ключ фото (поколение сверено с фото самих прокатов 16.12)
+  var XAL = {
+    'yamaha-n-max-155': 'yamaha-nmax', 'yamaha-nmax-3-wheel': 'yamaha-nmax', 'yamaha-n-max-2026': 'yamaha-nmax-white', 'yamaha-nmax-new-2026': 'yamaha-nmax-white',
+    'yamaha-x-max': 'yamaha-xmax', 'yamaha-x-max-300': 'yamaha-xmax', 'yamaha-xmax-new-2024': 'yamaha-xmax-grey', 'yamaha-xmax-new-2026': 'yamaha-xmax-2026',
+    'honda-adv350': 'honda-adv-350', 'yamaha-xsr-155': 'yamaha-xsr155', 'ford-ranger-2-0-biturbo': 'ford-ranger', 'ford-everest-gray': 'ford-everest',
+    'kawasaki-vulcan-650s': 'kawasaki-vulcan-s', 'kawasaki-z900-se': 'kawasaki-z900', 'yamaha-mt-09-blue': 'yamaha-mt-09', 'yamaha-mt09': 'yamaha-mt-09',
+    'yamaha-mt07': 'yamaha-mt-07', 'yamaha-r6-carbon': 'yamaha-yzf-r6', 'yamaha-tracer-gt-900': 'yamaha-tracer-9-gt', 'yamaha-xsr900-blue': 'yamaha-xsr900',
+    'yamaha-xsr-700': 'yamaha-xsr700', 'zontes-358g': 'zontes-368g', 'ducati-monster-797-821': 'ducati-monster-821', 'toyota-yaris-ativ-or-similar': 'toyota-yaris-ativ',
+    'toyota-ativ': 'toyota-yaris-ativ', 'toyota-yaris-hatchback-or-similar': 'toyota-yaris', 'honda-wr-v-5': 'honda-wr-v', 'honda-wr-v-rs': 'honda-wr-v',
+    'mitsubishi-xpander-7': 'mitsubishi-xpander', 'toyota-veloz-7': 'toyota-veloz', 'byd-atto3': 'byd-atto-3', 'honda-cbr-250cc': 'honda-cbr250r',
+    'honda-cbr-300r': 'honda-cbr300r', 'yamaha-filano-125-2016': 'yamaha-filano-2016', 'honda-nt-1100cc': 'honda-nt1100', 'honda-rebel-500cc': 'honda-rebel-500',
+    'trinx-bicycle': 'trinx-mtb', 'toyota-yaris-1-2-cvt-2018': 'toyota-yaris-2018', 'honda-zoomerx-110cc': 'honda-zoomer-x', 'honda-scoopy-trailer': 'honda-scoopy',
+    'yamaha-fazzio-trailer': 'yamaha-fazzio', 'yamaha-filano-hybrid': 'yamaha-filano', 'honda-cb650r-2020': 'honda-cb650r',
+    'royal-enfield-hunter': 'royal-enfield-hunter-350', 'honda-cb650r-e-clutch-2025': 'honda-cb650r-e-clutch', 'nissan-kicks-hybrid': 'nissan-kicks',
+    'ford-ranger-wildtrack': 'ford-ranger-wildtrak', 'mg-5': 'mg5', 'toyota-sienta-g': 'toyota-sienta', 'toyota-sienta-v': 'toyota-sienta',
+    'toyota-yaris-cross-hev': 'toyota-yaris-cross', 'nissan-serena-s-hybrid': 'nissan-serena', 'byd-sealion-7-awd-performance': 'byd-sealion-7',
+    'tesla-y': 'tesla-model-y', 'honda-adv-750': 'honda-x-adv-750', 'honda-pcx-150': 'honda-pcx-150-keyless', 'honda-pcx-150cc-keyless': 'honda-pcx-150-keyless',
+    'honda-pcx-150cc-led': 'honda-pcx-150-led', 'honda-pcx-150cc': 'honda-pcx-150', 'honda-forza-300': 'honda-forza-300-keyless',
+    'honda-forza-300cc-keyless': 'honda-forza-300-keyless', 'honda-forza-300cc': 'honda-forza-300'
+  };
+  // Коляска или третье колесо: фото базовой модели с честной подписью
+  var XBASE = / trailer$| 3 wheel$/i;
+  function xSlug(name) { return mKey(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function xPhoto(name) { var s = xSlug(name); return XAL[s] || (XPH[s] ? s : ''); }
   function xModels() {
     if (X.list) return X.list;
     var map = {}, out = [];
     PORDER.forEach(function (pid) {
       PARTNERS[pid].bikes.forEach(function (b, i) {
-        if (/^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)\b/.test(b[0])) return; // эти модели есть в каталоге основного проката
+        if (/^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)(?![a-z])/.test(b[0])) return; // эти модели есть в каталоге основного проката
         if (b.inCat || /bicycle/i.test(b[0])) return; // Паттайя: модель уже в каталоге T1; велосипед не байк
         if (/^\d|\//.test(b[0])) return; // «350 cc», «Click / NMAX / Aerox»: модель не названа точно, в каталог моделей не берём
         var k = mKey(b[0]);
@@ -1457,7 +1579,7 @@
         '<svg class="xc__chev" aria-hidden="true"><use href="#i-chev-r"/></svg></span></summary>' +
         '<div class="xc__body' + (ph ? ' xc__body--ph' : '') + '">' +
         (ph ? '<figure class="xc__fig"><img src="img/x/' + pf + '.webp" width="960" height="720" alt="' + esc(m.name) + '" loading="lazy" decoding="async">' +
-          (xc ? swHTML('x:' + ph, xc, CSEL['x:' + ph] || 0) : '') + '<figcaption>' + (xc ? '<span>' + esc(t('col.ask')) + '</span>' : '') + '<span>' + xCredit(pf) + '</span></figcaption></figure>' : '') +
+          (xc ? swHTML('x:' + ph, xc, CSEL['x:' + ph] || 0) : '') + '<figcaption>' + (xc ? '<span>' + esc(t('col.ask')) + '</span>' : '') + (XBASE.test(m.name) ? '<span>' + esc(t('xt.base')) + '</span>' : '') + '<span>' + xCredit(pf) + '</span></figcaption></figure>' : '') +
         '<ul class="xc__offers">' + offers.map(function (o) {
           var b = o.b, sub = [];
           if (b[0] !== m.name) sub.push(b[0]);
@@ -1482,10 +1604,7 @@
     [/^Honda ADV 160.*RoadSync/, 'img/adv-160cc-roadsync.webp'], [/^Honda ADV 160/, 'img/adv-160cc-abs.webp'],
     [/^Honda Click 125/, 'img/click-125cc-standard.webp'], [/^Honda Click 160/, 'img/click-160cc-standard.webp'],
     [/^Honda Forza 350/, 'img/forza-350cc-abs.webp'], [/^Honda Giorno 125/, 'img/giorno-125cc-abs.webp'],
-    [/^Honda PCX 160/, 'img/pcx-160cc-standard.webp'], [/^Honda Scoopy 110/, 'img/scoopy-110cc-standard.webp'],
-    [/^Honda CB650R$/, 'img/x/honda-cb650r.webp'], [/^Honda CBR650R$/, 'img/x/honda-cbr650r.webp'],
-    [/^Honda Rebel 500/, 'img/x/honda-rebel-500.webp'], [/^Yamaha Filano 125/, 'img/x/yamaha-filano.webp'],
-    [/^Honda ZoomerX/, 'img/x/honda-zoomer-x.webp']
+    [/^Honda PCX 160/, 'img/pcx-160cc-standard.webp'], [/^Honda Scoopy 110/, 'img/scoopy-110cc-standard.webp']
   ];
   function buildPT() {
     var P = PARTNERS.T1; BIKES_PT = [];
@@ -1496,7 +1615,7 @@
       if (P.cap && h[1] && h[2] && h[3]) b.pr = { h: h, l: h, flat: 1 };
       if (b[5] === 2 || /bicycle/i.test(b[0]) || h.some(function (x) { return !x; })) return; // машины и велосипед - только в карточке проката
       var m = b[0].match(/^(\S+)\s+(.*)$/), cc = +((b[0].match(/(\d{3,4})/) || [0, 0])[1]);
-      var ph = PT_PH.filter(function (x) { return x[0].test(b[0]); })[0], img = ph ? ph[1] : '';
+      var ph = PT_PH.filter(function (x) { return x[0].test(b[0]); })[0], xp = ph ? '' : xPhoto(b[0]), img = ph ? ph[1] : xp ? 'img/x/' + xp + '.webp' : '';
       b.inCat = 1;
       BIKES_PT.push({
         id: 't1-' + b[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), pid: 'T1', pi: i,
