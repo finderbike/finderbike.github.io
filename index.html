@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FinderBike - аренда байков в Таиланде: Пхукет, Паттайя, Самуи и Пханган</title>
-<meta name="description" content="Подберу байк на Пхукете, в Паттайе, на Самуи и Пхангане у проверенных прокатов: 3 варианта за час, цена и залог письменно до брони, цена как в прокате. Для вас бесплатно">
+<meta name="description" content="Подберу байк на Пхукете, в Паттайе, на Самуи и Пхангане у проверенных прокатов: проверю наличие и пришлю варианты, цена и залог письменно до брони, цена как в прокате. Для вас бесплатно">
 <meta name="theme-color" content="#0a7c78">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="canonical" href="https://finderbike.ru/">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FinderBike">
 <meta property="og:title" content="FinderBike - аренда байков в Таиланде: Пхукет, Паттайя, Самуи и Пханган">
-<meta property="og:description" content="Подберу байк на Пхукете, в Паттайе, на Самуи и Пхангане у проверенных прокатов за час. Цена как в самом прокате, для вас бесплатно">
+<meta property="og:description" content="Подберу байк на Пхукете, в Паттайе, на Самуи и Пхангане у проверенных прокатов. Цена и залог письменно до брони, цена как в самом прокате, для вас бесплатно">
 <meta property="og:image" content="https://finderbike.ru/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,9 +32,9 @@ var d=document.documentElement;d.className+=' js';d.setAttribute('data-lang',l);
 <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css?v=19">
-<script defer src="assets/i18n.js?v=34"></script>
+<script defer src="assets/i18n.js?v=35"></script>
 <script defer src="assets/price.js?v=16"></script>
-<script defer src="assets/app.js?v=39"></script>
+<script defer src="assets/app.js?v=40"></script>
 </head>
 <body>
 <!--
@@ -75,7 +75,7 @@ FORM: одна страница, 5 языков переключателем с�
         <button type="button" role="radio" aria-checked="false" data-city-set="samui"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="city.samui">Самуи и Пханган</span></button>
       </div>
       <h1 class="hero__h1" data-i18n="hero.h1">Аренда байков и машин на Пхукете</h1>
-      <p class="hero__sub" data-i18n="hero.sub">Подберу байк или машину у проверенных прокатов за час. Цена как в самом прокате, для вас бесплатно</p>
+      <p class="hero__sub" data-i18n="hero.sub">Написал в 600+ прокатов Пхукета и отобрал 32. Подберу байк или машину по цене проката, для вас бесплатно</p>
       <a class="hero__cars" href="?q=car" data-city="phuket"><span aria-hidden="true">🚗</span> <span data-i18n="hero.cars">Нужна машина? Смотреть все авто: эконом, 7 мест, внедорожники</span></a>
       <form class="search" id="search" novalidate>
         <label class="search__f search__f--q">
@@ -110,8 +110,8 @@ FORM: одна страница, 5 языков переключателем с�
     </p>
     <ul class="trust">
       <li><span class="trust__ic"><svg aria-hidden="true"><use href="#i-gift"/></svg></span><div><b data-i18n="trust.1t">Бесплатно для вас</b><p data-i18n="trust.1p">Цена как в самом прокате: прокат платит мне процент со своей цены</p></div></li>
-      <li><span class="trust__ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><b data-i18n="trust.2t">3 варианта за час</b><p data-i18n="trust.2p">Под ваши даты и район. Цена и залог письменно, до брони</p></div></li>
-      <li><span class="trust__ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><b data-i18n="trust.3t">Проблему с прокатом решаю я</b><p data-i18n="trust.3p">Сам написал в 30 прокатов и выбрал лучший. Отвечаю с 8:00 до 23:00</p></div></li>
+      <li><span class="trust__ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><b data-i18n="trust.2t">Цена и залог до брони</b><p data-i18n="trust.2p">Под ваши даты и район. Всё письменно, без сюрпризов на месте</p></div></li>
+      <li><span class="trust__ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><b data-i18n="trust.3t">Проблему с прокатом решаю я</b><p data-i18n="trust.3p">Выбираю прокаты по цене, скорости ответа и условиям залога. Отвечаю с 8:00 до 23:00</p></div></li>
     </ul>
   </div>
 
@@ -147,7 +147,7 @@ FORM: одна страница, 5 языков переключателем с�
           <svg aria-hidden="true"><use href="#i-cal"/></svg>
           <div>
             <p><b id="barDatesTxt"></b> <span id="barTier"></span> <button type="button" class="link" id="barChange" data-i18n="res.change">Изменить</button></p>
-            <p class="bar__exact" data-i18n="res.exact">Сумма посчитана по прайсу проката-партнёра. Наличие на ваши даты подтвержу в течение часа</p>
+            <p class="bar__exact" data-i18n="res.exact">Сумма посчитана по прайсу проката-партнёра. Наличие на ваши даты проверю до брони</p>
             <p class="bar__exact bar__low" id="barLow" data-i18n="res.low" hidden>С 1 апреля действуют цены низкого сезона, они уже учтены в сумме</p>
           </div>
         </div>
@@ -203,7 +203,7 @@ FORM: одна страница, 5 языков переключателем с�
       <h2 class="sec__t" id="howT" data-i18n="how.t">Как это работает</h2>
       <ol class="how__steps">
         <li><span class="how__n">1</span><b data-i18n="how.1t">Вы оставляете заявку</b><p data-i18n="how.1p">Даты, район и байк. Занимает минуту</p></li>
-        <li><span class="how__n">2</span><b data-i18n="how.2t">Я проверяю и подбираю</b><p data-i18n="how.2p">В течение часа подтверждаю наличие и присылаю варианты: цена и залог письменно</p></li>
+        <li><span class="how__n">2</span><b data-i18n="how.2t">Я проверяю и подбираю</b><p data-i18n="how.2p">Проверяю наличие и присылаю варианты: цена и залог письменно</p></li>
         <li><span class="how__n">3</span><b data-i18n="how.3t">Вы забираете байк</b><p data-i18n="how.3p">Выбрали - присылаете фото паспорта, я бронирую у проката и присылаю номер брони. Байк забираете сами или его привозят</p></li>
       </ol>
       <p class="how__note"><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="how.note">Отвечаю с 8:00 до 23:00. Заявку после 20:00 подтверждаю у проката утром</span></p>
@@ -241,7 +241,7 @@ FORM: одна страница, 5 языков переключателем с�
     <div class="cta__box">
       <div>
         <h2 class="cta__t" id="ctaT" data-i18n="cta.t">Не знаете, какой байк выбрать?</h2>
-        <p data-i18n="cta.p">Напишите даты, район и бюджет. Подберу 3 варианта сам, в том числе машину или мотоцикл по запросу</p>
+        <p data-i18n="cta.p">Напишите даты, район и бюджет. Проверю наличие и пришлю варианты, в том числе машину или мотоцикл по запросу</p>
       </div>
       <button type="button" class="btn btn--accent btn--lg" id="ctaBtn" data-i18n="cta.btn">Подобрать мне байк</button>
     </div>

@@ -980,7 +980,9 @@
     document.title = t('meta.title');
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', t('meta.desc'));
-    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    // {n} в текстах = сколько прокатов-партнёров на сайте в этом городе (Пхукет: основной + PORDER_PK), считается само из PARTNERS
+    var nP = S.city === 'pattaya' ? PORDER_PT.length : S.city === 'samui' ? PORDER_KS.length : PORDER_PK.length + 1;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = f(el.getAttribute('data-i18n'), { n: nP }); });
     document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
       el.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
         var p = pair.split(':'); el.setAttribute(p[0], t(p[1]));
