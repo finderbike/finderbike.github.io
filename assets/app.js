@@ -646,7 +646,9 @@
       ["Kawasaki Vulcan S", 1699, 10584, 25484, 20000, 1, 0, [[5, 1699], [7, 1512, 10584], [30, 849, 25484]]]
     ] }
   };
-  var PORDER_PK = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N27', 'N28', 'N29', 'N31', 'N32', 'N33', 'N34'];
+  // с 24.12 порядок по рейтингу partners/рейтинг.md (решение Дмитрия: «побеждает лучший, а не крутой»): сначала кто быстро отвечает и подтверждает наличие, дальше прежний порядок
+  var RANK_PK = ['N21', 'N28', 'N14', 'N32', 'N33', 'N31', 'N27'];
+  var PORDER_PK = RANK_PK.concat(['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N29', 'N34']);
   var PORDER_PT = ['T1', 'T2', 'T3', 'T4', 'T5'];
   var PORDER_KS = ['K25', 'K235', 'K27', 'K37', 'K17', 'K9', 'K21', 'K78', 'K87', 'K115'];
   var PORDER = PORDER_PK;
@@ -1603,7 +1605,7 @@
     var map = {}, out = [];
     PORDER.forEach(function (pid) {
       PARTNERS[pid].bikes.forEach(function (b, i) {
-        if (S.city !== 'samui' && /^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)(?![a-z])/.test(b[0])) return; // эти модели есть в каталоге основного проката (на островах каталога нет - берём все)
+        // с 24.12 Scoopy, Click, PCX, ADV, Forza, Giorno показываем у всех прокатов (Дмитрий: «показывай на сайте скупе, клик, PCX, у других прокатов»)
         if (b.inCat || /bicycle/i.test(b[0])) return; // Паттайя: модель уже в каталоге T1; велосипед не байк
         if (/^\d|\//.test(b[0])) return; // «350 cc», «Click / NMAX / Aerox»: модель не названа точно, в каталог моделей не берём
         var k = mKey(b[0]);
@@ -1641,10 +1643,15 @@
     box.innerHTML = list.slice(0, lim).map(function (x) {
       var m = x.m, sp = m.name.match(/^(Royal Enfield|Harley-Davidson|\S+)\s+(.*)$/) || ['', '', m.name], areas = [];
       m.offers.forEach(function (o) { var a = t('areas')[PARTNERS[o.pid].a]; if (areas.indexOf(a) < 0) areas.push(a); });
-      var offers = m.offers.slice().sort(function (a, b) { return pRate(a.b, n)[0] - pRate(b.b, n)[0]; });
+      // порядок вариантов: дороже рынка на 30% и больше - в конец; дальше по рейтингу проката (Пхукет), при равенстве дешевле выше
+      var rs = m.offers.map(function (o) { return pRate(o.b, n)[0]; }).filter(Boolean).sort(function (a, b) { return a - b; });
+      var med = rs.length ? (rs.length % 2 ? rs[(rs.length - 1) / 2] : (rs[rs.length / 2 - 1] + rs[rs.length / 2]) / 2) : 0;
+      var oKey = function (o) { var r = pRate(o.b, n)[0], rk = S.city === 'phuket' ? RANK_PK.indexOf(o.pid) : -1;
+        return [med && rs.length > 2 && r > med * 1.3 ? 1 : 0, rk < 0 ? 99 : rk, r]; };
+      var offers = m.offers.slice().sort(function (a, b) { var x = oKey(a), y = oKey(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
       var ph = xPhoto(m.name), pf = ph && xFile(ph), xc = ph && CX[ph];
-      // острова: у Honda Scoopy, Click, PCX, ADV, Forza, Giorno берём фото той же модели из каталога Пхукета
-      var hp = !ph && S.city === 'samui' ? pImg([m.name]) : '';
+      // у Honda Scoopy, Click, PCX, ADV, Forza, Giorno берём фото той же модели из каталога Пхукета
+      var hp = !ph ? pImg([m.name]) : '';
       return '<li><details class="xc" data-x="' + esc(m.name) + '"' + (open[m.name] ? ' open' : '') + '><summary><span class="xc__sum">' +
         (ph ? '<span class="xc__tile xc__tile--ph"><img src="img/x/s/' + pf + '.webp" width="264" height="198" alt="" loading="lazy" decoding="async"></span>' :
           hp ? '<span class="xc__tile xc__tile--ph"><img src="' + hp + '" width="800" height="800" alt="" loading="lazy" decoding="async"></span>' : '<span class="xc__tile">' + esc(sp[1]) + '</span>') +
