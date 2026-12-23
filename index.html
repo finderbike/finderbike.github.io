@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FinderBike - аренда байков в Таиланде: Пхукет и Паттайя</title>
-<meta name="description" content="Подберу байк на Пхукете и в Паттайе у проверенных прокатов: 3 варианта за час, цена и залог письменно до брони, цена как в прокате. Для вас бесплатно">
+<title>FinderBike - аренда байков в Таиланде: Пхукет, Паттайя, Самуи и Пханган</title>
+<meta name="description" content="Подберу байк на Пхукете, в Паттайе, на Самуи и Пхангане у проверенных прокатов: 3 варианта за час, цена и залог письменно до брони, цена как в прокате. Для вас бесплатно">
 <meta name="theme-color" content="#0a7c78">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="canonical" href="https://finderbike.ru/">
@@ -16,8 +16,8 @@
 <link rel="alternate" hreflang="x-default" href="https://finderbike.ru/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FinderBike">
-<meta property="og:title" content="FinderBike - аренда байков в Таиланде: Пхукет и Паттайя">
-<meta property="og:description" content="Подберу байк на Пхукете и в Паттайе у проверенных прокатов за час. Цена как в самом прокате, для вас бесплатно">
+<meta property="og:title" content="FinderBike - аренда байков в Таиланде: Пхукет, Паттайя, Самуи и Пханган">
+<meta property="og:description" content="Подберу байк на Пхукете, в Паттайе, на Самуи и Пхангане у проверенных прокатов за час. Цена как в самом прокате, для вас бесплатно">
 <meta property="og:image" content="https://finderbike.ru/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,10 +31,10 @@ var d=document.documentElement;d.className+=' js';d.setAttribute('data-lang',l);
 <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=18">
-<script defer src="assets/i18n.js?v=32"></script>
+<link rel="stylesheet" href="assets/style.css?v=19">
+<script defer src="assets/i18n.js?v=33"></script>
 <script defer src="assets/price.js?v=16"></script>
-<script defer src="assets/app.js?v=37"></script>
+<script defer src="assets/app.js?v=38"></script>
 </head>
 <body>
 <!--
@@ -68,10 +68,11 @@ FORM: одна страница, 5 языков переключателем с�
 <main>
   <section class="hero">
     <div class="wrap">
-      <!-- Город: состояние S.city в app.js и ?city=pattaya в адресе -->
+      <!-- Город: состояние S.city в app.js и ?city=pattaya / ?city=samui в адресе -->
       <div class="city" role="radiogroup" data-i18n-attr="aria-label:city.l" aria-label="Город">
         <button type="button" role="radio" aria-checked="true" data-city-set="phuket"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="city.phuket">Пхукет</span></button>
         <button type="button" role="radio" aria-checked="false" data-city-set="pattaya"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="city.pattaya">Паттайя</span></button>
+        <button type="button" role="radio" aria-checked="false" data-city-set="samui"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="city.samui">Самуи и Пханган</span></button>
       </div>
       <h1 class="hero__h1" data-i18n="hero.h1">Аренда байков и машин на Пхукете</h1>
       <p class="hero__sub" data-i18n="hero.sub">Подберу байк или машину у проверенных прокатов за час. Цена как в самом прокате, для вас бесплатно</p>

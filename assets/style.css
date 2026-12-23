@@ -751,3 +751,9 @@ html.has-picks .ft{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .dc .noph{position:absolute;inset:0;padding-bottom:40%}
 .gal__slide .noph{position:absolute;inset:0}
 html[data-city="pattaya"] .mapbtn{background-image:url("../img/map-preview-pattaya.webp")}
+
+/* Самуи и Пханган (с 23.12.2026): главного проката нет, каталог = «Модели прокатов-партнёров» (#xtra). Прячем пустой основной каталог, срок, сортировку и фильтры */
+html[data-city="samui"] .side__box,html[data-city="samui"] .ctrl .bar,html[data-city="samui"] .sort,html[data-city="samui"] .tools__flt,
+html[data-city="samui"] #swOpen,html[data-city="samui"] #cards,html[data-city="samui"] #empty,html[data-city="samui"] #resCap,html[data-city="samui"] #count{display:none}
+html[data-city="samui"] .xt{margin-top:8px;border-top:0;padding-top:0}
+@media (max-width:520px){.city{display:flex;flex-wrap:wrap;justify-content:center;border-radius:22px}.city button{padding:0 12px 0 9px;font-size:14px}}

@@ -150,7 +150,9 @@
       ["Honda Click 125", 0, 1900, 4000, 0, 0, 0, [[7, 271, 1900], [30, 133, 4000]]],
       ["Honda PCX 160", 0, 2900, 6900, 0, 0, 0, [[7, 414, 2900], [30, 230, 6900]]],
       ["Honda ADV 160", 0, 2900, 6900, 0, 0, 0, [[7, 414, 2900], [30, 230, 6900]]],
-      ["Yamaha XMAX", 0, 3900, 8900, 0, 0, 0, [[7, 557, 3900], [30, 297, 8900]]]
+      ["Yamaha XMAX", 0, 3900, 8900, 0, 0, 0, [[7, 557, 3900], [30, 297, 8900]]],
+      ["Honda Click 160", 0, 0, 6900, 0, 0, 0, [[30, 230, 6900]]],
+      ["Honda Scoopy", 0, 0, 4900, 0, 0, 0, [[30, 163, 4900]]]
     ] },
     N9: { a: 3, h: '10:00-18:00', facts: ['pt.dep.N9', 'pt.del.N9', 'pt.x.N9'], bikes: [
       ["Honda ADV350 (2022-2024)", 800, 0, 0, 0, 0, 0],
@@ -421,53 +423,53 @@
     ] },
     // N34 Elephant Car Rent: «Ок» на 10% 16.12 17:35 (Сергей, рабочий номер); цены с elephant.rent, прокат подтвердил 19:07; выдача у внутреннего терминала аэропорта (19:52)
     N34: { a: 6, h: '08:00-18:00', facts: ['pt.del.N34', 'pt.x.N34'], bikes: [
-      ["Honda ADV 160", 0, 3850, 0, 6000, 0, 0, [[7, 550, 3850]]],
-      ["Honda PCX160", 0, 3850, 0, 6000, 0, 0, [[7, 550, 3850]]],
-      ["Nissan March", 0, 5600, 0, 5000, 2, 0, [[7, 800, 5600]]],
-      ["Honda Forza 350", 0, 5775, 0, 10000, 0, 0, [[7, 825, 5775]]],
-      ["Honda ADV 350", 0, 5950, 0, 10000, 0, 0, [[7, 850, 5950]]],
-      ["Toyota Yaris", 0, 5950, 0, 5000, 2, 0, [[7, 850, 5950]]],
-      ["Honda City", 0, 6293, 0, 5000, 2, 0, [[7, 899, 6293]]],
-      ["Toyota Vios", 0, 6293, 0, 5000, 2, 0, [[7, 899, 6293]]],
-      ["Mazda 2", 0, 7000, 0, 5000, 2, 0, [[7, 1000, 7000]]],
-      ["Toyota Ativ", 0, 7350, 0, 5000, 2, 0, [[7, 1050, 7350]]],
-      ["Toyota Corolla Altis", 0, 8400, 0, 5000, 2, 0, [[7, 1200, 8400]]],
-      ["MG 5", 0, 9800, 0, 5000, 2, 0, [[7, 1400, 9800]]],
-      ["Nissan Almera", 0, 9800, 0, 5000, 2, 0, [[7, 1400, 9800]]],
-      ["Honda City Rs", 0, 10500, 0, 5000, 2, 0, [[7, 1500, 10500]]],
-      ["MG ZS", 0, 10500, 0, 5000, 2, 0, [[7, 1500, 10500]]],
-      ["Toyota Sienta G", 0, 10500, 0, 5000, 2, 0, [[7, 1500, 10500]]],
-      ["Honda Civic Rs", 0, 12600, 0, 10000, 2, 0, [[7, 1800, 12600]]],
-      ["Honda WR-V Rs", 0, 12600, 0, 5000, 2, 0, [[7, 1800, 12600]]],
-      ["Mazda Cx 3", 0, 12600, 0, 5000, 2, 0, [[7, 1800, 12600]]],
-      ["MG EP", 0, 12600, 0, 0, 2, 0, [[7, 1800, 12600]]],
-      ["Honda City Turbo", 0, 14000, 0, 5000, 2, 0, [[7, 2000, 14000]]],
-      ["Toyota Sienta V", 0, 14000, 0, 5000, 2, 0, [[7, 2000, 14000]]],
-      ["Toyota Yaris Cross HEV", 0, 14000, 0, 10000, 2, 0, [[7, 2000, 14000]]],
-      ["Mitsubishi Xpander", 0, 14693, 0, 0, 2, 0, [[7, 2099, 14693]]],
-      ["Toyota Veloz", 0, 16093, 0, 5000, 2, 0, [[7, 2299, 16093]]],
-      ["MG ZS EV", 0, 17500, 0, 10000, 2, 0, [[7, 2500, 17500]]],
-      ["ORA Good cat", 0, 17500, 0, 10000, 2, 0, [[7, 2500, 17500]]],
-      ["Toyota C-HR", 0, 17500, 0, 10000, 2, 0, [[7, 2500, 17500]]],
-      ["Toyota Corolla Altis GR", 0, 17500, 0, 5000, 2, 0, [[7, 2500, 17500]]],
-      ["Toyota Corolla Cross GR", 0, 17500, 0, 10000, 2, 0, [[7, 2500, 17500]]],
-      ["Honda Civic", 0, 21000, 0, 10000, 2, 0, [[7, 3000, 21000]]],
-      ["Honda HR-V", 0, 21000, 0, 10000, 2, 0, [[7, 3000, 21000]]],
-      ["Nissan Serena S-Hybrid", 0, 24500, 0, 10000, 2, 0, [[7, 3500, 24500]]],
-      ["Toyota Hiace", 0, 24500, 0, 10000, 2, 0, [[7, 3500, 24500]]],
-      ["Ducati Diavel", 0, 26250, 0, 20000, 1, 0, [[7, 3750, 26250]]],
-      ["BYD Sealion 7 AWD Performance", 0, 26600, 0, 15000, 2, 0, [[7, 3800, 26600]]],
-      ["Toyota Fortuner", 0, 26600, 0, 10000, 2, 0, [[7, 3800, 26600]]],
-      ["Toyota Fortuner GR", 0, 26600, 0, 10000, 2, 0, [[7, 3800, 26600]]],
-      ["Hyundai H1", 0, 28000, 0, 10000, 2, 0, [[7, 4000, 28000]]],
-      ["Ford Everest", 0, 31500, 0, 10000, 2, 0, [[7, 4500, 31500]]],
-      ["Hyundai Staria", 0, 31500, 0, 10000, 2, 0, [[7, 4500, 31500]]],
-      ["Toyota Camry", 0, 31500, 0, 10000, 2, 0, [[7, 4500, 31500]]],
-      ["Lexus Is 250 C", 0, 35000, 0, 30000, 2, 0, [[7, 5000, 35000]]],
-      ["Toyota Majesty", 0, 35000, 0, 10000, 2, 0, [[7, 5000, 35000]]],
-      ["Toyota Vellfire", 0, 56000, 0, 30000, 2, 0, [[7, 8000, 56000]]],
-      ["Mercedes E300e", 0, 70000, 0, 50000, 2, 0, [[7, 10000, 70000]]],
-      ["Tesla Y", 0, 84000, 0, 50000, 2, 0, [[7, 12000, 84000]]]
+      ["Honda ADV 160", 0, 3850, 0, 6000, 0, 0],
+      ["Honda PCX160", 0, 3850, 0, 6000, 0, 0],
+      ["Nissan March", 0, 5600, 0, 5000, 2, 0],
+      ["Honda Forza 350", 0, 5775, 0, 10000, 0, 0],
+      ["Honda ADV 350", 0, 5950, 0, 10000, 0, 0],
+      ["Toyota Yaris", 0, 5950, 0, 5000, 2, 0],
+      ["Honda City", 0, 6293, 0, 5000, 2, 0],
+      ["Toyota Vios", 0, 6293, 0, 5000, 2, 0],
+      ["Mazda 2", 0, 7000, 0, 5000, 2, 0],
+      ["Toyota Ativ", 0, 7350, 0, 5000, 2, 0],
+      ["Toyota Corolla Altis", 0, 8400, 0, 5000, 2, 0],
+      ["MG 5", 0, 9800, 0, 5000, 2, 0],
+      ["Nissan Almera", 0, 9800, 0, 5000, 2, 0],
+      ["Honda City Rs", 0, 10500, 0, 5000, 2, 0],
+      ["MG ZS", 0, 10500, 0, 5000, 2, 0],
+      ["Toyota Sienta G", 0, 10500, 0, 5000, 2, 0],
+      ["Honda Civic Rs", 0, 12600, 0, 10000, 2, 0],
+      ["Honda WR-V Rs", 0, 12600, 0, 5000, 2, 0],
+      ["Mazda Cx 3", 0, 12600, 0, 5000, 2, 0],
+      ["MG EP", 0, 12600, 0, 0, 2, 0],
+      ["Honda City Turbo", 0, 14000, 0, 5000, 2, 0],
+      ["Toyota Sienta V", 0, 14000, 0, 5000, 2, 0],
+      ["Toyota Yaris Cross HEV", 0, 14000, 0, 10000, 2, 0],
+      ["Mitsubishi Xpander", 0, 14693, 0, 0, 2, 0],
+      ["Toyota Veloz", 0, 16093, 0, 5000, 2, 0],
+      ["MG ZS EV", 0, 17500, 0, 10000, 2, 0],
+      ["ORA Good cat", 0, 17500, 0, 10000, 2, 0],
+      ["Toyota C-HR", 0, 17500, 0, 10000, 2, 0],
+      ["Toyota Corolla Altis GR", 0, 17500, 0, 5000, 2, 0],
+      ["Toyota Corolla Cross GR", 0, 17500, 0, 10000, 2, 0],
+      ["Honda Civic", 0, 21000, 0, 10000, 2, 0],
+      ["Honda HR-V", 0, 21000, 0, 10000, 2, 0],
+      ["Nissan Serena S-Hybrid", 0, 24500, 0, 10000, 2, 0],
+      ["Toyota Hiace", 0, 24500, 0, 10000, 2, 0],
+      ["Ducati Diavel", 0, 26250, 0, 20000, 1, 0],
+      ["BYD Sealion 7 AWD Performance", 0, 26600, 0, 15000, 2, 0],
+      ["Toyota Fortuner", 0, 26600, 0, 10000, 2, 0],
+      ["Toyota Fortuner GR", 0, 26600, 0, 10000, 2, 0],
+      ["Hyundai H1", 0, 28000, 0, 10000, 2, 0],
+      ["Ford Everest", 0, 31500, 0, 10000, 2, 0],
+      ["Hyundai Staria", 0, 31500, 0, 10000, 2, 0],
+      ["Toyota Camry", 0, 31500, 0, 10000, 2, 0],
+      ["Lexus Is 250 C", 0, 35000, 0, 30000, 2, 0],
+      ["Toyota Majesty", 0, 35000, 0, 10000, 2, 0],
+      ["Toyota Vellfire", 0, 56000, 0, 30000, 2, 0],
+      ["Mercedes E300e", 0, 70000, 0, 50000, 2, 0],
+      ["Tesla Y", 0, 84000, 0, 50000, 2, 0]
     ] },
     N25: { a: 10, h: '08:00-22:00', c: [2], facts: ['pt.del.N25', 'pt.x.N25'], bikes: [
       ["Toyota Yaris Ativ (or similar)", 1200, 0, 0, 3000, 2, 0],
@@ -558,6 +560,75 @@
       ["MG HS", 2000, 10500, 28000, 0, 2, 0, [[1, 2000, 2000], [3, 1833, 5500], [7, 1500, 10500], [14, 1321, 18500], [30, 933, 28000]]],
       ["Toyota Yaris ATIV", 1500, 7000, 25000, 0, 2, 0, [[1, 1500, 1500], [3, 1333, 4000], [7, 1000, 7000], [14, 857, 12000], [30, 833, 25000]]]
     ] },
+    // Паттайя с 23.12.2026: T3 = P3 Pattaya Bike Trip, T4 = GoldenShark (p30), T5 = Go 4 Enterprise (p38). Согласны на 10%, прайс называют под даты клиента
+    T3: { a: 2, city: 'pattaya', facts: ['pt.x.T3'], bikes: [] },
+    T4: { a: 1, city: 'pattaya', h: '10:00-19:00', facts: ['pt.dep.T4', 'pt.x.T4'], bikes: [] },
+    T5: { a: 0, city: 'pattaya', facts: ['pt.x.T5'], bikes: [] },
+    // Самуи и Пханган (с 23.12.2026): коды K = номер в Самуи-Пханган/база/prokaty-samui-phangan.tsv, цены из partners/prices/K<n>.json (sync.py)
+    // Районы areas~ks: 0 Чавенг, 1 Ламай, 2 Бопхут, 3 Маенам, 4 Чонг Мон, 5 Натон, 6 Тонгсала, 7 Хаад Рин, 8 Шритану и Хаад Яо, 9 другой
+    K25: { a: 0, city: 'samui', c: [2], facts: ['pt.dep.K25', 'pt.del.K25', 'pt.x.K25'], bikes: [
+      ["Honda Scoopy", 250, 1505, 4500, 4000, 0, 0, [[1, 250], [7, 215], [14, 200], [21, 190], [30, 150, 4500]]],
+      ["Honda Click 125", 300, 1750, 5000, 4000, 0, 0, [[1, 300], [7, 250], [14, 200], [21, 190], [30, 167, 5000]]],
+      ["Honda Lead 125", 300, 1750, 5000, 4000, 0, 0, [[1, 300], [7, 250], [14, 200], [21, 190], [30, 167, 5000]]],
+      ["Honda Click 160", 350, 2100, 6000, 5000, 0, 0, [[1, 350], [7, 300], [14, 250], [21, 220], [30, 200, 6000]]],
+      ["Honda PCX 160", 400, 2450, 6500, 6000, 0, 0, [[1, 400], [7, 350], [14, 300], [21, 230], [30, 217, 6500]]],
+      ["Honda ADV 160", 500, 3010, 7500, 6000, 0, 0, [[1, 500], [7, 430], [14, 350], [21, 280], [30, 250, 7500]]],
+      ["Yamaha NMAX 155", 500, 3010, 7500, 6000, 0, 0, [[1, 500], [7, 430], [14, 350], [21, 280], [30, 250, 7500]]],
+      ["Yamaha XMAX 300", 1000, 5250, 13000, 10000, 0, 0, [[1, 1000], [7, 750], [14, 550], [21, 450], [30, 433, 13000]]],
+      ["Honda ADV 350", 1100, 5950, 13000, 10000, 0, 0, [[1, 1100], [7, 850], [14, 650], [21, 500], [30, 433, 13000]]],
+      ["Honda Rebel 300", 900, 4900, 13000, 10000, 1, 0, [[1, 900], [7, 700], [14, 500], [21, 450], [30, 433, 13000]]],
+      ["Honda CRF 300 L", 900, 4900, 14000, 10000, 1, 0, [[1, 900], [7, 700], [14, 600], [21, 550], [30, 467, 14000]]],
+      ["Honda X-ADV 750", 2300, 12600, 36000, 40000, 1, 0, [[1, 2300], [7, 1800], [14, 1600], [21, 1400], [30, 1200, 36000]]]
+    ] },
+    K235: { a: 2, city: 'samui', facts: ['pt.dep.K235', 'pt.del.K235', 'pt.x.K235'], bikes: [
+      ["Honda Scoopy", 0, 1500, 5000, 3000, 0, 0, [[7, 214, 1500], [30, 167, 5000]]],
+      ["Honda Click 125", 0, 2000, 5500, 3000, 0, 0, [[7, 286, 2000], [30, 183, 5500]]],
+      ["Honda Click 160", 0, 0, 6500, 3000, 0, 0, [[30, 217, 6500]]],
+      ["Honda PCX 160", 0, 3000, 6500, 3000, 0, 0, [[7, 429, 3000], [30, 217, 6500]]],
+      ["Yamaha NMAX 155", 0, 3000, 6500, 3000, 0, 0, [[7, 429, 3000], [30, 217, 6500]]],
+      ["Honda ADV 160", 0, 0, 7500, 3000, 0, 0, [[30, 250, 7500]]],
+      ["Honda Forza 300 (2020)", 0, 3500, 9000, 3000, 0, 0, [[7, 500, 3500], [30, 300, 9000]]],
+      ["Honda Forza 350 (2023)", 0, 4000, 12000, 3000, 0, 0, [[7, 571, 4000], [30, 400, 12000]]],
+      ["Yamaha XMAX 300 (2023)", 0, 4000, 12000, 3000, 0, 0, [[7, 571, 4000], [30, 400, 12000]]],
+      ["Honda ADV 350 (2023)", 0, 4000, 12000, 3000, 0, 0, [[7, 571, 4000], [30, 400, 12000]]],
+      ["Honda ADV 350 (2025)", 0, 4500, 13500, 3000, 0, 0, [[7, 643, 4500], [30, 450, 13500]]]
+    ] },
+    K27: { a: 1, city: 'samui', facts: ['pt.dep.K27', 'pt.del.K27', 'pt.x.K27'], bikes: [
+      ["Honda Scoopy", 250, 0, 0, 5000, 0, 0, [[1, 250]]],
+      ["Yamaha Grand Filano 125", 350, 0, 0, 5000, 0, 0, [[1, 350]]],
+      ["Honda Click 160", 400, 0, 0, 5000, 0, 0, [[1, 400]]],
+      ["Yamaha NMAX 155", 499, 0, 0, 5000, 0, 0, [[1, 499]]],
+      ["Honda ADV 160", 499, 0, 0, 5000, 0, 0, [[1, 499]]],
+      ["Toyota Yaris 1.2", 1200, 0, 0, 0, 2, 0, [[1, 1200]]],
+      ["Chevrolet Captiva 2.0", 2500, 0, 0, 0, 2, 0, [[1, 2500]]],
+      ["Toyota Fortuner 3.0", 2800, 0, 0, 0, 2, 0, [[1, 2800]]]
+    ] },
+    K37: { a: 2, city: 'samui', facts: ['pt.dep.K37', 'pt.del.K37', 'pt.x.K37'], bikes: [
+      ["Honda Scoopy", 250, 0, 0, 0, 0, 0, [[1, 250]]],
+      ["Honda Click 125", 250, 0, 0, 0, 0, 0, [[1, 250]]],
+      ["Honda Click 160", 350, 0, 0, 0, 0, 0, [[1, 350]]],
+      ["Honda PCX 160", 450, 0, 0, 0, 0, 0, [[1, 450]]],
+      ["Honda ADV 160", 450, 0, 0, 0, 0, 0, [[1, 450]]],
+      ["GPX 300", 650, 0, 0, 0, 1, 0, [[1, 650]]],
+      ["Mitsubishi Mirage", 1000, 0, 0, 0, 2, 0, [[1, 1000]]],
+      ["Honda City", 1000, 0, 0, 0, 2, 0, [[1, 1000]]],
+      ["MG5", 1200, 0, 0, 0, 2, 0, [[1, 1200]]],
+      ["Ford Ranger", 1500, 0, 0, 0, 2, 0, [[1, 1500]]],
+      ["Honda BR-V", 1500, 0, 0, 0, 2, 0, [[1, 1500]]],
+      ["Toyota Fortuner", 2000, 0, 0, 0, 2, 0, [[1, 2000]]]
+    ] },
+    K17: { a: 4, city: 'samui', facts: ['pt.dep.K17', 'pt.del.K17', 'pt.x.K17'], bikes: [
+      ["Honda PCX 160", 500, 0, 0, 2000, 0, 0, [[1, 500]]],
+      ["Honda ADV 160", 500, 0, 0, 2000, 0, 0, [[1, 500]]]
+    ] },
+    K9: { a: 8, city: 'samui', facts: ['pt.del.K9', 'pt.x.K9'], bikes: [
+      ["Honda PCX 160", 500, 0, 0, 0, 0, 0, [[1, 500]]],
+      ["Honda ADV 350", 800, 0, 0, 0, 0, 0, [[1, 800]]]
+    ] },
+    K21: { a: 0, city: 'samui', c: [2], facts: ['pt.x.K21'], bikes: [] },
+    K78: { a: 0, city: 'samui', c: [2], facts: ['pt.dep.K78', 'pt.x.K78'], bikes: [] },
+    K87: { a: 0, city: 'samui', c: [2], facts: ['pt.x.K87'], bikes: [] },
+    K115: { a: 2, city: 'samui', facts: ['pt.dep.K115', 'pt.x.K115'], bikes: [] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295, 3000, 0, 0, [[5, 471], [7, 443, 3102], [30, 276, 8295]]],
       ["Yamaha NMAX New", 555, 3655, 9230, 3000, 0, 0, [[5, 555], [7, 522, 3655], [30, 308, 9230]]],
@@ -576,7 +647,8 @@
     ] }
   };
   var PORDER_PK = ['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N14', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N27', 'N28', 'N29', 'N31', 'N32', 'N33', 'N34'];
-  var PORDER_PT = ['T1', 'T2'];
+  var PORDER_PT = ['T1', 'T2', 'T3', 'T4', 'T5'];
+  var PORDER_KS = ['K25', 'K235', 'K27', 'K37', 'K17', 'K9', 'K21', 'K78', 'K87', 'K115'];
   var PORDER = PORDER_PK;
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
@@ -585,8 +657,10 @@
 
   var PR = window.FB_PRICE;
   var DURS = [3, 7, 14, 30, 60, 90];
-  // Город: Пхукет по умолчанию, Паттайя по ссылке ?city=pattaya или переключателю над поиском
-  var CITIES = ['phuket', 'pattaya'];
+  // Город: Пхукет по умолчанию, Паттайя (?city=pattaya) и Самуи с Пхаганом (?city=samui) по ссылке или переключателю над поиском
+  var CITIES = ['phuket', 'pattaya', 'samui'];
+  // Строки города в i18n.js: ключ «<ключ>~pt» (Паттайя) или «<ключ>~ks» (Самуи и Пханган), нет его - обычный ключ
+  var CSUF = { pattaya: '~pt', samui: '~ks' };
   var S = {
     city: 'phuket',
     dur: null, from: '', to: '', area: '', sort: 'asc', point: '', q: '',
@@ -595,7 +669,7 @@
   var R = { bike: null, picks: false, what: 0, exp: null, pb: null };
   // Подборка из карточек (лайки) живёт только в браузере посетителя
   S.picks = [];
-  function picksKey() { return S.city === 'pattaya' ? 'fb-picks-pattaya' : 'fb-picks'; }
+  function picksKey() { return S.city === 'phuket' ? 'fb-picks' : 'fb-picks-' + S.city; }
   function loadPicks() {
     S.picks = [];
     try {
@@ -609,8 +683,8 @@
   function byId(id) { return BIKES.filter(function (b) { return b.id === id; })[0]; }
   function t(k, lg) {
     lg = lg || lang;
-    // строка города: в Паттайе сначала ищем ключ «<ключ>~pt», нет его - обычный ключ
-    if (S.city === 'pattaya' && k.indexOf('~') < 0) { var vc = t(k + '~pt', lg); if (vc !== '') return vc; }
+    // строка города: сначала ищем ключ «<ключ>~pt» (Паттайя) или «<ключ>~ks» (острова), нет его - обычный ключ
+    if (CSUF[S.city] && k.indexOf('~') < 0) { var vc = t(k + CSUF[S.city], lg); if (vc !== '') return vc; }
     var v = L[lg] && L[lg][k];
     if (v == null || v === '') v = (L.en[k] != null && lg !== 'ru') ? L.en[k] : L.ru[k];
     return v == null ? '' : v;
@@ -651,6 +725,8 @@
   };
   // Снимки со свободной лицензией с Wikimedia Commons (у прокатов чистого фото модели нет): файл -> [автор, лицензия, страница снимка]
   var XCR = {
+    'chevrolet-captiva': ["Chanokchon", "CC BY-SA 4.0", "File:2019_Chevrolet_Captiva_Premier.jpg"],
+    'honda-br-v': ["Chanokchon", "CC BY-SA 4.0", "File:2022_Honda_BR-V_E.jpg"],
     'bmw-x3-xdrive20d': ["Alexander Migl", "CC BY-SA 4.0", "File:BMW_G45_20_DSC_7119.jpg"],
     'chery-v23-ev': ["JustAnotherCarDesigner", "CC0", "File:ICar_V23_003.jpg"],
     'deepal-s05-max-ev': ["KitsuneDP", "CC0", "File:Deepal_S05_004.jpg"],
@@ -1023,6 +1099,7 @@
     box.innerHTML = h;
   }
   function checksFor(b, short) {
+    if (S.city === 'samui') return [];
     if (S.city === 'pattaya') return [t('ft.ptHours'), t('ft.ptDel')]; // условия главного партнёра Паттайи: офис и доставка, остальное пришлю до брони
     var out = [t('ft.helmets'), t('ft.passport')];
     var d = days();
@@ -1186,8 +1263,8 @@
     if (d) {
       $('barDatesTxt').textContent = f('res.dates', { from: fmtShort(S.from), to: fmtShort(S.to), days: daysText(d) });
       $('barTier').textContent = t('res.tier');
-      var q0 = PR.quote(BIKES[0], d, S.from);
-      $('barLow').hidden = S.city === 'pattaya' || !(q0.high > 0 && q0.low > 0); // у прайса Паттайи нет деления на сезоны
+      var q0 = BIKES[0] ? PR.quote(BIKES[0], d, S.from) : {};
+      $('barLow').hidden = S.city !== 'phuket' || !(q0.high > 0 && q0.low > 0); // у прайса Паттайи нет деления на сезоны
     }
     $('period').innerHTML = DURS.map(function (x) {
       return '<button type="button" role="radio" data-dur="' + x + '" aria-checked="' + (x === S.dur) + '">' + esc(durLabel(x)) + '</button>';
@@ -1378,7 +1455,7 @@
   function renderPartners() {
     var box = $('ptsList'); if (!box) return;
     var ptN = PORDER.length, ptK = 'pt.t';
-    if (S.city !== 'pattaya') try { var ptC = new Intl.PluralRules(LOCALE[lang]).select(ptN); if ((ptC === 'one' || ptC === 'few') && L[lang] && L[lang]['pt.t.' + ptC]) ptK = 'pt.t.' + ptC; } catch (e) {}
+    if (S.city === 'phuket') try { var ptC = new Intl.PluralRules(LOCALE[lang]).select(ptN); if ((ptC === 'one' || ptC === 'few') && L[lang] && L[lang]['pt.t.' + ptC]) ptK = 'pt.t.' + ptC; } catch (e) {}
     $('ptsT').textContent = f(ptK, { n: ptN });
     var ids = PORDER.slice();
     if (S.area !== '') ids.sort(function (x, y) { return (PARTNERS[y].a === +S.area) - (PARTNERS[x].a === +S.area); });
@@ -1494,7 +1571,7 @@
   // ключ = mKey() маленькими буквами через дефис; файлы готовят site/tools/make-partner-photos.py, make-color-photos.py и make-photos-16-12.py, новый ключ дописывать сюда
   // с 29.11: машины N11 вырезаны из его баннеров без названия и текста; модели из XCR сняты не прокатом, под фото стоит автор и лицензия
   var XPH = {};
-  'audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x3-xdrive20d bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i chery-v23-ev deepal-s05-max-ev ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650 honda-cbr650r honda-cbr650r-e-clutch honda-city-turbo honda-cl300 honda-crf-300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 honda-zoomer-x honda-wave-110i yamaha-tenere-700 honda-africa-twin isuzu-mu-x jaecoo-j5-ev kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-ninja-zx-25r kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible mitsubishi-attrage porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-grand-filano-125 yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tmax-560 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited byd-atto-3 byd-dolphin byd-sealion-7 ducati-diavel ducati-monster-821 ford-everest-black ford-everest-white ford-ranger-wildtrak ford-raptor-v6 honda-adv-350 honda-cb150r honda-cb650r-red honda-cbr150r honda-cbr250r honda-cbr300r honda-cbr500r-2019 honda-cbr500r-2023 honda-city honda-city-rs honda-civic honda-civic-rs honda-forza-300 honda-forza-300-keyless honda-hr-v honda-nt1100 honda-pcx-150 honda-pcx-150-keyless honda-pcx-150-led honda-rebel-300 honda-scoopy honda-uc3 honda-wr-v hyundai-h1 hyundai-staria kawasaki-z400 ktm-duke-200 ktm-duke-390 lexus-is-250-c mazda-cx-3 mercedes-e300e mg-cyberster mg-ep mg-extender mg-hs mg-hs-phev mg-zs mg-zs-ev mg3 mg5 mitsubishi-xpander mitsubishi-xpander-hev nissan-almera nissan-kicks nissan-march nissan-serena ora-good-cat tesla-model-y toyota-c-hr toyota-camry toyota-corolla-altis toyota-corolla-altis-gr toyota-corolla-cross-gr toyota-fortuner toyota-fortuner-gr toyota-hiace toyota-majesty toyota-sienta toyota-vellfire toyota-yaris-2018 toyota-yaris-ativ-hev trinx-mtb triumph-scrambler-400-xc vespa-lx-150 yamaha-filano-2016 yamaha-gt125 yamaha-mt-15 yamaha-tracer-9-gt yamaha-xmax-2026 yamaha-xsr700 yamaha-xsr900 zontes-368g'.split(' ').forEach(function (s) { XPH[s] = 1; });
+  'chevrolet-captiva honda-br-v audi-a5-40-tfsi bmw-330e bmw-430i-convertible bmw-530e bmw-f-900-xr bmw-i7-xdrive60 bmw-r-1300-gs bmw-s1000rr bmw-x3-xdrive20d bmw-x6-xdrive40i bmw-x6-xdrive40i-m-sport bmw-z4-sdrive30i chery-v23-ev deepal-s05-max-ev ducati-hypermotard-950-rve ducati-monster-937 ducati-monster-937-plus ducati-monster-937-sp ducati-scrambler-800 ducati-streetfighter-v2 ducati-streetfighter-v4-s ducati-xdiavel ford-everest ford-ranger harley-davidson-breakout-117 harley-davidson-fat-boy-114 harley-davidson-nightster-rh975 harley-davidson-sportster harley-davidson-sportster-s honda-cb300 honda-cb300f honda-cb300r honda-cb500x honda-cb650r honda-cb650r-e-clutch honda-cbr500r honda-cbr650 honda-cbr650r honda-cbr650r-e-clutch honda-city-turbo honda-cl300 honda-crf-300 honda-lead honda-nc750x honda-nx500 honda-rebel-1100 honda-rebel-500 honda-x-adv-750 honda-zoomer-x honda-wave-110i yamaha-tenere-700 honda-africa-twin isuzu-mu-x jaecoo-j5-ev kawasaki-ninja-400 kawasaki-ninja-500 kawasaki-ninja-zx-25r kawasaki-versys-650 kawasaki-vulcan-s kawasaki-z1000-r-edition kawasaki-z900 kawasaki-zx-4r kawasaki-zx-6r mazda-2 mercedes-benz-glc-300e-4matic mercedes-benz-glc-350e-4matic mercedes-benz-gle-53-amg mini-cooper-s-convertible mitsubishi-attrage porsche-718-boxster royal-enfield-bear-650 royal-enfield-guerrilla-450 royal-enfield-hunter-350 royal-enfield-shotgun-650 suzuki-v-strom-650 toyota-veloz toyota-vios toyota-yaris toyota-yaris-ativ toyota-yaris-cross triumph-bonneville-bobber-1200 triumph-daytona-660 triumph-scrambler-400-x triumph-speed-400 triumph-speed-triple-1200-rr-r triumph-street-triple-765-moto2-edition triumph-street-triple-765rs triumph-trident-660 yamaha-aerox yamaha-fazzio yamaha-filano yamaha-fino yamaha-grand-filano-125 yamaha-mt-03 yamaha-mt-07 yamaha-mt-07-y-amt yamaha-mt-09 yamaha-mt-09-sp yamaha-mt-09-y-amt yamaha-nmax yamaha-r7 yamaha-tmax-560 yamaha-tracer-9-gt-y-amt yamaha-xmax yamaha-xsr155 yamaha-yzf-r6 yamaha-yzf-r9 yamaha-yzf-r9-limited byd-atto-3 byd-dolphin byd-sealion-7 ducati-diavel ducati-monster-821 ford-everest-black ford-everest-white ford-ranger-wildtrak ford-raptor-v6 honda-adv-350 honda-cb150r honda-cb650r-red honda-cbr150r honda-cbr250r honda-cbr300r honda-cbr500r-2019 honda-cbr500r-2023 honda-city honda-city-rs honda-civic honda-civic-rs honda-forza-300 honda-forza-300-keyless honda-hr-v honda-nt1100 honda-pcx-150 honda-pcx-150-keyless honda-pcx-150-led honda-rebel-300 honda-scoopy honda-uc3 honda-wr-v hyundai-h1 hyundai-staria kawasaki-z400 ktm-duke-200 ktm-duke-390 lexus-is-250-c mazda-cx-3 mercedes-e300e mg-cyberster mg-ep mg-extender mg-hs mg-hs-phev mg-zs mg-zs-ev mg3 mg5 mitsubishi-xpander mitsubishi-xpander-hev nissan-almera nissan-kicks nissan-march nissan-serena ora-good-cat tesla-model-y toyota-c-hr toyota-camry toyota-corolla-altis toyota-corolla-altis-gr toyota-corolla-cross-gr toyota-fortuner toyota-fortuner-gr toyota-hiace toyota-majesty toyota-sienta toyota-vellfire toyota-yaris-2018 toyota-yaris-ativ-hev trinx-mtb triumph-scrambler-400-xc vespa-lx-150 yamaha-filano-2016 yamaha-gt125 yamaha-mt-15 yamaha-tracer-9-gt yamaha-xmax-2026 yamaha-xsr700 yamaha-xsr900 zontes-368g'.split(' ').forEach(function (s) { XPH[s] = 1; });
   // Другое написание той же модели у проката -> ключ фото (поколение сверено с фото самих прокатов 16.12)
   var XAL = {
     'yamaha-n-max-155': 'yamaha-nmax', 'yamaha-nmax-3-wheel': 'yamaha-nmax', 'yamaha-n-max-2026': 'yamaha-nmax-white', 'yamaha-nmax-new-2026': 'yamaha-nmax-white',
@@ -1513,7 +1590,9 @@
     'toyota-yaris-cross-hev': 'toyota-yaris-cross', 'nissan-serena-s-hybrid': 'nissan-serena', 'byd-sealion-7-awd-performance': 'byd-sealion-7',
     'tesla-y': 'tesla-model-y', 'honda-adv-750': 'honda-x-adv-750', 'honda-pcx-150': 'honda-pcx-150-keyless', 'honda-pcx-150cc-keyless': 'honda-pcx-150-keyless',
     'honda-pcx-150cc-led': 'honda-pcx-150-led', 'honda-pcx-150cc': 'honda-pcx-150', 'honda-forza-300': 'honda-forza-300-keyless',
-    'honda-forza-300cc-keyless': 'honda-forza-300-keyless', 'honda-forza-300cc': 'honda-forza-300'
+    'honda-forza-300cc-keyless': 'honda-forza-300-keyless', 'honda-forza-300cc': 'honda-forza-300',
+    // острова, 23.12: те же модели под другим написанием
+    'honda-lead-125': 'honda-lead', 'honda-crf-300-l': 'honda-crf-300', 'toyota-yaris-1-2': 'toyota-yaris', 'toyota-fortuner-3-0': 'toyota-fortuner', 'chevrolet-captiva-2-0': 'chevrolet-captiva'
   };
   // Коляска или третье колесо: фото базовой модели с честной подписью
   var XBASE = / trailer$| 3 wheel$/i;
@@ -1524,7 +1603,7 @@
     var map = {}, out = [];
     PORDER.forEach(function (pid) {
       PARTNERS[pid].bikes.forEach(function (b, i) {
-        if (/^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)(?![a-z])/.test(b[0])) return; // эти модели есть в каталоге основного проката
+        if (S.city !== 'samui' && /^Honda (Scoopy|Click|PCX|ADV|Forza|Giorno)(?![a-z])/.test(b[0])) return; // эти модели есть в каталоге основного проката (на островах каталога нет - берём все)
         if (b.inCat || /bicycle/i.test(b[0])) return; // Паттайя: модель уже в каталоге T1; велосипед не байк
         if (/^\d|\//.test(b[0])) return; // «350 cc», «Click / NMAX / Aerox»: модель не названа точно, в каталог моделей не берём
         var k = mKey(b[0]);
@@ -1564,13 +1643,17 @@
       m.offers.forEach(function (o) { var a = t('areas')[PARTNERS[o.pid].a]; if (areas.indexOf(a) < 0) areas.push(a); });
       var offers = m.offers.slice().sort(function (a, b) { return pRate(a.b, n)[0] - pRate(b.b, n)[0]; });
       var ph = xPhoto(m.name), pf = ph && xFile(ph), xc = ph && CX[ph];
+      // острова: у Honda Scoopy, Click, PCX, ADV, Forza, Giorno берём фото той же модели из каталога Пхукета
+      var hp = !ph && S.city === 'samui' ? pImg([m.name]) : '';
       return '<li><details class="xc" data-x="' + esc(m.name) + '"' + (open[m.name] ? ' open' : '') + '><summary><span class="xc__sum">' +
-        (ph ? '<span class="xc__tile xc__tile--ph"><img src="img/x/s/' + pf + '.webp" width="264" height="198" alt="" loading="lazy" decoding="async"></span>' : '<span class="xc__tile">' + esc(sp[1]) + '</span>') +
+        (ph ? '<span class="xc__tile xc__tile--ph"><img src="img/x/s/' + pf + '.webp" width="264" height="198" alt="" loading="lazy" decoding="async"></span>' :
+          hp ? '<span class="xc__tile xc__tile--ph"><img src="' + hp + '" width="800" height="800" alt="" loading="lazy" decoding="async"></span>' : '<span class="xc__tile">' + esc(sp[1]) + '</span>') +
         '<span class="xc__main"><b class="xc__name">' + esc(m.name) + '</b><span class="xc__where">' + esc(areas.join(', ')) + '</span>' +
         (xc ? '<span class="xc__dots" aria-hidden="true">' + xc.map(function (c) { return '<i class="clr__b--' + c[0] + '"></i>'; }).join('') + '</span>' : '') + '</span>' +
         '<span class="xc__price"><b>' + esc(f('price.from', { p: money(x.r[0]) })) + '</b><small>' + esc(t(['suf.0', 'pt.sufW', 'pt.sufM'][x.r[1]])) + '</small></span>' +
         '<svg class="xc__chev" aria-hidden="true"><use href="#i-chev-r"/></svg></span></summary>' +
-        '<div class="xc__body' + (ph ? ' xc__body--ph' : '') + '">' +
+        '<div class="xc__body' + (ph || hp ? ' xc__body--ph' : '') + '">' +
+        (hp ? '<figure class="xc__fig"><img src="' + hp + '" width="800" height="800" alt="' + esc(m.name) + '" loading="lazy" decoding="async"></figure>' : '') +
         (ph ? '<figure class="xc__fig"><img src="img/x/' + pf + '.webp" width="960" height="720" alt="' + esc(m.name) + '" loading="lazy" decoding="async">' +
           (xc ? swHTML('x:' + ph, xc, CSEL['x:' + ph] || 0) : '') + '<figcaption>' + (xc ? '<span>' + esc(t('col.ask')) + '</span>' : '') + (XBASE.test(m.name) ? '<span>' + esc(t('xt.base')) + '</span>' : '') + '<span>' + xCredit(pf) + '</span></figcaption></figure>' : '') +
         '<ul class="xc__offers">' + offers.map(function (o) {
@@ -1621,10 +1704,11 @@
 
   // ---------- город ----------
   function applyCity() {
-    var pt = S.city === 'pattaya';
-    BIKES = pt ? BIKES_PT : BIKES_PK;
-    CLS = pt ? CLS_PT : CLS_PK;
-    PORDER = pt ? PORDER_PT : PORDER_PK;
+    var pt = S.city === 'pattaya', ks = S.city === 'samui';
+    // на островах главного проката нет: каталог пустой, модели всех прокатов-партнёров показывает блок «Другие модели»
+    BIKES = pt ? BIKES_PT : ks ? [] : BIKES_PK;
+    CLS = pt || ks ? CLS_PT : CLS_PK;
+    PORDER = pt ? PORDER_PT : ks ? PORDER_KS : PORDER_PK;
     X.list = null; X.cat = 0; X.all = {};
     document.documentElement.setAttribute('data-city', S.city);
     document.querySelectorAll('[data-city]').forEach(function (el) { if (el !== document.documentElement) el.hidden = el.getAttribute('data-city') !== S.city; });
@@ -1665,7 +1749,7 @@
     var u = 'https://' + STAT + '.goatcounter.com/count?' + q.join('&');
     if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u;
   }
-  function statCity() { return S.city === 'pattaya' ? 'Паттайя' : 'Пхукет'; }
+  function statCity() { return { phuket: 'Пхукет', pattaya: 'Паттайя', samui: 'Самуи и Пханган' }[S.city]; }
   function statView() { stat('/' + S.city, 'Зашли на сайт: ' + statCity()); }
   function statReq(step, title, to) {
     var car = reqCat().car;
@@ -1802,7 +1886,10 @@
   // Тайлы, границы и центр по городу. pattaya.pmtiles вырезан 16.12.2026 из сборки Protomaps 20261215 (та же схема basemap 4.15.2, z8-15): site/tools/extract-pattaya-tiles.py
   var MAPC = {
     phuket: { pm: 'phuket.pmtiles', center: [98.33, 7.9], zoom: 10.4, minZoom: 9, bounds: [[97.9, 7.45], [98.8, 8.45]] },
-    pattaya: { pm: 'pattaya.pmtiles', center: [100.885, 12.925], zoom: 12, minZoom: 11, bounds: [[100.80, 12.82], [100.98, 13.02]] }
+    pattaya: { pm: 'pattaya.pmtiles', center: [100.885, 12.925], zoom: 12, minZoom: 11, bounds: [[100.80, 12.82], [100.98, 13.02]] },
+    // samui.pmtiles: Самуи и Пханган, вырезан 23.12.2026 из сборки Protomaps 20261222 скриптом site/tools/extract-islands-tiles.py
+    // карта вырезана по 99.90-100.12, но рамку даём шире: вокруг островов море (фон стиля), иначе широкое окно не вмещает оба острова
+    samui: { pm: 'samui.pmtiles', center: [100.01, 9.6], zoom: 9.8, minZoom: 9, bounds: [[99.55, 9.30], [100.45, 9.90]] }
   };
   var map = null, mapReady = false, mapLoading = false, mapAll = [], mapPts = [], mapMarkers = [], mapSel = null, mapPend = null, mapLib = null;
   // Метки города: у меток Паттайи в points.json поле c = "pattaya", без поля - Пхукет
@@ -1849,7 +1936,7 @@
         loadScript('assets/map/maplibre-gl.js'),
         loadScript('assets/map/pmtiles.js'),
         fetch('assets/map/style.json').then(function (r) { return r.json(); }),
-        fetch('assets/map/points.json?v=34').then(function (r) { return r.json(); })
+        fetch('assets/map/points.json?v=35').then(function (r) { return r.json(); })
       ]).then(function (res) {
         maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
         mapAll = res[3];
@@ -1876,7 +1963,7 @@
         var b = new maplibregl.LngLatBounds();
         mapPts.forEach(function (p) { b.extend([p.lng, p.lat]); });
         // в Паттайе две метки рядом: не приближаем сильнее 13
-        if (mapPts.length) map.fitBounds(b, { padding: { top: 40, bottom: 40, left: 40, right: 40 }, duration: 0, maxZoom: S.city === 'pattaya' ? 13 : 16 });
+        if (mapPts.length) map.fitBounds(b, { padding: { top: S.city === 'samui' ? 90 : 40, bottom: 40, left: 40, right: 40 }, duration: 0, maxZoom: S.city === 'phuket' ? 16 : 13 });
         if (mapPend) {
           var pp = mapPts.filter(function (x) { return x.id === mapPend; })[0]; mapPend = null;
           if (pp) selectPoint(pp);
@@ -1890,6 +1977,7 @@
   function partnerFrom() {
     // Самая низкая цена среди байков: без срока «от» по ставке 3+ мес, со сроком - сумма на срок
     var min = Infinity; BIKES.forEach(function (b) { min = Math.min(min, price(b).perDay); });
+    if (min === Infinity) return t('pt.onreq');
     return term() ? money(min) : f('price.from', { p: money(min) });
   }
   function renderMarkers() {
