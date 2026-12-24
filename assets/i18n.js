@@ -430,7 +430,10 @@ window.FB_I18N = {
     "pt.x.T3": "Скутеры и мотоциклы. Цену и наличие назову под ваши даты",
     "pt.dep.T4": "Залог от 2 000 ฿",
     "pt.x.T4": "Скутеры, мотоциклы и машины, говорят по-русски. Цену и наличие назову под ваши даты",
-    "pt.x.T5": "Скутеры. Цену и наличие назову под ваши даты"
+    "pt.x.T5": "Скутеры. Цену и наличие назову под ваши даты",
+    "pt.dep.T6": "Залог деньгами, обычно около месячной цены аренды. Паспорт не забирают",
+    "pt.del.T6": "Забрать и вернуть в прокате, доставки нет",
+    "pt.x.T6": "Нужны права категории A, даже на скутер. Открыто со вторника по воскресенье, в понедельник закрыто. Цены за месяц, на другой срок уточню"
   },
   en: {
     "meta.title": "FinderBike - scooter rental in Thailand: Phuket, Pattaya, Samui and Phangan",
@@ -852,7 +855,10 @@ window.FB_I18N = {
     "pt.x.T3": "Scooters and motorbikes. Price and availability for your dates on request",
     "pt.dep.T4": "Deposit from 2,000 ฿",
     "pt.x.T4": "Scooters, motorbikes and cars, Russian-speaking. Price and availability for your dates on request",
-    "pt.x.T5": "Scooters. Price and availability for your dates on request"
+    "pt.x.T5": "Scooters. Price and availability for your dates on request",
+    "pt.dep.T6": "Cash deposit, usually about one month’s rent. They do not keep your passport",
+    "pt.del.T6": "Pick up and return at the shop, no delivery",
+    "pt.x.T6": "A category A licence is required, even for a scooter. Open Tuesday to Sunday, closed on Monday. Monthly prices, other periods on request"
   },
   de: {
     "meta.title": "FinderBike - Roller mieten in Thailand: Phuket, Pattaya, Samui und Phangan",

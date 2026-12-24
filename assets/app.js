@@ -564,6 +564,52 @@
     T3: { a: 2, city: 'pattaya', facts: ['pt.x.T3'], bikes: [] },
     T4: { a: 1, city: 'pattaya', h: '10:00-19:00', facts: ['pt.dep.T4', 'pt.x.T4'], bikes: [] },
     T5: { a: 0, city: 'pattaya', facts: ['pt.x.T5'], bikes: [] },
+    // T6 = P4.json Pi Ann Motorbike Rental (Sukhumvit 77): 10% письменно 14.12 08:49; цены только за месяц с piannrental.com 24.12; права категории A на любой байк
+    T6: { a: 4, city: 'pattaya', h: '10:00-17:00', facts: ['pt.dep.T6', 'pt.del.T6', 'pt.x.T6'], bikes: [
+      ["Honda Forza 300 ABS", 0, 0, 4000, 2000, 0, 0],
+      ["Yamaha QBIX", 0, 0, 3500, 0, 0, 0],
+      ["Yamaha Aerox", 0, 0, 3500, 0, 0, 0],
+      ["Yamaha Tricity", 0, 0, 4000, 0, 0, 0],
+      ["Honda PCX", 0, 0, 4000, 0, 0, 0],
+      ["Honda Click 160i", 0, 0, 4000, 0, 0, 0],
+      ["Honda Forza 300", 0, 0, 6000, 0, 0, 0],
+      ["Yamaha Xmax 300", 0, 0, 6000, 0, 0, 0],
+      ["Yamaha MT15", 0, 0, 3500, 0, 1, 0],
+      ["Honda MSX 125", 0, 0, 3500, 0, 1, 0],
+      ["Yamaha R15", 0, 0, 3500, 0, 1, 0],
+      ["Yamaha MSLAZ", 0, 0, 3500, 0, 1, 0],
+      ["Honda CB150R", 0, 0, 4000, 0, 1, 0],
+      ["Honda Phantom 200", 0, 0, 4000, 0, 1, 0],
+      ["Honda CBR300", 0, 0, 4000, 0, 1, 0],
+      ["Honda CB300F ABS", 0, 0, 4000, 4000, 1, 1],
+      ["Honda CRF250L", 0, 0, 5000, 5000, 1, 0],
+      ["Kawasaki Z300", 0, 0, 5000, 0, 1, 0],
+      ["Yamaha MT03", 0, 0, 5000, 0, 1, 0],
+      ["Honda CRF250M", 0, 0, 5000, 0, 1, 0],
+      ["Honda CRF250 Rally", 0, 0, 6000, 0, 1, 0],
+      ["Kawasaki Versys 300", 0, 0, 6000, 0, 1, 0],
+      ["Honda Rebel", 0, 0, 6000, 0, 1, 0],
+      ["Kawasaki Ninja 400 ABS", 0, 0, 6000, 0, 1, 0],
+      ["Kawasaki Z400", 0, 0, 6000, 0, 1, 0],
+      ["Honda CB500F ABS", 0, 0, 7000, 7000, 1, 0],
+      ["Honda CB500R", 0, 0, 7000, 0, 1, 1],
+      ["Honda CB500 Touring", 0, 0, 7000, 0, 1, 0],
+      ["Honda CB500X", 0, 0, 8000, 0, 1, 0],
+      ["Kawasaki Versys 650", 0, 0, 8000, 0, 1, 0],
+      ["Kawasaki Ninja 650", 0, 0, 8000, 0, 1, 1],
+      ["Kawasaki ER6N", 0, 0, 8000, 0, 1, 0],
+      ["Kawasaki Vulcan 650", 0, 0, 10000, 0, 1, 0],
+      ["Honda CBR650", 0, 0, 10000, 0, 1, 1],
+      ["Honda CB650F", 0, 0, 10000, 10000, 1, 0],
+      ["Kawasaki Z650", 0, 0, 10000, 0, 1, 0],
+      ["Kawasaki Z800", 0, 0, 13000, 0, 1, 0],
+      ["Honda CB650R", 0, 0, 15000, 0, 1, 0],
+      ["Kawasaki Z900", 0, 0, 15000, 0, 1, 0],
+      ["Kawasaki Z1000", 0, 0, 15000, 0, 1, 0],
+      ["Toyota Camry 2.0 G", 0, 0, 17000, 0, 2, 0],
+      ["Ford EcoSport", 0, 0, 13000, 0, 2, 0],
+      ["Ford Fiesta 1.0 Turbo", 0, 0, 13000, 0, 2, 0]
+    ] },
     // Самуи и Пханган (с 23.12.2026): коды K = номер в Самуи-Пханган/база/prokaty-samui-phangan.tsv, цены из partners/prices/K<n>.json (sync.py)
     // Районы areas~ks: 0 Чавенг, 1 Ламай, 2 Бопхут, 3 Маенам, 4 Чонг Мон, 5 Натон, 6 Тонгсала, 7 Хаад Рин, 8 Шритану и Хаад Яо, 9 другой
     K25: { a: 0, city: 'samui', c: [2], facts: ['pt.dep.K25', 'pt.del.K25', 'pt.x.K25'], bikes: [
@@ -676,7 +722,7 @@
   // с 24.12 порядок по рейтингу partners/рейтинг.md (решение Дмитрия: «побеждает лучший, а не крутой»): сначала кто быстро отвечает и подтверждает наличие, дальше прежний порядок
   var RANK_PK = ['N21', 'N28', 'N14', 'N32', 'N33', 'N31', 'N27'];
   var PORDER_PK = RANK_PK.concat(['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N29', 'N34', 'N36']);
-  var PORDER_PT = ['T1', 'T2', 'T3', 'T4', 'T5'];
+  var PORDER_PT = ['T1', 'T2', 'T6', 'T3', 'T4', 'T5'];
   var PORDER_KS = ['K25', 'K235', 'K27', 'K37', 'K17', 'K9', 'K107', 'K141', 'K21', 'K78', 'K87', 'K115', 'K54', 'K112', 'K125', 'K145', 'K189', 'K127'];
   var PORDER = PORDER_PK;
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
