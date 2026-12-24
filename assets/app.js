@@ -151,8 +151,8 @@
       ["Honda PCX 160", 0, 2900, 6900, 0, 0, 0, [[7, 414, 2900], [30, 230, 6900]]],
       ["Honda ADV 160", 0, 2900, 6900, 0, 0, 0, [[7, 414, 2900], [30, 230, 6900]]],
       ["Yamaha XMAX", 0, 3900, 8900, 0, 0, 0, [[7, 557, 3900], [30, 297, 8900]]],
-      ["Honda Click 160", 0, 0, 6900, 0, 0, 0, [[30, 230, 6900]]],
-      ["Honda Scoopy", 0, 0, 4900, 0, 0, 0, [[30, 163, 4900]]]
+      ["Honda Click 160", 0, 0, 6900, 0, 0, 0],
+      ["Honda Scoopy", 0, 0, 4900, 0, 0, 0]
     ] },
     N9: { a: 3, h: '10:00-18:00', facts: ['pt.dep.N9', 'pt.del.N9', 'pt.x.N9'], bikes: [
       ["Honda ADV350 (2022-2024)", 800, 0, 0, 0, 0, 0],
@@ -583,10 +583,10 @@
     K235: { a: 2, city: 'samui', facts: ['pt.dep.K235', 'pt.del.K235', 'pt.x.K235'], bikes: [
       ["Honda Scoopy", 0, 1500, 5000, 3000, 0, 0, [[7, 214, 1500], [30, 167, 5000]]],
       ["Honda Click 125", 0, 2000, 5500, 3000, 0, 0, [[7, 286, 2000], [30, 183, 5500]]],
-      ["Honda Click 160", 0, 0, 6500, 3000, 0, 0, [[30, 217, 6500]]],
+      ["Honda Click 160", 0, 0, 6500, 3000, 0, 0],
       ["Honda PCX 160", 0, 3000, 6500, 3000, 0, 0, [[7, 429, 3000], [30, 217, 6500]]],
       ["Yamaha NMAX 155", 0, 3000, 6500, 3000, 0, 0, [[7, 429, 3000], [30, 217, 6500]]],
-      ["Honda ADV 160", 0, 0, 7500, 3000, 0, 0, [[30, 250, 7500]]],
+      ["Honda ADV 160", 0, 0, 7500, 3000, 0, 0],
       ["Honda Forza 300 (2020)", 0, 3500, 9000, 3000, 0, 0, [[7, 500, 3500], [30, 300, 9000]]],
       ["Honda Forza 350 (2023)", 0, 4000, 12000, 3000, 0, 0, [[7, 571, 4000], [30, 400, 12000]]],
       ["Yamaha XMAX 300 (2023)", 0, 4000, 12000, 3000, 0, 0, [[7, 571, 4000], [30, 400, 12000]]],
@@ -594,41 +594,60 @@
       ["Honda ADV 350 (2025)", 0, 4500, 13500, 3000, 0, 0, [[7, 643, 4500], [30, 450, 13500]]]
     ] },
     K27: { a: 1, city: 'samui', facts: ['pt.dep.K27', 'pt.del.K27', 'pt.x.K27'], bikes: [
-      ["Honda Scoopy", 250, 0, 0, 5000, 0, 0, [[1, 250]]],
-      ["Yamaha Grand Filano 125", 350, 0, 0, 5000, 0, 0, [[1, 350]]],
-      ["Honda Click 160", 400, 0, 0, 5000, 0, 0, [[1, 400]]],
-      ["Yamaha NMAX 155", 499, 0, 0, 5000, 0, 0, [[1, 499]]],
-      ["Honda ADV 160", 499, 0, 0, 5000, 0, 0, [[1, 499]]],
-      ["Toyota Yaris 1.2", 1200, 0, 0, 0, 2, 0, [[1, 1200]]],
-      ["Chevrolet Captiva 2.0", 2500, 0, 0, 0, 2, 0, [[1, 2500]]],
-      ["Toyota Fortuner 3.0", 2800, 0, 0, 0, 2, 0, [[1, 2800]]]
+      ["Honda Scoopy", 250, 0, 0, 5000, 0, 0],
+      ["Yamaha Grand Filano 125", 350, 0, 0, 5000, 0, 0],
+      ["Honda Click 160", 400, 0, 0, 5000, 0, 0],
+      ["Yamaha NMAX 155", 499, 0, 0, 5000, 0, 0],
+      ["Honda ADV 160", 499, 0, 0, 5000, 0, 0],
+      ["Toyota Yaris 1.2", 1200, 0, 0, 0, 2, 0],
+      ["Chevrolet Captiva 2.0", 2500, 0, 0, 0, 2, 0],
+      ["Toyota Fortuner 3.0", 2800, 0, 0, 0, 2, 0]
     ] },
     K37: { a: 2, city: 'samui', facts: ['pt.dep.K37', 'pt.del.K37', 'pt.x.K37'], bikes: [
-      ["Honda Scoopy", 250, 0, 0, 0, 0, 0, [[1, 250]]],
-      ["Honda Click 125", 250, 0, 0, 0, 0, 0, [[1, 250]]],
-      ["Honda Click 160", 350, 0, 0, 0, 0, 0, [[1, 350]]],
-      ["Honda PCX 160", 450, 0, 0, 0, 0, 0, [[1, 450]]],
-      ["Honda ADV 160", 450, 0, 0, 0, 0, 0, [[1, 450]]],
-      ["GPX 300", 650, 0, 0, 0, 1, 0, [[1, 650]]],
-      ["Mitsubishi Mirage", 1000, 0, 0, 0, 2, 0, [[1, 1000]]],
-      ["Honda City", 1000, 0, 0, 0, 2, 0, [[1, 1000]]],
-      ["MG5", 1200, 0, 0, 0, 2, 0, [[1, 1200]]],
-      ["Ford Ranger", 1500, 0, 0, 0, 2, 0, [[1, 1500]]],
-      ["Honda BR-V", 1500, 0, 0, 0, 2, 0, [[1, 1500]]],
-      ["Toyota Fortuner", 2000, 0, 0, 0, 2, 0, [[1, 2000]]]
+      ["Honda Scoopy", 250, 0, 0, 0, 0, 0],
+      ["Honda Click 125", 250, 0, 0, 0, 0, 0],
+      ["Honda Click 160", 350, 0, 0, 0, 0, 0],
+      ["Honda PCX 160", 450, 0, 0, 0, 0, 0],
+      ["Honda ADV 160", 450, 0, 0, 0, 0, 0],
+      ["GPX 300", 650, 0, 0, 0, 1, 0],
+      ["Mitsubishi Mirage", 1000, 0, 0, 0, 2, 0],
+      ["Honda City", 1000, 0, 0, 0, 2, 0],
+      ["MG5", 1200, 0, 0, 0, 2, 0],
+      ["Ford Ranger", 1500, 0, 0, 0, 2, 0],
+      ["Honda BR-V", 1500, 0, 0, 0, 2, 0],
+      ["Toyota Fortuner", 2000, 0, 0, 0, 2, 0]
     ] },
     K17: { a: 4, city: 'samui', facts: ['pt.dep.K17', 'pt.del.K17', 'pt.x.K17'], bikes: [
-      ["Honda PCX 160", 500, 0, 0, 2000, 0, 0, [[1, 500]]],
-      ["Honda ADV 160", 500, 0, 0, 2000, 0, 0, [[1, 500]]]
+      ["Honda PCX 160", 500, 0, 0, 2000, 0, 0],
+      ["Honda ADV 160", 500, 0, 0, 2000, 0, 0]
     ] },
     K9: { a: 8, city: 'samui', facts: ['pt.del.K9', 'pt.x.K9'], bikes: [
-      ["Honda PCX 160", 500, 0, 0, 0, 0, 0, [[1, 500]]],
-      ["Honda ADV 350", 800, 0, 0, 0, 0, 0, [[1, 800]]]
+      ["Honda PCX 160", 500, 0, 0, 0, 0, 0],
+      ["Honda ADV 350", 800, 0, 0, 0, 0, 0]
     ] },
     K21: { a: 0, city: 'samui', c: [2], facts: ['pt.x.K21'], bikes: [] },
     K78: { a: 0, city: 'samui', c: [2], facts: ['pt.dep.K78', 'pt.x.K78'], bikes: [] },
     K87: { a: 0, city: 'samui', c: [2], facts: ['pt.x.K87'], bikes: [] },
     K115: { a: 2, city: 'samui', facts: ['pt.dep.K115', 'pt.x.K115'], bikes: [] },
+    // острова, согласились 24.12 (Самуи-Пханган/CLAUDE.md), прайсов в partners/prices нет: цена по запросу
+    K54: { a: 4, city: 'samui', facts: ['pt.dep.K54', 'pt.del.K54', 'pt.x.K54'], bikes: [] },
+    K107: { a: 4, city: 'samui', c: [2], facts: ['pt.x.K107'], bikes: [] },
+    K112: { a: 1, city: 'samui', h: '09:00-19:00', c: [2], facts: ['pt.dep.K112', 'pt.del.K112', 'pt.x.K112'], bikes: [] },
+    K125: { a: 0, city: 'samui', facts: ['pt.x.K125'], bikes: [] },
+    K145: { a: 1, city: 'samui', c: [2], facts: ['pt.x.K145'], bikes: [] },
+    K189: { a: 4, city: 'samui', c: [2], facts: ['pt.dep.K189', 'pt.del.K189', 'pt.x.K189'], bikes: [] },
+    K127: { a: 6, city: 'samui', c: [2], facts: ['pt.x.K127'], bikes: [] },
+    K141: { a: 6, city: 'samui', c: [2], facts: ['pt.dep.K141', 'pt.x.K141'], bikes: [] },
+    // N36 Naiharn BikeRental (Раваи): «yes we can try it» 17.12 12:11, 10% переводом; цены с их сайта 24.12, partners/prices/N36.json
+    N36: { a: 7, h: '11:00-22:00', facts: ['pt.dep.N36', 'pt.del.N36', 'pt.x.N36'], bikes: [
+      ["Honda Click 160", 400, 2400, 6500, 3000, 0, 0, [[1, 400, 400], [7, 343, 2400], [30, 217, 6500]]],
+      ["Yamaha NMAX 155", 450, 2800, 8000, 3000, 0, 0, [[1, 450, 450], [7, 400, 2800], [30, 267, 8000]]],
+      ["Yamaha NMAX 155 ABS Traction", 450, 2600, 8000, 3000, 0, 0, [[1, 450, 450], [7, 371, 2600], [30, 267, 8000]]],
+      ["GPX Drone 155 2024", 350, 2100, 6000, 3000, 0, 0, [[1, 350, 350], [7, 300, 2100], [30, 200, 6000]]],
+      ["Yamaha NMAX 155 2020", 300, 1800, 5000, 3000, 0, 0, [[1, 300, 300], [7, 257, 1800], [30, 167, 5000]]],
+      ["Honda Scoopy 110", 250, 1500, 4500, 3000, 0, 0, [[1, 250, 250], [7, 214, 1500], [30, 150, 4500]]],
+      ["Yamaha Aerox 155 ABS", 400, 2400, 6500, 3000, 0, 0, [[1, 400, 400], [7, 343, 2400], [30, 217, 6500]]]
+    ] },
     N17: { a: 3, h: '10:00-19:00', facts: ['pt.dep.N17', 'pt.del.N17', 'pt.x.N17'], bikes: [
       ["Yamaha NMAX", 471, 3102, 8295, 3000, 0, 0, [[5, 471], [7, 443, 3102], [30, 276, 8295]]],
       ["Yamaha NMAX New", 555, 3655, 9230, 3000, 0, 0, [[5, 555], [7, 522, 3655], [30, 308, 9230]]],
@@ -648,9 +667,9 @@
   };
   // с 24.12 порядок по рейтингу partners/рейтинг.md (решение Дмитрия: «побеждает лучший, а не крутой»): сначала кто быстро отвечает и подтверждает наличие, дальше прежний порядок
   var RANK_PK = ['N21', 'N28', 'N14', 'N32', 'N33', 'N31', 'N27'];
-  var PORDER_PK = RANK_PK.concat(['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N29', 'N34']);
+  var PORDER_PK = RANK_PK.concat(['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N29', 'N34', 'N36']);
   var PORDER_PT = ['T1', 'T2', 'T3', 'T4', 'T5'];
-  var PORDER_KS = ['K25', 'K235', 'K27', 'K37', 'K17', 'K9', 'K21', 'K78', 'K87', 'K115'];
+  var PORDER_KS = ['K25', 'K235', 'K27', 'K37', 'K17', 'K9', 'K21', 'K78', 'K87', 'K115', 'K54', 'K107', 'K112', 'K125', 'K145', 'K189', 'K127', 'K141'];
   var PORDER = PORDER_PK;
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
@@ -1596,7 +1615,9 @@
     'honda-pcx-150cc-led': 'honda-pcx-150-led', 'honda-pcx-150cc': 'honda-pcx-150', 'honda-forza-300': 'honda-forza-300-keyless',
     'honda-forza-300cc-keyless': 'honda-forza-300-keyless', 'honda-forza-300cc': 'honda-forza-300',
     // острова, 23.12: те же модели под другим написанием
-    'honda-lead-125': 'honda-lead', 'honda-crf-300-l': 'honda-crf-300', 'toyota-yaris-1-2': 'toyota-yaris', 'toyota-fortuner-3-0': 'toyota-fortuner', 'chevrolet-captiva-2-0': 'chevrolet-captiva'
+    'honda-lead-125': 'honda-lead', 'honda-crf-300-l': 'honda-crf-300', 'toyota-yaris-1-2': 'toyota-yaris', 'toyota-fortuner-3-0': 'toyota-fortuner', 'chevrolet-captiva-2-0': 'chevrolet-captiva',
+    // N36, 24.12
+    'yamaha-nmax-155': 'yamaha-nmax', 'yamaha-nmax-155-abs-traction': 'yamaha-nmax', 'yamaha-nmax-155-2020': 'yamaha-nmax', 'yamaha-aerox-155-abs': 'yamaha-aerox'
   };
   // Коляска или третье колесо: фото базовой модели с честной подписью
   var XBASE = / trailer$| 3 wheel$/i;
