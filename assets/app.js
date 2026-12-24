@@ -695,7 +695,11 @@
       ["Honda ADV 160", 500, 3000, 7500, 0, 0, 0, [[1, 500, 500], [7, 429, 3000], [30, 250, 7500]]],
       ["Honda ADV 350", 1200, 7000, 14000, 0, 0, 0, [[1, 1200, 1200], [7, 1000, 7000], [30, 467, 14000]]]
     ] },
-    K112: { a: 1, city: 'samui', h: '09:00-19:00', c: [2], facts: ['pt.dep.K112', 'pt.del.K112', 'pt.x.K112'], bikes: [] },
+    K112: { a: 1, city: 'samui', h: '09:00-19:00', c: [2], facts: ['pt.dep.K112', 'pt.del.K112', 'pt.x.K112'], bikes: [
+      ["Nissan Micra 1.2", 900, 5600, 21000, 8000, 2, 0, [[1, 900, 900], [7, 800, 5600], [30, 700, 21000]]],
+      ["Toyota Yaris 1.2", 1100, 0, 0, 10000, 2, 0, [[1, 1100, 1100]]],
+      ["Ford Ranger 3.2", 2000, 0, 0, 15000, 2, 0, [[1, 2000, 2000]]]
+    ] },
     K125: { a: 0, city: 'samui', facts: ['pt.x.K125'], bikes: [] },
     K145: { a: 1, city: 'samui', c: [2], facts: ['pt.x.K145'], bikes: [] },
     K189: { a: 4, city: 'samui', c: [2], facts: ['pt.dep.K189', 'pt.del.K189', 'pt.x.K189'], bikes: [] },
@@ -1692,7 +1696,7 @@
     'honda-pcx-150cc-led': 'honda-pcx-150-led', 'honda-pcx-150cc': 'honda-pcx-150', 'honda-forza-300': 'honda-forza-300-keyless',
     'honda-forza-300cc-keyless': 'honda-forza-300-keyless', 'honda-forza-300cc': 'honda-forza-300',
     // острова, 23.12: те же модели под другим написанием
-    'honda-lead-125': 'honda-lead', 'honda-crf-300-l': 'honda-crf-300', 'toyota-yaris-1-2': 'toyota-yaris', 'toyota-fortuner-3-0': 'toyota-fortuner', 'chevrolet-captiva-2-0': 'chevrolet-captiva',
+    'honda-lead-125': 'honda-lead', 'honda-crf-300-l': 'honda-crf-300', 'toyota-yaris-1-2': 'toyota-yaris', 'nissan-micra-1-2': 'nissan-march', 'ford-ranger-3-2': 'ford-ranger', 'toyota-fortuner-3-0': 'toyota-fortuner', 'chevrolet-captiva-2-0': 'chevrolet-captiva',
     // N36, 24.12
     'yamaha-nmax-155': 'yamaha-nmax', 'yamaha-nmax-155-abs-traction': 'yamaha-nmax', 'yamaha-nmax-155-2020': 'yamaha-nmax', 'yamaha-aerox-155-abs': 'yamaha-aerox'
   };
