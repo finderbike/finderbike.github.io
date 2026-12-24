@@ -629,15 +629,23 @@
     K78: { a: 0, city: 'samui', c: [2], facts: ['pt.dep.K78', 'pt.x.K78'], bikes: [] },
     K87: { a: 0, city: 'samui', c: [2], facts: ['pt.x.K87'], bikes: [] },
     K115: { a: 2, city: 'samui', facts: ['pt.dep.K115', 'pt.x.K115'], bikes: [] },
-    // острова, согласились 24.12 (Самуи-Пханган/CLAUDE.md), прайсов в partners/prices нет: цена по запросу
+    // острова, согласились 24.12 (Самуи-Пханган/CLAUDE.md), K107 и K141 с ценами по partners/prices (штаб, 24.12), остальные цена по запросу
     K54: { a: 4, city: 'samui', facts: ['pt.dep.K54', 'pt.del.K54', 'pt.x.K54'], bikes: [] },
-    K107: { a: 4, city: 'samui', c: [2], facts: ['pt.x.K107'], bikes: [] },
+    K107: { a: 4, city: 'samui', c: [2], facts: ['pt.x.K107'], bikes: [
+      ["Honda Click 125", 300, 1800, 4500, 0, 0, 0, [[1, 300, 300], [7, 257, 1800], [30, 150, 4500]]],
+      ["Honda Click 160", 400, 2500, 5500, 0, 0, 0, [[1, 400, 400], [7, 357, 2500], [30, 183, 5500]]],
+      ["Honda ADV 160", 500, 3000, 7500, 0, 0, 0, [[1, 500, 500], [7, 429, 3000], [30, 250, 7500]]],
+      ["Honda ADV 350", 1200, 7000, 14000, 0, 0, 0, [[1, 1200, 1200], [7, 1000, 7000], [30, 467, 14000]]]
+    ] },
     K112: { a: 1, city: 'samui', h: '09:00-19:00', c: [2], facts: ['pt.dep.K112', 'pt.del.K112', 'pt.x.K112'], bikes: [] },
     K125: { a: 0, city: 'samui', facts: ['pt.x.K125'], bikes: [] },
     K145: { a: 1, city: 'samui', c: [2], facts: ['pt.x.K145'], bikes: [] },
     K189: { a: 4, city: 'samui', c: [2], facts: ['pt.dep.K189', 'pt.del.K189', 'pt.x.K189'], bikes: [] },
     K127: { a: 6, city: 'samui', c: [2], facts: ['pt.x.K127'], bikes: [] },
-    K141: { a: 6, city: 'samui', c: [2], facts: ['pt.dep.K141', 'pt.x.K141'], bikes: [] },
+    K141: { a: 6, city: 'samui', c: [2], facts: ['pt.dep.K141', 'pt.x.K141'], bikes: [
+      ["Honda Click 125", 250, 0, 5500, 0, 0, 0, [[1, 250, 250], [30, 183, 5500]]],
+      ["Honda PCX 160", 400, 0, 6500, 0, 0, 0, [[1, 400, 400], [30, 217, 6500]]]
+    ] },
     // N36 Naiharn BikeRental (Раваи): «yes we can try it» 17.12 12:11, 10% переводом; цены с их сайта 24.12, partners/prices/N36.json
     N36: { a: 7, h: '11:00-22:00', facts: ['pt.dep.N36', 'pt.del.N36', 'pt.x.N36'], bikes: [
       ["Honda Click 160", 400, 2400, 6500, 3000, 0, 0, [[1, 400, 400], [7, 343, 2400], [30, 217, 6500]]],
@@ -669,7 +677,7 @@
   var RANK_PK = ['N21', 'N28', 'N14', 'N32', 'N33', 'N31', 'N27'];
   var PORDER_PK = RANK_PK.concat(['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N29', 'N34', 'N36']);
   var PORDER_PT = ['T1', 'T2', 'T3', 'T4', 'T5'];
-  var PORDER_KS = ['K25', 'K235', 'K27', 'K37', 'K17', 'K9', 'K21', 'K78', 'K87', 'K115', 'K54', 'K107', 'K112', 'K125', 'K145', 'K189', 'K127', 'K141'];
+  var PORDER_KS = ['K25', 'K235', 'K27', 'K37', 'K17', 'K9', 'K107', 'K141', 'K21', 'K78', 'K87', 'K115', 'K54', 'K112', 'K125', 'K145', 'K189', 'K127'];
   var PORDER = PORDER_PK;
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
