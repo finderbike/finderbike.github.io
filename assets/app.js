@@ -702,7 +702,9 @@
     K125: { a: 0, city: 'samui', facts: ['pt.x.K125'], bikes: [] },
     K145: { a: 1, city: 'samui', c: [2], facts: ['pt.x.K145'], bikes: [] },
     K189: { a: 4, city: 'samui', c: [2], facts: ['pt.dep.K189', 'pt.del.K189', 'pt.x.K189'], bikes: [] },
-    K127: { a: 6, city: 'samui', c: [2], facts: ['pt.x.K127'], bikes: [] },
+    K127: { a: 6, city: 'samui', c: [2], facts: ['pt.x.K127'], bikes: [
+      ["Toyota Yaris Ativ", 0, 0, 18000, 15000, 2, 0, [[30, 600, 18000]]]
+    ] },
     K141: { a: 6, city: 'samui', c: [2], facts: ['pt.dep.K141', 'pt.x.K141'], bikes: [
       ["Honda Click 125", 250, 0, 5500, 0, 0, 0, [[1, 250, 250], [30, 183, 5500]]],
       ["Honda PCX 160", 400, 0, 6500, 0, 0, 0, [[1, 400, 400], [30, 217, 6500]]]
@@ -718,6 +720,85 @@
       ["Honda Click 150", 300, 1960, 5500, 3000, 0, 0, [[1, 300, 300], [7, 280, 1960], [30, 183, 5500]]],
       ["Honda Click 125", 300, 1750, 3500, 3000, 0, 0, [[1, 300, 300], [7, 250, 1750], [30, 117, 3500]]]
     ] },
+    // N37 Keen Car Rent (Раваи, машины): «Sure» 25.12 11:04, partners/prices/N37.json
+    N37: { a: 7, c: [2], facts: ['pt.dep.N37', 'pt.x.N37'], bikes: [
+      ["Toyota Yaris", 1200, 6300, 21000, 6000, 2, 0, [[1, 1200, 1200], [2, 1000, 2000], [7, 900, 6300], [14, 800, 11200], [30, 700, 21000]]]
+    ] },
+    // N39 = Farang.json (Чалонг): «да все верно 10%» 25.12 09:24, цены с их сайта 25.12
+    N39: { a: 9, c: [2], facts: ['pt.dep.N39', 'pt.x.N39'], bikes: [
+      ["Mazda 2 H", 0, 6993, 20000, 5000, 2, 0, [[3, 999, 2997], [30, 667, 20000]]],
+      ["Toyota Vios", 0, 6293, 18000, 5000, 2, 0, [[3, 899, 2697], [30, 600, 18000]]],
+      ["Nissan Almera", 0, 6993, 20000, 5000, 2, 0, [[3, 999, 2997], [30, 667, 20000]]],
+      ["Toyota Yaris ATIV", 0, 6993, 23000, 5000, 2, 0, [[3, 999, 2997], [30, 767, 23000]]],
+      ["Mazda CX-3", 0, 9093, 23000, 5000, 2, 0, [[3, 1299, 3897], [30, 767, 23000]]],
+      ["Mitsubishi Xpander", 0, 9793, 25000, 10000, 2, 0, [[3, 1399, 4197], [30, 833, 25000]]],
+      ["Toyota C-HR", 0, 10493, 30000, 10000, 2, 0, [[3, 1499, 4497], [30, 1000, 30000]]],
+      ["Mazda CX-30", 0, 10493, 30000, 10000, 2, 0, [[3, 1499, 4497], [30, 1000, 30000]]],
+      ["Mitsubishi Pajero Sport", 0, 13993, 35000, 10000, 2, 0, [[3, 1999, 5997], [30, 1167, 35000]]],
+      ["Toyota Fortuner", 0, 16800, 40000, 10000, 2, 0, [[3, 2400, 7200], [30, 1333, 40000]]],
+      ["Honda ADV 160", 0, 2800, 8000, 3000, 0, 0, [[3, 400, 1200], [30, 267, 8000]]],
+      ["Yamaha NMAX 155", 0, 2660, 8000, 3000, 0, 0, [[3, 380, 1140], [30, 267, 8000]]],
+      ["Yamaha Grand Filano", 0, 2450, 6000, 3000, 0, 0, [[3, 350, 1050], [30, 200, 6000]]],
+      ["Honda PCX 160", 0, 2800, 8000, 3000, 0, 0, [[3, 400, 1200], [30, 267, 8000]]],
+      ["Honda ADV 350", 0, 5600, 15000, 5000, 0, 0, [[3, 800, 2400], [30, 500, 15000]]],
+      ["Honda Forza 350", 0, 5600, 15000, 5000, 0, 0, [[3, 800, 2400], [30, 500, 15000]]]
+    ] },
+    // T7 = P5.json Freedare E-Bike (Наклуа): «Yes, that’s agreed.» 24.12 18:09
+    T7: { a: 3, city: 'pattaya', facts: ['pt.dep.T7', 'pt.x.T7'], bikes: [
+      ["FREEDARE E-Bike", 350, 2000, 6000, 1000, 0, 0, [[1, 350], [7, 286, 2000], [30, 200, 6000]]]
+    ] },
+    // T8 = P6.json Qcars (машины): «So yes all good» 25.12 13:31, цена по запросу
+    T8: { a: 1, city: 'pattaya', c: [2], facts: ['pt.dep.T8', 'pt.del.T8', 'pt.x.T8'], bikes: [] },
+    // T9 = P7.json Asian Car rental (машины): «Ok» 25.12 10:02, цена по запросу
+    T9: { a: 1, city: 'pattaya', c: [2], facts: ['pt.dep.T9', 'pt.del.T9', 'pt.x.T9'], bikes: [] },
+    // T10 = P8.json Thai Lux Car (машины): «готовы работать» 25.12 20:18, цена по запросу
+    T10: { a: 0, city: 'pattaya', c: [2], facts: ['pt.dep.T10', 'pt.x.T10'], bikes: [] },
+    // T11 = Farang-Pattaya.json: «да» 25.12 09:26, цены с их сайта 25.12
+    T11: { a: 1, city: 'pattaya', c: [2], facts: ['pt.dep.T11', 'pt.x.T11'], bikes: [
+      ["Mazda 2 H", 0, 6993, 20000, 5000, 2, 0, [[3, 999, 2997], [30, 667, 20000]]],
+      ["Chevrolet Captiva", 0, 11900, 30000, 10000, 2, 0, [[3, 1700, 5100], [30, 1000, 30000]]],
+      ["Mitsubishi Mirage", 0, 6293, 17000, 5000, 2, 0, [[3, 899, 2697], [30, 567, 17000]]],
+      ["Nissan Note", 0, 6293, 17000, 5000, 2, 0, [[3, 899, 2697], [30, 567, 17000]]],
+      ["Mazda CX-3", 0, 9093, 23000, 5000, 2, 0, [[3, 1299, 3897], [30, 767, 23000]]],
+      ["Toyota Camry", 0, 6993, 18000, 5000, 2, 0, [[3, 999, 2997], [30, 600, 18000]]],
+      ["Nissan Almera", 0, 6993, 20000, 5000, 2, 0, [[3, 999, 2997], [30, 667, 20000]]],
+      ["Yamaha NMAX 155", 0, 2660, 8000, 3000, 0, 0, [[3, 380, 1140], [30, 267, 8000]]],
+      ["Honda Forza 300", 0, 5600, 15000, 5000, 0, 0, [[3, 800, 2400], [30, 500, 15000]]]
+    ] },
+    // K23 Just Drive (Чавенг): 25.12 15:37 согласие, цены за сутки из каталога
+    K23: { a: 0, city: 'samui', facts: ['pt.dep.K23', 'pt.x.K23'], bikes: [
+      ["Yamaha Filano 125", 300, 0, 0, 5000, 1, 0],
+      ["Honda Click 160", 350, 0, 0, 5000, 1, 0],
+      ["Honda ADV 160", 450, 0, 0, 5000, 1, 0],
+      ["Yamaha XMAX 300", 900, 0, 0, 8000, 1, 0],
+      ["Honda ADV 350", 900, 0, 0, 8000, 1, 0]
+    ] },
+    // K28 Daniel (Чавенг): 25.12 15:03 согласие, прайс 20.12
+    K28: { a: 0, city: 'samui', facts: ['pt.dep.K28', 'pt.del.K28', 'pt.x.K28'], bikes: [
+      ["Click 125", 300, 1800, 0, 3000, 1, 0, [[1, 300], [7, 257, 1800]]],
+      ["Qbix 125", 350, 2000, 0, 3000, 1, 0, [[1, 350], [7, 286, 2000]]],
+      ["Grand Filano 125", 350, 2000, 0, 3000, 1, 0, [[1, 350], [7, 286, 2000]]],
+      ["Click 160", 400, 2500, 0, 3000, 1, 0, [[1, 400], [7, 357, 2500]]],
+      ["Aerox 155", 400, 2500, 0, 3000, 1, 0, [[1, 400], [7, 357, 2500]]],
+      ["NMAX 155", 450, 2800, 0, 3000, 1, 0, [[1, 450], [7, 400, 2800]]],
+      ["ADV 160", 500, 3000, 0, 3000, 1, 0, [[1, 500], [7, 429, 3000]]],
+      ["ADV 350", 1000, 6500, 0, 5000, 1, 0, [[1, 1000], [7, 929, 6500]]]
+    ] },
+    // K200 CRC Samui Motors: 25.12 12:11 согласие, цены за сутки
+    K200: { a: 2, city: 'samui', facts: ['pt.dep.K200', 'pt.x.K200'], bikes: [
+      ["Honda Click 125", 250, 0, 0, 3000, 0, 0],
+      ["Honda Click 160 ABS", 350, 0, 0, 5000, 0, 0],
+      ["Yamaha NMAX 155", 350, 0, 0, 5000, 0, 0],
+      ["Honda ADV 160 ABS", 400, 0, 0, 5000, 0, 0]
+    ] },
+    // K81 SamuiOne: «I will pay 10%» 25.12, цена по запросу
+    K81: { a: 0, city: 'samui', c: [2], facts: ['pt.dep.K81', 'pt.x.K81'], bikes: [] },
+    // K149 Mark: «Ok» 24.12 20:35, цена по запросу
+    K149: { a: 5, city: 'samui', c: [2], facts: ['pt.dep.K149', 'pt.del.K149', 'pt.x.K149'], bikes: [] },
+    // K242 D&K (Пханган): «okay» 22.12 17:28, цена по запросу
+    K242: { a: 6, city: 'samui', c: [2], facts: ['pt.dep.K242', 'pt.x.K242'], bikes: [] },
+    // K318 Kev's (Пханган, Шритану): согласие на 10% 25.12, цена по запросу
+    K318: { a: 8, city: 'samui', facts: ['pt.dep.K318', 'pt.x.K318'], bikes: [] },
     // N36 Naiharn BikeRental (Раваи): «yes we can try it» 17.12 12:11, 10% переводом; цены с их сайта 24.12, partners/prices/N36.json
     N36: { a: 7, h: '11:00-22:00', facts: ['pt.dep.N36', 'pt.del.N36', 'pt.x.N36'], bikes: [
       ["Honda Click 160", 400, 2400, 6500, 3000, 0, 0, [[1, 400, 400], [7, 343, 2400], [30, 217, 6500]]],
@@ -747,9 +828,9 @@
   };
   // с 24.12 порядок по рейтингу partners/рейтинг.md (решение Дмитрия: «побеждает лучший, а не крутой»): сначала кто быстро отвечает и подтверждает наличие, дальше прежний порядок
   var RANK_PK = ['N21', 'N28', 'N14', 'N32', 'N33', 'N31', 'N27'];
-  var PORDER_PK = RANK_PK.concat(['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N29', 'N34', 'N36', 'N35']);
-  var PORDER_PT = ['T1', 'T2', 'T6', 'T3', 'T4', 'T5'];
-  var PORDER_KS = ['K25', 'K235', 'K27', 'K37', 'K17', 'K9', 'K107', 'K141', 'K21', 'K78', 'K87', 'K115', 'K54', 'K112', 'K125', 'K145', 'K189', 'K127'];
+  var PORDER_PK = RANK_PK.concat(['N6', 'N1', 'N3', 'N4', 'N2', 'N5', 'N12', 'N11', 'N10', 'N8', 'N7', 'N17', 'N19', 'N20', 'N22', 'N23', 'N24', 'N9', 'N15', 'N16', 'N18', 'N25', 'N29', 'N34', 'N36', 'N35', 'N39', 'N37']);
+  var PORDER_PT = ['T1', 'T2', 'T6', 'T3', 'T4', 'T5', 'T11', 'T7', 'T8', 'T9', 'T10'];
+  var PORDER_KS = ['K25', 'K235', 'K27', 'K37', 'K17', 'K9', 'K107', 'K141', 'K21', 'K78', 'K87', 'K115', 'K54', 'K112', 'K125', 'K145', 'K189', 'K127', 'K23', 'K28', 'K200', 'K81', 'K149', 'K242', 'K318'];
   var PORDER = PORDER_PK;
   var LOCALE = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN' };
 
@@ -1695,7 +1776,7 @@
     'honda-pcx-150cc-led': 'honda-pcx-150-led', 'honda-pcx-150cc': 'honda-pcx-150', 'honda-forza-300': 'honda-forza-300-keyless',
     'honda-forza-300cc-keyless': 'honda-forza-300-keyless', 'honda-forza-300cc': 'honda-forza-300',
     // острова, 23.12: те же модели под другим написанием
-    'honda-lead-125': 'honda-lead', 'honda-crf-300-l': 'honda-crf-300', 'toyota-yaris-1-2': 'toyota-yaris', 'nissan-micra-1-2': 'nissan-march', 'ford-ranger-3-2': 'ford-ranger', 'toyota-fortuner-3-0': 'toyota-fortuner', 'chevrolet-captiva-2-0': 'chevrolet-captiva',
+    'honda-lead-125': 'honda-lead', 'honda-crf-300-l': 'honda-crf-300', 'toyota-yaris-1-2': 'toyota-yaris', 'nissan-micra-1-2': 'nissan-march', 'mazda-2-h': 'mazda-2', 'yamaha-grand-filano': 'yamaha-grand-filano-125', 'yamaha-filano-125': 'yamaha-filano', 'grand-filano-125': 'yamaha-grand-filano-125', 'aerox-155': 'yamaha-aerox', 'nmax-155': 'yamaha-nmax', 'yamaha-xmax-300': 'yamaha-xmax', 'ford-ranger-3-2': 'ford-ranger', 'toyota-fortuner-3-0': 'toyota-fortuner', 'chevrolet-captiva-2-0': 'chevrolet-captiva',
     // N36, 24.12
     'yamaha-nmax-155': 'yamaha-nmax', 'yamaha-nmax-155-abs-traction': 'yamaha-nmax', 'yamaha-nmax-155-2020': 'yamaha-nmax', 'yamaha-aerox-155-abs': 'yamaha-aerox'
   };
